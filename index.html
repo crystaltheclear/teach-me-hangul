@@ -112,6 +112,15 @@
   .tri-table td button{font-family:'Noto Serif KR', serif;font-size:22px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 16px;cursor:pointer;color:var(--ink);}
   .tri-table td button:hover{border-color:var(--ink);} .tri-table td.tn button{border-color:var(--vermilion);}
   .tri-table td{text-align:center;} .tri-table th{text-align:center;}
+  .mw-flip{height:150px;max-width:520px;margin:12px auto 0;cursor:pointer;perspective:800px;}
+  .mw-flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.45s cubic-bezier(.4,0,.2,1);}
+  .mw-flip.flipped .mw-flip-inner{transform:rotateY(180deg);}
+  .mw-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1.5px solid var(--line);background:#fbf9f1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;}
+  .mw-back{transform:rotateY(180deg);background:var(--paper-deep);}
+  .mw-en{font-size:26px;font-weight:700;color:var(--ink);}
+  .mw-tap{font-size:12px;color:var(--ink-soft);margin-top:8px;}
+  .mw-kr{font-family:'Noto Serif KR', serif;font-size:42px;font-weight:700;color:var(--ink);}
+  .mw-roman{font-size:15px;color:var(--ink-soft);margin-top:6px;letter-spacing:0.03em;}
   .tradition-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;margin-top:10px;}
   .tradition-card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;}
   .tradition-card .tradition-title{font-family:'Noto Serif KR', serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;}
@@ -1048,6 +1057,8 @@
   <div id="chapter-5" class="chapter-section">
   <nav class="tabs">
     <button class="daily-tab active" data-daily="words">Daily Words · 일상 단어</button>
+    <button class="daily-tab" data-daily="trace">Trace &amp; Write · 따라 쓰기</button>
+    <button class="daily-tab" data-daily="flash">Flashcards · 플래시카드</button>
     <button class="daily-tab" data-daily="sentence">Build a Sentence · 문장 만들기</button>
     <button class="daily-tab" data-daily="tense">Double Consonants · 쌍자음</button>
   </nav>
@@ -1057,6 +1068,54 @@
       <p class="panel-note">Everyday words you can use right away. Tap a card to flip it and see the pronunciation and meaning, then 🔊 to listen.</p>
       <div class="dw-themes" id="dw-themes"></div>
       <div class="grid word-grid" id="dw-grid"></div>
+    </section>
+
+    <section class="grid-panel" id="daily-trace">
+      <p class="panel-note">Trace each word once with your mouse or trackpad. Say it out loud as you write.</p>
+      <div class="dw-themes" id="tw-themes"></div>
+      <div class="lesson-card">
+        <div class="practice-progress" id="tw-progress">1 / 16</div>
+        <div class="practice-word-meaning" id="tw-meaning"></div>
+        <div class="canvas-wrap sentence-wrap" style="max-width:820px;margin:0 auto 14px;">
+          <div class="ghost" id="tw-ghost"></div>
+          <canvas id="tw-canvas"></canvas>
+        </div>
+        <div class="canvas-actions">
+          <button class="mini-btn" id="tw-clear" type="button">Clear</button>
+          <button class="mini-btn" id="tw-speak" type="button">🔊 Listen</button>
+        </div>
+        <div class="flash-actions" style="margin-top:14px;">
+          <button class="mini-btn primary" id="tw-prev" type="button">← Prev</button>
+          <button class="mini-btn primary" id="tw-next" type="button">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-panel" id="daily-flash">
+      <p class="panel-note">See the English word, try to say the Korean, then tap the card to flip it and check.</p>
+      <div class="dw-themes" id="fc-themes"></div>
+      <div class="lesson-card">
+        <div class="practice-progress" id="fc-progress">1 / 16</div>
+        <div class="mw-flip" id="fc-card">
+          <div class="mw-flip-inner">
+            <div class="mw-face mw-front"><div class="mw-en" id="fc-en"></div><div class="mw-tap">Tap to flip</div></div>
+            <div class="mw-face mw-back"><div class="mw-kr" id="fc-kr"></div><div class="mw-roman" id="fc-roman"></div></div>
+          </div>
+        </div>
+        <div class="canvas-actions" style="margin-top:14px;">
+          <button class="mini-btn" id="fc-speak" type="button">🔊 Listen</button>
+          <button class="mini-btn primary" id="fc-flipbtn" type="button">Flip card ↻</button>
+        </div>
+        <div class="canvas-actions" id="fc-grade" style="display:none;margin-top:10px;">
+          <button class="mini-btn primary" id="fc-got" type="button">✓ I got it</button>
+          <button class="mini-btn" id="fc-missed" type="button">✗ Missed it</button>
+        </div>
+        <div class="flash-actions" style="margin-top:14px;">
+          <button class="mini-btn primary" id="fc-prev" type="button">← Prev</button>
+          <button class="mini-btn primary" id="fc-next" type="button">Next →</button>
+        </div>
+        <p class="panel-note" id="fc-empty" style="display:none;"></p>
+      </div>
     </section>
 
     <section class="grid-panel" id="daily-sentence">
@@ -2910,6 +2969,8 @@ createMiniQuiz(document.getElementById('db-quiz'), [
 const dailyTabs = document.querySelectorAll('.daily-tab');
 const dailyPanels = {
   words: document.getElementById('daily-words'),
+  trace: document.getElementById('daily-trace'),
+  flash: document.getElementById('daily-flash'),
   sentence: document.getElementById('daily-sentence'),
   tense: document.getElementById('daily-tense'),
 };
@@ -3164,6 +3225,111 @@ createMiniQuiz(document.getElementById('tense-quiz'), [
   {prompt:'Which word has a double consonant?', big:false, options:['아빠','아파','가방','나무'], answer:0, explain:'아빠 has ㅃ. 아파(요) means "it hurts" and has plain ㅍ.'},
   {prompt:'Which word means "uncooked rice"?', big:false, options:['살','쌀','잘','찰'], answer:1, explain:'쌀 = uncooked rice. 살 = flesh / age.'},
 ]);
+
+
+// ---------- Chapter 4: Trace & Write + Flashcards ----------
+const dwAllWords = [].concat.apply([], dailyThemes.map(t => t.words));
+const dwStore = {
+  load(){ try{ return JSON.parse(localStorage.getItem('hangulReviewList') || '[]'); }catch(e){ return dwStore.mem || []; } },
+  save(list){ dwStore.mem = list; try{ localStorage.setItem('hangulReviewList', JSON.stringify(list)); }catch(e){} },
+};
+function dwWordsFor(key){
+  if(key === 'review') return dwStore.load().map(kr => dwAllWords.find(w => w.kr === kr)).filter(Boolean);
+  return dailyThemes.find(t => t.key === key).words;
+}
+function dwBuildChips(boxId, activeKey, onPick, withReview){
+  const box = document.getElementById(boxId);
+  box.innerHTML = '';
+  let themes = dailyThemes.slice();
+  if(withReview) themes = themes.concat([{key:'review', label:'⭐ My review list (' + dwStore.load().length + ')'}]);
+  themes.forEach(th => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dw-theme' + (th.key === activeKey ? ' active' : '');
+    b.textContent = th.label;
+    b.addEventListener('click', () => onPick(th.key));
+    box.appendChild(b);
+  });
+}
+
+// --- Trace & Write (once per word)
+const twTrace = makeTraceCanvas(document.getElementById('tw-canvas'));
+const twGhost = document.getElementById('tw-ghost');
+let twKey = 'home', twIdx = 0;
+function twRender(){
+  const list = dwWordsFor(twKey);
+  if(twIdx >= list.length) twIdx = 0;
+  const w = list[twIdx];
+  twGhost.textContent = w.kr;
+  const boxW = twGhost.parentElement.clientWidth || 500;
+  twGhost.style.fontSize = Math.min(150, Math.floor((boxW * 0.9) / w.kr.length)) + 'px';
+  document.getElementById('tw-progress').textContent = (twIdx + 1) + ' / ' + list.length;
+  document.getElementById('tw-meaning').textContent = w.mean;
+  twTrace.clear();
+}
+function twChips(){ dwBuildChips('tw-themes', twKey, k => { twKey = k; twIdx = 0; twChips(); twRender(); }, false); }
+document.getElementById('tw-clear').addEventListener('click', () => twTrace.clear());
+document.getElementById('tw-speak').addEventListener('click', () => speak(dwWordsFor(twKey)[twIdx].kr));
+document.getElementById('tw-prev').addEventListener('click', () => { const n = dwWordsFor(twKey).length; twIdx = (twIdx - 1 + n) % n; twRender(); });
+document.getElementById('tw-next').addEventListener('click', () => { const n = dwWordsFor(twKey).length; twIdx = (twIdx + 1) % n; twRender(); });
+document.querySelector('.daily-tab[data-daily="trace"]').addEventListener('click', () => { twChips(); twTrace.resize(); twRender(); });
+twChips(); twRender();
+
+// --- Flashcards (English first, flip for Korean)
+const fcCard = document.getElementById('fc-card');
+let fcKey = 'home', fcIdx = 0;
+function fcList(){ return dwWordsFor(fcKey); }
+function fcRender(){
+  const list = fcList();
+  const emptyEl = document.getElementById('fc-empty');
+  fcCard.classList.remove('flipped');
+  document.getElementById('fc-grade').style.display = 'none';
+  if(!list.length){
+    document.getElementById('fc-progress').textContent = '0 / 0';
+    document.getElementById('fc-en').textContent = '';
+    document.getElementById('fc-kr').textContent = '';
+    document.getElementById('fc-roman').textContent = '';
+    emptyEl.style.display = '';
+    emptyEl.textContent = 'Your review list is empty. Press "Missed it" on a word and it will appear here.';
+    return;
+  }
+  emptyEl.style.display = 'none';
+  if(fcIdx >= list.length) fcIdx = 0;
+  const w = list[fcIdx];
+  document.getElementById('fc-progress').textContent = (fcIdx + 1) + ' / ' + list.length;
+  document.getElementById('fc-en').textContent = w.mean;
+  document.getElementById('fc-kr').textContent = w.kr;
+  document.getElementById('fc-roman').textContent = w.roman;
+}
+function fcCurrent(){ const l = fcList(); return l.length ? l[fcIdx % l.length] : null; }
+function fcAdvance(){ const l = fcList(); fcIdx = l.length ? (fcIdx + 1) % l.length : 0; fcRender(); }
+function fcChips(){ dwBuildChips('fc-themes', fcKey, k => { fcKey = k; fcIdx = 0; fcChips(); fcRender(); }, true); }
+function fcFlip(){
+  if(!fcCurrent()) return;
+  fcCard.classList.toggle('flipped');
+  document.getElementById('fc-grade').style.display = fcCard.classList.contains('flipped') ? '' : 'none';
+}
+fcCard.addEventListener('click', fcFlip);
+document.getElementById('fc-flipbtn').addEventListener('click', fcFlip);
+document.getElementById('fc-speak').addEventListener('click', () => { const w = fcCurrent(); if(w) speak(w.kr); });
+document.getElementById('fc-got').addEventListener('click', () => {
+  const w = fcCurrent(); if(!w) return;
+  dwStore.save(dwStore.load().filter(k => k !== w.kr));
+  fcChips();
+  if(fcKey === 'review'){ fcRender(); } else { fcAdvance(); }
+});
+document.getElementById('fc-missed').addEventListener('click', () => {
+  const w = fcCurrent(); if(!w) return;
+  const saved = dwStore.load();
+  if(saved.indexOf(w.kr) < 0) saved.push(w.kr);
+  dwStore.save(saved);
+  fcChips();
+  fcAdvance();
+});
+document.getElementById('fc-prev').addEventListener('click', () => { const l = fcList(); if(!l.length) return; fcIdx = (fcIdx - 1 + l.length) % l.length; fcRender(); });
+document.getElementById('fc-next').addEventListener('click', fcAdvance);
+document.querySelector('.daily-tab[data-daily="flash"]').addEventListener('click', () => { fcChips(); fcRender(); });
+fcChips(); fcRender();
 
 // ---------- Conversation 2: Family ----------
 // Same list as Chapter 2 · Basic Words · Family (single source of truth)
