@@ -196,6 +196,7 @@
   .word-card-face .kr{font-family:'Noto Serif KR', serif;font-size:26px;font-weight:700;color:var(--ink);}
   .word-card-face .roman{font-size:15px;font-weight:700;color:var(--indigo);margin-bottom:4px;}
   .word-card-face .meaning{font-size:12px;color:var(--ink-soft);font-weight:600;}
+  .word-card.meaning-only .word-card-face .meaning{font-size:16px;color:var(--ink);font-weight:700;line-height:1.3;}
   .word-speak{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;}
   .word-speak:hover{border-color:var(--ink);}
 
@@ -411,6 +412,212 @@
     .preview{width:60px;height:60px;font-size:30px;}
     .word-display{font-size:34px;}
   }
+
+  /* ---------- Chapter 4: Sentence Puzzle ---------- */
+  .pz-card{max-width:760px !important;}
+  .pz-modes{display:flex;gap:8px;justify-content:center;margin:0 0 14px;flex-wrap:wrap;}
+  .pz-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12px;color:var(--ink-soft);margin:0 0 14px;}
+  .pz-legend span{display:inline-flex;align-items:center;gap:5px;font-weight:600;}
+  .pz-legend i{width:13px;height:13px;border-radius:4px;border:2px solid var(--c);background:var(--cs);display:inline-block;}
+  .pz-level{text-align:center;font-size:12px;font-weight:700;color:var(--vermilion);margin-bottom:2px;min-height:16px;}
+  .pz-line{min-height:92px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:center;padding:18px 12px;border:2px dashed var(--line);border-radius:14px;background:#fff;margin:10px 0 8px;}
+  .pz-line.ok{border-color:#3d8b5a;background:#eef8f1;}
+  .pz-line.no{border-color:var(--vermilion);}
+  .pz-empty{color:var(--ink-soft);font-size:13px;font-weight:600;}
+  .pz-word{display:inline-flex;align-items:stretch;}
+  .pz-punct{font-family:'Noto Serif KR', serif;font-size:24px;color:var(--ink-soft);}
+  .pz-cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 6px;}
+  .pz-cats .dw-theme{padding:6px 12px;font-size:12px;}
+  .pz-tray{display:flex;flex-wrap:wrap;gap:14px 16px;justify-content:center;align-content:flex-start;padding:16px 12px;border-radius:14px;background:var(--paper-deep);min-height:84px;margin:8px 0 14px;}
+  .pz-feedback{min-height:44px;margin-bottom:8px;text-align:center;line-height:1.5;}
+  .pz-feedback.neutral{color:var(--ink-soft);}
+
+  .pz{--c:var(--ink);--cs:var(--paper);position:relative;font-family:'Noto Serif KR', serif;font-size:21px;font-weight:700;color:var(--ink);background:var(--cs);border:2px solid var(--c);border-radius:12px;padding:9px 15px;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;transition:transform .12s ease, box-shadow .12s ease;}
+  .pz:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .pz:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;}
+  .pz .pz-en{display:none;font-family:'Noto Sans KR', sans-serif;font-size:12px;font-weight:700;max-width:96px;text-align:center;line-height:1.25;color:var(--c);}
+  .pz.peek .pz-t{display:none;}
+  .pz.peek .pz-en{display:block;}
+  .pz.flipanim{animation:pzFlip .32s ease;}
+  @keyframes pzFlip{0%{transform:rotateY(0);}50%{transform:rotateY(90deg);}100%{transform:rotateY(0);}}
+
+  /* jigsaw joint: the piece in front gets a knob, the piece behind gets a matching socket */
+  .pz.sock{margin-left:-1px;border-top-left-radius:3px;border-bottom-left-radius:3px;-webkit-mask:radial-gradient(circle 8px at 0 50%, transparent 97%, #000 100%);mask:radial-gradient(circle 8px at 0 50%, transparent 97%, #000 100%);padding-left:20px;}
+  .pz.knob{border-top-right-radius:3px;border-bottom-right-radius:3px;z-index:1;}
+  .pz.knob::after{content:"";position:absolute;right:-9px;top:50%;width:9px;height:14px;margin-top:-7px;background:var(--cs);border:2px solid var(--c);border-left:0;border-radius:0 8px 8px 0;box-sizing:border-box;}
+  .pz.sock:hover{transform:translateY(-2px);}
+  /* tray pieces that usually take a particle show their knob too */
+  .pz-tray .pz.stem{margin-right:6px;}
+  .pz-tray .pz.stem::after{content:"";position:absolute;right:-9px;top:50%;width:9px;height:14px;margin-top:-7px;background:var(--cs);border:2px solid var(--c);border-left:0;border-radius:0 8px 8px 0;box-sizing:border-box;}
+  .pz-tray .pz.part{padding-left:20px;margin-left:2px;-webkit-mask:radial-gradient(circle 8px at 0 50%, transparent 97%, #000 100%);mask:radial-gradient(circle 8px at 0 50%, transparent 97%, #000 100%);border-top-left-radius:3px;border-bottom-left-radius:3px;}
+  @media (max-width:520px){
+    .pz{font-size:19px;padding:8px 12px;}
+    .pz.sock,.pz-tray .pz.part{padding-left:18px;}
+  }
+
+  /* ---------- Chapter 4: Free Sentence Maker ---------- */
+  .fm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0 10px;}
+  .fm-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin:0 0 4px;}
+  .fm-field select{width:100%;font-family:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);}
+  .fm-field select:disabled{opacity:0.45;}
+  .fm-checks{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;font-size:13px;font-weight:600;color:var(--ink-soft);margin:6px 0 12px;}
+  .fm-checks label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;}
+  .fm-out{margin-top:4px;}
+  .fm-kr{font-family:'Noto Serif KR', serif;font-size:24px;font-weight:700;text-align:center;margin:8px 0 4px;color:var(--ink);}
+  .fm-why{font-size:12.5px;color:var(--ink-soft);line-height:1.65;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .fm-why:empty,.fm-note:empty{display:none;}
+  .fm-note{font-size:12.5px;color:#8a5a12;margin:8px 0;line-height:1.55;background:#fbf1dc;border-radius:10px;padding:9px 12px;}
+
+  /* ---------- My Notes: Notion-style block editor ---------- */
+  .nb-app{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start;}
+  .nb-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;}
+  .nb-side h4{margin:2px 6px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .nb-search{width:100%;font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);margin-bottom:8px;}
+  .nb-pages{overflow:auto;flex:1;min-height:60px;}
+  .nb-pageitem{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink);}
+  .nb-pageitem:hover{background:var(--paper);}
+  .nb-pageitem.active{background:var(--indigo-soft);color:var(--indigo);font-weight:700;}
+  .nb-pageitem .nb-pi-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nb-pageitem .nb-pi-del{border:0;background:transparent;color:var(--ink-soft);cursor:pointer;border-radius:6px;font-size:12px;padding:2px 6px;opacity:0;}
+  .nb-pageitem:hover .nb-pi-del,.nb-pageitem .nb-pi-del.armed{opacity:1;}
+  .nb-pageitem .nb-pi-del.armed{background:var(--vermilion);color:#fff;}
+  .nb-side-actions{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+  .nb-side-actions .mini-btn{width:100%;}
+  .nb-main{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 26px 40px;min-height:520px;min-width:0;}
+  .nb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12px;color:var(--ink-soft);}
+  .nb-status{font-weight:600;}
+  .nb-status.warn{color:var(--vermilion);}
+  .nb-titlerow{display:flex;align-items:center;gap:10px;margin:8px 0 10px;}
+  .nb-icon{font-size:34px;line-height:1;border:0;background:transparent;cursor:pointer;border-radius:10px;padding:4px;}
+  .nb-icon:hover{background:var(--paper);}
+  .nb-title{flex:1;min-width:0;font-family:'Noto Serif KR',serif;font-size:32px;font-weight:700;border:0;outline:0;background:transparent;color:var(--ink);padding:4px 0;}
+  .nb-title::placeholder{color:rgba(34,31,26,.3);}
+  .nb-blocks{padding-bottom:60px;}
+  .nb-block{position:relative;display:flex;align-items:flex-start;gap:4px;padding:2px 0 2px 34px;border-radius:6px;}
+  .nb-block.drop-before::before,.nb-block.drop-after::after{content:"";position:absolute;left:34px;right:0;height:3px;border-radius:2px;background:var(--indigo);}
+  .nb-block.drop-before::before{top:-2px;} .nb-block.drop-after::after{bottom:-2px;}
+  .nb-block.dragging{opacity:.4;}
+  .nb-handle{position:absolute;left:0;top:4px;width:28px;height:26px;border:0;background:transparent;color:rgba(34,31,26,.35);cursor:grab;border-radius:6px;font-size:15px;opacity:0;touch-action:none;}
+  .nb-block:hover .nb-handle,.nb-block:focus-within .nb-handle{opacity:1;}
+  .nb-handle:hover{background:var(--paper);color:var(--ink);}
+  @media (hover:none){.nb-handle{opacity:.7;}}
+  .nb-mark{flex:0 0 auto;min-width:22px;text-align:center;font-size:16px;line-height:1.7;color:var(--ink-soft);user-select:none;}
+  .nb-text{flex:1;min-width:0;outline:0;white-space:pre-wrap;word-break:break-word;line-height:1.7;font-size:16px;padding:1px 2px;}
+  .nb-text:empty::before{content:attr(data-ph);color:rgba(34,31,26,.28);pointer-events:none;}
+  .nb-block:not(:focus-within) .nb-text:empty::before{content:"";}
+  .nb-block[data-type="text"]:focus-within .nb-text:empty::before{content:"Type '/' for commands";}
+  .nb-block[data-type="h1"] .nb-text{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:700;line-height:1.35;margin-top:14px;}
+  .nb-block[data-type="h2"] .nb-text{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;line-height:1.4;margin-top:10px;}
+  .nb-block[data-type="h3"] .nb-text{font-size:18px;font-weight:700;line-height:1.5;margin-top:6px;}
+  .nb-block[data-type="quote"] .nb-text{border-left:4px solid var(--ink);padding-left:12px;font-family:'Noto Serif KR',serif;font-size:17px;}
+  .nb-block[data-type="callout"] .nb-text{background:var(--paper);border-radius:10px;padding:10px 12px;}
+  .nb-block[data-type="callout"] .nb-mark{padding-top:8px;}
+  .nb-block[data-type="code"] .nb-text{background:#2a2722;color:#f3eede;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;border-radius:10px;padding:10px 12px;}
+  .nb-block[data-type="todo"].done .nb-text{text-decoration:line-through;color:var(--ink-soft);}
+  .nb-check{width:18px;height:18px;margin:6px 4px 0 2px;accent-color:var(--pine);cursor:pointer;flex:0 0 auto;}
+  .nb-divider{flex:1;padding:12px 0;outline:0;}
+  .nb-divider hr{border:0;border-top:1.5px solid var(--line);margin:0;}
+  .nb-divider:focus hr{border-top-color:var(--indigo);}
+  .nb-menu{position:fixed;z-index:200;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(34,31,26,.22);padding:6px;width:250px;max-height:320px;overflow:auto;}
+  .nb-menu[hidden]{display:none;}
+  .nb-menu .nb-mi{display:flex;gap:10px;align-items:center;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;}
+  .nb-menu .nb-mi b{width:28px;text-align:center;font-size:15px;background:var(--paper);border-radius:6px;padding:2px 0;}
+  .nb-menu .nb-mi small{display:block;color:var(--ink-soft);font-size:11px;}
+  .nb-menu .nb-mi.sel,.nb-menu .nb-mi:hover{background:var(--indigo-soft);}
+  .nb-menu .nb-mi.danger{color:var(--vermilion);}
+  .nb-menu .nb-empty{padding:10px;font-size:13px;color:var(--ink-soft);}
+  .nb-help{margin:14px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  .nb-help kbd{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;}
+  @media (max-width:780px){
+    .nb-app{grid-template-columns:1fr;}
+    .nb-side{position:static;max-height:none;}
+    .nb-pages{max-height:170px;}
+    .nb-main{padding:14px 12px 30px;}
+    .nb-title{font-size:25px;}
+    .nb-block{padding-left:30px;}
+    .nb-block.drop-before::before,.nb-block.drop-after::after{left:30px;}
+    .nb-pageitem .nb-pi-del{opacity:1;}
+  }
+
+  /* ---------- Community Board (shared, Firebase) ---------- */
+  .cb-wrap{max-width:760px;margin:0 auto;}
+  .cb-mode{font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 12px;margin:0 0 12px;}
+  .cb-mode.live{background:var(--pine-soft);color:var(--pine);}
+  .cb-mode.demo{background:#fbf1dc;color:#8a5a12;}
+  .cb-form{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:16px;}
+  .cb-form input[type=text],.cb-form textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);}
+  .cb-form textarea{min-height:90px;resize:vertical;margin-top:8px;line-height:1.6;}
+  .cb-row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);}
+  .cb-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;}
+  .cb-msg{font-size:12.5px;margin-top:6px;min-height:16px;color:var(--ink-soft);}
+  .cb-msg.err{color:var(--vermilion);}
+  .cb-post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
+  .cb-post .cb-meta{display:flex;gap:8px;align-items:baseline;font-size:12px;color:var(--ink-soft);margin-bottom:4px;}
+  .cb-post .cb-name{font-weight:700;color:var(--indigo);font-size:13.5px;}
+  .cb-post .cb-text{white-space:pre-wrap;word-break:break-word;line-height:1.7;font-size:16px;}
+  .cb-post .cb-listen{margin-left:auto;border:0;background:transparent;cursor:pointer;font-size:15px;border-radius:8px;padding:2px 6px;}
+  .cb-post .cb-listen:hover{background:var(--paper);}
+  .cb-empty{text-align:center;color:var(--ink-soft);padding:24px 0;font-size:14px;}
+  .cb-setup{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin-top:20px;font-size:13.5px;line-height:1.7;}
+  .cb-setup summary{cursor:pointer;font-weight:700;}
+  .cb-setup pre{background:#2a2722;color:#f3eede;border-radius:10px;padding:10px 12px;overflow:auto;font-size:12px;line-height:1.5;}
+
+  /* ---------- Home: big numbered tiles + 00 Level Test ---------- */
+  .chapter-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1000px;margin:0 auto 30px;}
+  .chapter-tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 18px 14px;border-radius:18px;}
+  .chapter-tab .num{font-family:'Noto Serif KR',serif;font-size:clamp(44px,7vw,76px);line-height:1;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;}
+  .chapter-tab .lbl{font-size:13px;font-weight:700;letter-spacing:.02em;}
+  .chapter-tab:not(.active) .num{color:var(--ink);}
+  .chapter-tab.active .num{color:#fff;}
+  @media (max-width:760px){.chapter-tabs{grid-template-columns:repeat(2,1fr);}}
+  .lv-intro{font-size:16px;color:var(--ink-soft);margin:0 0 14px;}
+  .lv-head,.lv-row{display:grid;grid-template-columns:70px minmax(150px,230px) 1fr;gap:0;align-items:center;}
+  .lv-head{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper-deep);border-radius:12px 12px 0 0;padding:10px 0;}
+  .lv-head span,.lv-row span{padding:0 14px;}
+  .lv-rows{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden;background:#fff;}
+  .lv-row{width:100%;font:inherit;text-align:left;background:#fff;border:0;border-top:1px solid var(--line);padding:13px 0;cursor:pointer;color:var(--ink);}
+  .lv-row:first-child{border-top:0;}
+  .lv-row:hover{background:var(--paper);}
+  .lv-row .lv-n{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;}
+  .lv-row .lv-name{font-weight:700;}
+  .lv-row[aria-pressed="true"]{background:var(--indigo-soft);box-shadow:inset 4px 0 0 var(--indigo);}
+  .lv-row[aria-pressed="true"] .lv-n{color:var(--indigo);}
+  .lv-result{margin-top:16px;background:var(--pine-soft);border-radius:14px;padding:14px 16px;display:none;}
+  .lv-result.show{display:block;}
+  .lv-result b{color:var(--pine);}
+  .lv-result .mini-btn{margin-top:10px;}
+  @media (max-width:640px){
+    .lv-head{display:none;}
+    .lv-row{grid-template-columns:48px 1fr;row-gap:2px;}
+    .lv-row .lv-what{grid-column:2;color:var(--ink-soft);font-size:14px;}
+    .lv-rows{border-top:1px solid var(--line);border-radius:12px;}
+  }
+
+  .lv-badge{display:inline-block;margin-left:10px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--paper-deep);color:var(--ink-soft);white-space:nowrap;}
+  .lv-badge.ok{background:var(--pine-soft);color:var(--pine);} .lv-badge.no{background:var(--vermilion-soft);color:var(--vermilion);}
+  .lt-summary{margin:12px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-soft);}
+  .lt-panel{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;}
+  .lt-panel[hidden]{display:none;}
+  .lt-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:10px;}
+  .lt-lvl{color:var(--indigo);}
+  .lt-q{font-size:16px;font-weight:700;margin:4px 0 10px;line-height:1.5;}
+  .lt-ko{font-family:'Noto Serif KR',serif;font-size:22px;line-height:1.7;background:var(--paper);border-radius:12px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;}
+  .lt-ko[hidden]{display:none;}
+  .lt-listen{display:flex;gap:8px;margin:0 0 12px;}
+  .lt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;}
+  .lt-opt{font:inherit;font-family:'Noto Sans KR',sans-serif;font-size:16px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.5;}
+  .lt-opt:hover:not(:disabled){border-color:var(--indigo);background:var(--indigo-soft);}
+  .lt-opt:disabled{cursor:default;}
+  .lt-opt.right{border-color:var(--pine);background:var(--pine-soft);color:var(--pine);font-weight:700;}
+  .lt-opt.wrong{border-color:var(--vermilion);background:var(--vermilion-soft);color:var(--vermilion);}
+  .lt-line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:2px solid var(--line);padding:6px 2px;margin-bottom:12px;}
+  .lt-bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+  .lt-piece{font:inherit;font-family:'Noto Sans KR',sans-serif;font-size:18px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--indigo);background:var(--indigo-soft);color:var(--indigo);cursor:pointer;}
+  .lt-ph{color:rgba(34,31,26,.35);font-size:14px;}
+  .lt-fb{display:none;margin-top:12px;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;}
+  .lt-fb.show{display:block;} .lt-fb.good{background:var(--pine-soft);color:var(--pine);} .lt-fb.bad{background:var(--vermilion-soft);color:var(--vermilion);}
+  .lt-score{font-family:'Noto Serif KR',serif;font-size:54px;font-weight:700;line-height:1.1;margin:4px 0;}
+  .lt-score.good{color:var(--pine);} .lt-score.bad{color:var(--vermilion);}
 </style>
 </head>
 <body>
@@ -422,15 +629,48 @@
     <p class="sub">Tap the 10 vowels and 14 consonants to hear them, trace them by hand, then drag them together to build real Korean words.</p>
   </header>
 
-  <nav class="chapter-tabs">
-    <button class="chapter-tab active" data-chapter="1">Chapter 1 · Hangul Basics</button>
-    <button class="chapter-tab" data-chapter="2">Chapter 2 · Basic Words</button>
-    <button class="chapter-tab" data-chapter="3">Chapter 3 · Conversation</button>
-    <button class="chapter-tab" data-chapter="5">Chapter 4 · Daily Life</button>
-    <button class="chapter-tab" data-chapter="4">Special · Korean Culture</button>
+  <nav class="chapter-tabs" aria-label="Sections">
+    <button class="chapter-tab active" data-chapter="0"><span class="num">00</span><span class="lbl">Level Test</span></button>
+    <button class="chapter-tab" data-chapter="1"><span class="num">01</span><span class="lbl">Hangul Basics</span></button>
+    <button class="chapter-tab" data-chapter="2"><span class="num">02</span><span class="lbl">Basic Words</span></button>
+    <button class="chapter-tab" data-chapter="3"><span class="num">03</span><span class="lbl">Conversation</span></button>
+    <button class="chapter-tab" data-chapter="5"><span class="num">04</span><span class="lbl">Daily Life</span></button>
+    <button class="chapter-tab" data-chapter="4"><span class="num">05</span><span class="lbl">Korean Culture</span></button>
+    <button class="chapter-tab" data-chapter="6"><span class="num">06</span><span class="lbl">My Notes</span></button>
+    <button class="chapter-tab" data-chapter="7"><span class="num">07</span><span class="lbl">Community</span></button>
   </nav>
 
-  <div id="chapter-1" class="chapter-section active">
+  <div id="chapter-0" class="chapter-section active">
+    <div class="lesson-card" style="margin:0 0 18px;max-width:none;">
+      <h3>1-10 Level Map</h3>
+      <p class="lv-intro">Choose the closest level by looking at what feels comfortable right now. <b>Tap a level to test it for real.</b></p>
+      <div class="lv-head" aria-hidden="true"><span>Level</span><span>Name</span><span>What you can usually do</span></div>
+      <div class="lv-rows" id="lv-rows" role="group" aria-label="Choose your level">
+        <button class="lv-row" type="button" data-level="1" aria-pressed="false"><span class="lv-n">1</span><span class="lv-name">New to Korean</span><span class="lv-what">I am completely new to Korean letters and sounds.</span></button>
+        <button class="lv-row" type="button" data-level="2" aria-pressed="false"><span class="lv-n">2</span><span class="lv-name">Alphabet Aware</span><span class="lv-what">I can recognize some Korean consonants and vowels.</span></button>
+        <button class="lv-row" type="button" data-level="3" aria-pressed="false"><span class="lv-n">3</span><span class="lv-name">Syllable Builder</span><span class="lv-what">I can combine letters and read simple syllables.</span></button>
+        <button class="lv-row" type="button" data-level="4" aria-pressed="false"><span class="lv-n">4</span><span class="lv-name">Word Reader</span><span class="lv-what">I can read short Korean words slowly.</span></button>
+        <button class="lv-row" type="button" data-level="5" aria-pressed="false"><span class="lv-n">5</span><span class="lv-name">Basic Sentence Maker</span><span class="lv-what">I can make short self-introduction sentences.</span></button>
+        <button class="lv-row" type="button" data-level="6" aria-pressed="false"><span class="lv-n">6</span><span class="lv-name">Everyday Answerer</span><span class="lv-what">I can understand common sentences and answer simply.</span></button>
+        <button class="lv-row" type="button" data-level="7" aria-pressed="false"><span class="lv-n">7</span><span class="lv-name">Reason Giver</span><span class="lv-what">I can answer with a reason, example, or short detail.</span></button>
+        <button class="lv-row" type="button" data-level="8" aria-pressed="false"><span class="lv-n">8</span><span class="lv-name">Natural Conversation Starter</span><span class="lv-what">I can keep a familiar conversation going.</span></button>
+        <button class="lv-row" type="button" data-level="9" aria-pressed="false"><span class="lv-n">9</span><span class="lv-name">Opinion Speaker</span><span class="lv-what">I can explain my opinion or preference with details.</span></button>
+        <button class="lv-row" type="button" data-level="10" aria-pressed="false"><span class="lv-n">10</span><span class="lv-name">Advanced Communicator</span><span class="lv-what">I can understand longer ideas and speak naturally about familiar topics.</span></button>
+      </div>
+    </div>
+    <div class="lesson-card" id="lt-card" style="margin:0 0 18px;max-width:none;">
+      <h3>Level test</h3>
+      <p class="lv-intro" style="margin-bottom:10px;">Tap any level above to take a short test of that exact skill: 4 questions, pass with 3. Or run the placement test, which starts at the first level you haven't passed.</p>
+      <div class="canvas-actions" style="justify-content:flex-start;flex-wrap:wrap;gap:8px;">
+        <button class="mini-btn primary" id="lt-placement" type="button">▶ Start placement test</button>
+        <button class="mini-btn" id="lt-reset" type="button">Reset my results</button>
+      </div>
+      <div class="lt-summary" id="lt-summary"></div>
+      <div class="lt-panel" id="lt-panel" hidden></div>
+    </div>
+  </div>
+
+  <div id="chapter-1" class="chapter-section">
   <nav class="tabs">
     <button class="tab active" data-tab="vowel">Vowels · 21</button>
     <button class="tab" data-tab="consonant">Consonants · 19</button>
@@ -1065,7 +1305,7 @@
 
   <main>
     <section class="grid-panel active" id="daily-words">
-      <p class="panel-note">Everyday words you can use right away. Tap a card to flip it and see the pronunciation and meaning, then 🔊 to listen.</p>
+      <p class="panel-note">Everyday words you can use right away. Tap a card to flip it and see the meaning, then 🔊 to listen.</p>
       <div class="dw-themes" id="dw-themes"></div>
       <div class="grid word-grid" id="dw-grid"></div>
     </section>
@@ -1099,7 +1339,7 @@
         <div class="mw-flip" id="fc-card">
           <div class="mw-flip-inner">
             <div class="mw-face mw-front"><div class="mw-en" id="fc-en"></div><div class="mw-tap">Tap to flip</div></div>
-            <div class="mw-face mw-back"><div class="mw-kr" id="fc-kr"></div><div class="mw-roman" id="fc-roman"></div></div>
+            <div class="mw-face mw-back"><div class="mw-kr" id="fc-kr"></div></div>
           </div>
         </div>
         <div class="canvas-actions" style="margin-top:14px;">
@@ -1119,46 +1359,65 @@
     </section>
 
     <section class="grid-panel" id="daily-sentence">
-      <p class="panel-note">Now put the words together! Korean sentences usually follow <b>who → when / where → what → action</b>, and the action (verb) always comes <b>last</b>.</p>
+      <div class="lesson-card pz-card" id="pz-card">
+        <h3>🧩 Sentence Puzzle — snap the pieces together</h3>
+        <p>Korean sentences follow <b>who → when / where → what → action</b>, and the action (verb) always comes <b>last</b>. Words are built from small pieces: a <b>word</b> + a <b>particle</b> (저 + 는, 커피 + 를, 병원 + 에). Tap a piece to place it, tap a placed piece to take it back. A knob on a piece means a particle can snap onto it.</p>
+        <div class="pz-modes">
+          <button class="dw-theme active" type="button" data-pzmode="mission">🎯 Missions</button>
+          <button class="dw-theme" type="button" data-pzmode="free">🛠️ Free build</button>
+        </div>
+        <div class="pz-legend" id="pz-legend"></div>
 
-      <div class="lesson-card highlight">
-        <h3>🧩 Particles: the little words that glue sentences together</h3>
-        <div class="table-wrap"><table class="usage-table">
-          <tr><th>Particle</th><th>Job</th><th>Example</th></tr>
-          <tr><td class="sino">은 / 는</td><td>topic ("as for…")</td><td>저<b>는</b> 학생이에요.</td></tr>
-          <tr><td class="sino">이 / 가</td><td>subject ("who/what is…")</td><td>우산<b>이</b> 있어요.</td></tr>
-          <tr><td class="sino">을 / 를</td><td>object (what you do something to)</td><td>커피<b>를</b> 마셔요.</td></tr>
-          <tr><td class="sino">에</td><td>time, or where you go</td><td>아침<b>에</b> · 병원<b>에</b> 가요.</td></tr>
-          <tr><td class="sino">에서</td><td>where an action happens</td><td>카페<b>에서</b> 공부해요.</td></tr>
-        </table></div>
-        <p style="margin:12px 0 0;font-size:12.5px;">Rule: the first of each pair (은, 이, 을) goes after a <b>consonant ending (받침)</b>; the second (는, 가, 를) goes after a <b>vowel ending</b>.</p>
+        <div id="pz-mission-head">
+          <div class="practice-progress" id="pz-progress"></div>
+          <div class="pz-level" id="pz-level"></div>
+          <div class="practice-word-meaning" id="pz-meaning" style="font-size:15px;margin-bottom:6px;"></div>
+        </div>
+
+        <div class="pz-line" id="pz-line" aria-live="polite"></div>
+        <div class="quiz-feedback pz-feedback" id="pz-feedback"></div>
+
+        <div class="pz-cats" id="pz-cats"></div>
+        <div class="pz-tray" id="pz-tray"></div>
+
+        <div class="canvas-actions pz-actions" style="flex-wrap:wrap;">
+          <button class="mini-btn primary" id="pz-check" type="button">Check ✓</button>
+          <button class="mini-btn" id="pz-undo" type="button">⌫ Undo</button>
+          <button class="mini-btn" id="pz-clear" type="button">Reset</button>
+          <button class="mini-btn" id="pz-speak" type="button">🔊 Listen</button>
+          <button class="mini-btn" id="pz-hint" type="button">💡 Hint</button>
+          <button class="mini-btn primary" id="pz-next" type="button">Next →</button>
+        </div>
+        <div class="canvas-actions" style="margin-top:8px;">
+          <button class="mini-btn" id="pz-peek" type="button" aria-pressed="false">👀 Meaning peek: off</button>
+        </div>
+        <p style="margin:10px 0 0;font-size:12.5px;text-align:center;">Turn on <b>Meaning peek</b>, then tap any piece to flip it and see what it means.</p>
       </div>
 
-      <div class="lesson-card">
-        <h3>🎯 Put the words in order</h3>
-        <div class="practice-progress" id="sb-progress">1 / 12</div>
-        <div class="practice-word-meaning" id="sb-meaning"></div>
-        <div class="sb-line" id="sb-line"></div>
-        <div class="sb-bank" id="sb-bank"></div>
-        <div class="canvas-actions">
-          <button class="mini-btn primary" id="sb-check" type="button">Check ✓</button>
-          <button class="mini-btn" id="sb-reset" type="button">Reset</button>
-          <button class="mini-btn" id="sb-speak" type="button">🔊 Listen</button>
-          <button class="mini-btn primary" id="sb-next" type="button">Next →</button>
+      <div class="lesson-card pz-card" id="fm-card">
+        <h3>🎛️ Free Sentence Maker — mix any words</h3>
+        <p>Pick any words from the Daily Words lists and combine them however you like. The small particles (은/는, 을/를, 에, 에서…) are chosen for you and snap on automatically. Tap a piece to flip it and see what it means.</p>
+        <div class="fm-grid">
+          <div class="fm-field"><label for="fm-subj">Who / What · 누가 · 무엇이</label><select id="fm-subj"></select></div>
+          <div class="fm-field"><label for="fm-subjp">Particle after the “who” word</label><select id="fm-subjp"></select></div>
+          <div class="fm-field"><label for="fm-time">When · 언제</label><select id="fm-time"></select></div>
+          <div class="fm-field"><label for="fm-place">Where · 어디서</label><select id="fm-place"></select></div>
+          <div class="fm-field"><label for="fm-obj">What · 무엇을</label><select id="fm-obj"></select></div>
+          <div class="fm-field"><label for="fm-verb">Action · 동사</label><select id="fm-verb"></select></div>
         </div>
-        <div class="quiz-feedback" id="sb-feedback" style="margin-top:12px;"></div>
-      </div>
-
-      <div class="lesson-card">
-        <h3>🎛️ Mix &amp; Match — make your own sentence</h3>
-        <p>Pick a time, a place, and something to do. Watch how 을 / 를 changes by itself!</p>
-        <div class="mm-row">
-          <select id="mm-when" aria-label="When"></select>
-          <select id="mm-where" aria-label="Where"></select>
-          <select id="mm-what" aria-label="What"></select>
+        <div class="fm-checks">
+          <label><input type="checkbox" id="fm-neg"> Make it negative (안)</label>
+          <label><input type="checkbox" id="fm-q"> Make it a question (?)</label>
         </div>
-        <div class="grammar-ex"><div><div class="kr" id="mm-kr"></div><div class="en" id="mm-en"></div></div><button class="ex-speak" type="button" id="mm-speak" aria-label="Listen">🔊</button></div>
-        <p style="margin:10px 0 0;font-size:12.5px;" id="mm-note"></p>
+        <div class="pz-line fm-out" id="fm-line" aria-live="polite"></div>
+        <div class="fm-kr" id="fm-kr"></div>
+        <div class="fm-why" id="fm-why"></div>
+        <div class="fm-note" id="fm-note"></div>
+        <div class="canvas-actions" style="flex-wrap:wrap;">
+          <button class="mini-btn primary" id="fm-speak" type="button">🔊 Listen</button>
+          <button class="mini-btn" id="fm-random" type="button">🎲 Surprise me</button>
+          <button class="mini-btn" id="fm-reset" type="button">Reset</button>
+        </div>
       </div>
     </section>
 
@@ -1363,6 +1622,89 @@
   </main>
   </div>
 
+  <div id="chapter-6" class="chapter-section">
+    <div class="lesson-card" style="margin:0 0 18px;max-width:none;">
+      <h3>✍️ My Notes — write, organize and save</h3>
+      <p>Your own notebook for new words, sentences and study logs. Type <b>/</b> for blocks (headings, lists, to-dos…), drag the <b>⋮⋮</b> handle to reorder. Everything saves automatically <b>in this browser</b> — no account needed.</p>
+    </div>
+    <div class="nb-app" id="nb-app">
+      <aside class="nb-side">
+        <h4>Pages</h4>
+        <input class="nb-search" id="nb-search" type="search" placeholder="Search pages…" aria-label="Search pages">
+        <div class="nb-pages" id="nb-pages"></div>
+        <div class="nb-side-actions">
+          <button class="mini-btn primary" id="nb-new" type="button">＋ New page</button>
+          <button class="mini-btn" id="nb-backup" type="button">⬇ Back up all (.json)</button>
+          <button class="mini-btn" id="nb-restore" type="button">⬆ Restore from backup</button>
+          <input type="file" id="nb-file" accept="application/json,.json" hidden>
+        </div>
+      </aside>
+      <section class="nb-main">
+        <div class="nb-bar">
+          <span class="nb-status" id="nb-status">Saved ✓</span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="mini-btn" id="nb-listen" type="button">🔊 Read block aloud</button>
+            <button class="mini-btn" id="nb-md" type="button">⬇ Page as .md</button>
+          </span>
+        </div>
+        <div class="nb-titlerow">
+          <button class="nb-icon" id="nb-icon" type="button" title="Change icon" aria-label="Change page icon">📝</button>
+          <input class="nb-title" id="nb-title" type="text" placeholder="Untitled" aria-label="Page title" maxlength="120">
+        </div>
+        <div class="nb-blocks" id="nb-blocks"></div>
+        <p class="nb-help"><b>Shortcuts:</b> <kbd>/</kbd> block menu · <kbd>#</kbd> <kbd>##</kbd> <kbd>###</kbd> + space = headings · <kbd>-</kbd> + space = bullet · <kbd>1.</kbd> + space = numbered · <kbd>[]</kbd> + space = to-do · <kbd>&gt;</kbd> + space = quote · <kbd>---</kbd> = divider · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> moves a block · <kbd>Shift</kbd>+<kbd>Enter</kbd> = new line inside a block.<br>Notes live only in this browser on this device. Use <b>Back up all</b> now and then — clearing browser data would erase them.</p>
+      </section>
+    </div>
+    <div class="nb-menu" id="nb-menu" hidden></div>
+  </div>
+
+  <div id="chapter-7" class="chapter-section">
+    <div class="cb-wrap">
+      <div class="lesson-card" style="margin:0 0 16px;max-width:none;">
+        <h3>💬 Community Board — write for everyone</h3>
+        <p>Leave a Korean sentence, a question or a tip. Everyone who opens this site can read it, and new posts appear live.</p>
+      </div>
+      <div class="cb-mode demo" id="cb-mode">Connecting…</div>
+      <form class="cb-form" id="cb-form" autocomplete="off">
+        <input type="text" id="cb-name" maxlength="30" placeholder="Your name or nickname" aria-label="Your name">
+        <input type="text" id="cb-hp" class="cb-hp" tabindex="-1" aria-hidden="true">
+        <textarea id="cb-text" maxlength="500" placeholder="Write something in Korean or English… (최대 500자)" aria-label="Message"></textarea>
+        <div class="cb-row"><span id="cb-count">0 / 500</span><button class="mini-btn primary" id="cb-send" type="submit">Post ✎</button></div>
+        <div class="cb-msg" id="cb-msg" aria-live="polite"></div>
+      </form>
+      <div id="cb-list"></div>
+
+      <details class="cb-setup" id="cb-setup">
+        <summary>🔧 Owner setup (Firebase) — do this once to make the board shared</summary>
+        <ol>
+          <li>Go to <b>console.firebase.google.com</b> → <b>Add project</b> (Analytics can be off).</li>
+          <li><b>Build → Firestore Database → Create database</b> (production mode, any region).</li>
+          <li>Open the <b>Rules</b> tab, paste the rules below, press <b>Publish</b>.</li>
+          <li><b>Project settings (⚙) → General → Your apps → Web (&lt;/&gt;)</b>, register an app, and copy the <code>firebaseConfig</code> values.</li>
+          <li>Paste them into <code>FIREBASE_CONFIG</code> in <code>index.html</code> (search for that word), then upload the file to GitHub again.</li>
+          <li>Optional: <b>Authentication → Settings → Authorized domains</b> should contain <code>crystaltheclear.github.io</code> (it usually does by default).</li>
+        </ol>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /posts/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name','text','createdAt'])
+        &amp;&amp; request.resource.data.name is string
+        &amp;&amp; request.resource.data.name.size() &lt;= 30
+        &amp;&amp; request.resource.data.text is string
+        &amp;&amp; request.resource.data.text.size() &gt;= 1
+        &amp;&amp; request.resource.data.text.size() &lt;= 500
+        &amp;&amp; request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}</pre>
+        <p style="margin:6px 0 0;">Visitors can only <b>add</b> posts. To remove a post, open the Firestore console and delete the document yourself. The Firebase config values are not secrets — the rules above are what protect your data.</p>
+      </details>
+    </div>
+  </div>
+
   <footer>Trace each letter with your finger or mouse, on the Vowels / Consonants tabs · Pronunciation uses your browser's built-in speech synthesis.</footer>
 </div>
 
@@ -1474,11 +1816,14 @@ tabs.forEach(t => t.addEventListener('click', () => {
 // ---------- Chapters ----------
 const chapterTabs = document.querySelectorAll('.chapter-tab');
 const chapterSections = {
+  0: document.getElementById('chapter-0'),
   1: document.getElementById('chapter-1'),
   2: document.getElementById('chapter-2'),
   3: document.getElementById('chapter-3'),
   4: document.getElementById('chapter-4'),
   5: document.getElementById('chapter-5'),
+  6: document.getElementById('chapter-6'),
+  7: document.getElementById('chapter-7'),
 };
 chapterTabs.forEach(t => t.addEventListener('click', () => {
   chapterTabs.forEach(x => x.classList.remove('active'));
@@ -2087,15 +2432,15 @@ const wordThemes = {
   ],
 };
 
-function renderWordGrid(containerId, data){
+function renderWordGrid(containerId, data, meaningOnly){
   const container = document.getElementById(containerId);
   data.forEach(item => {
     const card = document.createElement('div');
-    card.className = 'word-card';
+    card.className = 'word-card' + (meaningOnly ? ' meaning-only' : '');
     card.innerHTML =
       '<div class="word-card-inner">' +
         '<div class="word-card-face front"><div class="kr">' + item.kr + '</div></div>' +
-        '<div class="word-card-face back"><div class="roman">' + item.roman + '</div><div class="meaning">' + item.mean + '</div></div>' +
+        '<div class="word-card-face back">' + (meaningOnly ? '' : '<div class="roman">' + item.roman + '</div>') + '<div class="meaning">' + item.mean + '</div></div>' +
       '</div>' +
       '<button class="word-speak" type="button" aria-label="Listen">🔊</button>';
     card.addEventListener('click', () => card.classList.toggle('flipped'));
@@ -3040,7 +3385,7 @@ function showDailyTheme(key){
   dwThemesEl.querySelectorAll('.dw-theme').forEach(b => b.classList.toggle('active', b.dataset.key === key));
   dwGridEl.innerHTML = '';
   const th = dailyThemes.find(t => t.key === key);
-  renderWordGrid('dw-grid', th.words);
+  renderWordGrid('dw-grid', th.words, true);
 }
 dailyThemes.forEach((th, i) => {
   const b = document.createElement('button');
@@ -3053,99 +3398,511 @@ dailyThemes.forEach((th, i) => {
 });
 showDailyTheme('home');
 
-// --- Build a sentence
-const sbSentences = [
-  {parts:['저는','커피를','마셔요'], p:'.', mean:'I drink coffee.'},
-  {parts:['저는','아침에','빵을','먹어요'], p:'.', mean:'I eat bread in the morning.'},
-  {parts:['오늘','친구를','만나요'], p:'.', mean:'I meet a friend today.'},
-  {parts:['내일','병원에','가요'], p:'.', mean:'I go to the hospital tomorrow.'},
-  {parts:['저는','카페에서','공부해요'], p:'.', mean:'I study at a cafe.'},
-  {parts:['지금','버스를','기다려요'], p:'.', mean:'I am waiting for the bus now.'},
-  {parts:['편의점에서','물을','사요'], p:'.', mean:'I buy water at the convenience store.'},
-  {parts:['저는','매일','지하철을','타요'], p:'.', mean:'I ride the subway every day.'},
-  {parts:['주말에','시장에','가요'], p:'.', mean:'I go to the market on weekends.'},
-  {parts:['밤에','침대에서','자요'], p:'.', mean:'I sleep in bed at night.'},
-  {parts:['저는','우산이','있어요'], p:'.', mean:'I have an umbrella.'},
-  {parts:['화장실이','어디예요'], p:'?', mean:'Where is the restroom?'},
-];
-const sbLine = document.getElementById('sb-line');
-const sbBank = document.getElementById('sb-bank');
-const sbFeedback = document.getElementById('sb-feedback');
-let sbIdx = 0, sbPlaced = [], sbTiles = [];
-function sbShuffle(arr){
-  const a = arr.slice();
-  do { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
-  while(a.length > 1 && a.every((x, k) => x === arr[k]));
-  return a;
-}
-function sbRender(){
-  const item = sbSentences[sbIdx];
-  document.getElementById('sb-progress').textContent = (sbIdx + 1) + ' / ' + sbSentences.length;
-  document.getElementById('sb-meaning').textContent = item.mean;
-  sbLine.className = 'sb-line';
-  sbLine.innerHTML = '';
-  sbPlaced.forEach(t => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sb-tile'; b.textContent = t.text;
-    b.addEventListener('click', () => { sbPlaced = sbPlaced.filter(x => x !== t); sbTiles.push(t); sbRender(); });
-    sbLine.appendChild(b);
-  });
-  if(sbPlaced.length){ const pn = document.createElement('span'); pn.className = 'sb-punct'; pn.textContent = item.p; sbLine.appendChild(pn); }
-  sbBank.innerHTML = '';
-  sbTiles.forEach(t => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sb-tile'; b.textContent = t.text;
-    b.addEventListener('click', () => { sbTiles = sbTiles.filter(x => x !== t); sbPlaced.push(t); sbRender(); });
-    sbBank.appendChild(b);
-  });
-}
-function sbLoad(){
-  const item = sbSentences[sbIdx];
-  sbPlaced = [];
-  sbTiles = sbShuffle(item.parts.map((x, i) => ({text:x, i:i}))).map(t => t);
-  sbFeedback.className = 'quiz-feedback'; sbFeedback.textContent = '';
-  sbRender();
-}
-document.getElementById('sb-check').addEventListener('click', () => {
-  const item = sbSentences[sbIdx];
-  if(sbPlaced.length !== item.parts.length){ sbFeedback.className = 'quiz-feedback no'; sbFeedback.textContent = 'Use all the words first.'; return; }
-  const ok = sbPlaced.every((t, k) => t.i === k);
-  sbLine.className = 'sb-line ' + (ok ? 'ok' : 'no');
-  sbFeedback.className = 'quiz-feedback ' + (ok ? 'ok' : 'no');
-  sbFeedback.textContent = ok ? 'Correct! 🎉 ' + item.parts.join(' ') + item.p : 'Not quite — remember the verb goes last.';
-  if(ok) speak(item.parts.join(' ') + item.p);
-});
-document.getElementById('sb-reset').addEventListener('click', sbLoad);
-document.getElementById('sb-speak').addEventListener('click', () => {
-  const item = sbSentences[sbIdx]; speak(item.parts.join(' ') + item.p);
-});
-document.getElementById('sb-next').addEventListener('click', () => { sbIdx = (sbIdx + 1) % sbSentences.length; sbLoad(); });
-sbLoad();
+// --- Sentence Puzzle (word + particle pieces)
+(function(){
+  const CAT = {
+    pron:  {label:'Pronoun · 대명사',  c:'var(--indigo)',     cs:'var(--indigo-soft)'},
+    noun:  {label:'Noun · 명사',      c:'var(--pine)',       cs:'var(--pine-soft)'},
+    time:  {label:'Time · 시간',      c:'#9a7424',           cs:'#f6ecd3'},
+    place: {label:'Place · 장소',     c:'var(--plum)',       cs:'var(--plum-soft)'},
+    verb:  {label:'Verb · 동사',      c:'var(--vermilion)',  cs:'var(--vermilion-soft)'},
+    adv:   {label:'Not · 부정',       c:'#3b6a78',           cs:'#dcebee'},
+    part:  {label:'Particle · 조사',  c:'var(--ink)',        cs:'var(--paper)'},
+  };
+  const CAT_ORDER = ['pron','noun','time','place','verb','adv','part'];
 
-// --- Mix & match
-function hasBatchim(word){
-  const c = word.charCodeAt(word.length - 1) - 0xAC00;
-  return c >= 0 && c % 28 !== 0;
-}
-const mmWhen = [['아침에','in the morning'],['점심에','at lunch time'],['저녁에','in the evening'],['밤에','at night'],['주말에','on the weekend']];
-const mmWhere = [['집','at home'],['카페','at a cafe'],['공원','in the park'],['식당','at a restaurant'],['편의점','at a convenience store']];
-const mmWhat = [['커피','마셔요','drink coffee'],['물','마셔요','drink water'],['빵','먹어요','eat bread'],['밥','먹어요','eat rice'],['책','읽어요','read a book'],['영화','봐요','watch a movie'],['친구','만나요','meet a friend'],['신발','사요','buy shoes']];
-const mmWhenEl = document.getElementById('mm-when'), mmWhereEl = document.getElementById('mm-where'), mmWhatEl = document.getElementById('mm-what');
-mmWhen.forEach((w, i) => mmWhenEl.add(new Option(w[0] + ' (' + w[1] + ')', i)));
-mmWhere.forEach((w, i) => mmWhereEl.add(new Option(w[0] + '에서 (' + w[1] + ')', i)));
-mmWhat.forEach((w, i) => mmWhatEl.add(new Option(w[0] + ' + ' + w[1] + ' (' + w[2] + ')', i)));
-function mmUpdate(){
-  const w1 = mmWhen[mmWhenEl.value], w2 = mmWhere[mmWhereEl.value], w3 = mmWhat[mmWhatEl.value];
-  const part = hasBatchim(w3[0]) ? '을' : '를';
-  const kr = '저는 ' + w1[0] + ' ' + w2[0] + '에서 ' + w3[0] + part + ' ' + w3[1] + '.';
-  document.getElementById('mm-kr').textContent = kr;
-  document.getElementById('mm-en').textContent = 'I ' + w3[2] + ' ' + w2[1] + ' ' + w1[1] + '.';
-  document.getElementById('mm-note').innerHTML = '<b>' + w3[0] + '</b> ends in a ' + (part === '을' ? 'consonant → <b>을</b>' : 'vowel → <b>를</b>') + '.';
-  mmUpdate.kr = kr;
-}
-[mmWhenEl, mmWhereEl, mmWhatEl].forEach(el => el.addEventListener('change', mmUpdate));
-document.getElementById('mm-speak').addEventListener('click', () => speak(mmUpdate.kr));
-mmUpdate();
+  // ----- piece library -----
+  const lib = {};
+  function add(t, cat, en, extra){ lib[t] = Object.assign({t:t, cat:cat, en:en, attach:false}, extra || {}); }
+
+  // pronouns & question words
+  [['저','I (polite)'],['나','I (casual)'],['너','you (casual)'],['우리','we'],['저희','we (humble)'],
+   ['이것','this'],['그것','that'],['여기','here'],['거기','there'],['뭐','what'],['어디','where'],['누구','who']]
+    .forEach(p => add(p[0], 'pron', p[1]));
+
+  // words from the Daily Words tab
+  const themeWords = key => dailyThemes.find(t => t.key === key).words;
+  const standaloneTime = ['오늘','내일','어제','지금','매일','보통','자주','아직','벌써','나중에'];
+  themeWords('home').forEach(w => add(w.kr, 'noun', w.mean));
+  themeWords('food').forEach(w => add(w.kr, w.kr.slice(-1) === '요' ? 'verb' : 'noun', w.mean));
+  themeWords('places').forEach(w => { if(!lib[w.kr]) add(w.kr, 'place', w.mean); });
+  themeWords('time').forEach(w => add(w.kr, w.kr === '시간' ? 'noun' : 'time', w.mean, {standalone: standaloneTime.indexOf(w.kr) >= 0}));
+  themeWords('actions').forEach(w => add(w.kr, 'verb', w.mean, {motion: w.kr === '가요' || w.kr === '와요'}));
+  // a few extra everyday nouns (also used in Mix & Match above)
+  [['친구','friend'],['학생','student'],['책','book'],['영화','movie']].forEach(p => { if(!lib[p[0]]) add(p[0], 'noun', p[1]); });
+  add('안', 'adv', 'not (puts the verb in the negative)');
+
+  // particles (attach = snaps onto the piece in front)
+  [['은','topic marker · after a consonant','topic','cons','는'],
+   ['는','topic marker · after a vowel','topic','vowel','은'],
+   ['이','subject marker · after a consonant','subj','cons','가'],
+   ['가','subject marker · after a vowel','subj','vowel','이'],
+   ['을','object marker · after a consonant','obj','cons','를'],
+   ['를','object marker · after a vowel','obj','vowel','을'],
+   ['와','and / with · after a vowel','with','vowel','과'],
+   ['과','and / with · after a consonant','with','cons','와'],
+   ['이에요','is / am / are · after a consonant','cop','cons','예요'],
+   ['예요','is / am / are · after a vowel','cop','vowel','이에요']]
+    .forEach(p => add(p[0], 'part', p[1], {attach:true, kind:p[2], need:p[3], pair:p[4]}));
+  add('도', 'part', 'also / too', {attach:true, kind:'also'});
+  add('의', 'part', "'s (possessive)", {attach:true, kind:'poss'});
+  add('에', 'part', 'at (time) · to (a place you go)', {attach:true, kind:'loc'});
+  add('에서', 'part', 'at / in (where an action happens)', {attach:true, kind:'locA'});
+
+  // ----- missions -----
+  // groups = what each word-group must be (alternatives allowed); flex = time/place groups may swap places
+  const missions = [
+    {lv:'Level 1 · who + what + action', en:'I drink coffee.',           groups:[['저는','나는'],['커피를'],['마셔요']],             tray:['저','는','커피','를','마셔요','을','가']},
+    {lv:'Level 1 · who + what + action', en:'I eat bread.',              groups:[['저는','나는'],['빵을'],['먹어요']],               tray:['저','는','빵','을','먹어요','를','이']},
+    {lv:'Level 1 · who + what + action', en:'We drink water.',           groups:[['우리는'],['물을'],['마셔요']],                   tray:['우리','는','물','을','마셔요','를','은']},
+    {lv:'Level 1 · who + what + action', en:'I buy a cell phone.',       groups:[['저는','나는'],['휴대폰을'],['사요']],             tray:['저','는','휴대폰','을','사요','를','은']},
+    {lv:'Level 1 · who + what + action', en:'I meet a friend.',          groups:[['저는','나는'],['친구를'],['만나요']],             tray:['저','는','친구','를','만나요','을','이']},
+    {lv:'Level 1 · who + what + action', en:'I read a book.',            groups:[['저는','나는'],['책을'],['읽어요']],               tray:['저','는','책','을','읽어요','를','가']},
+
+    {lv:'Level 2 · add time and place', en:'I eat bread in the morning.',          groups:[['저는','나는'],['아침에'],['빵을'],['먹어요']],               tray:['저','는','아침','에','빵','을','먹어요','에서'], flex:true},
+    {lv:'Level 2 · add time and place', en:'I go to the hospital tomorrow.',       groups:[['저는','나는'],['내일'],['병원에'],['가요']],                tray:['저','는','내일','병원','에','에','가요'], flex:true},
+    {lv:'Level 2 · add time and place', en:'I study at the cafe.',                 groups:[['저는','나는'],['카페에서'],['공부해요']],                   tray:['저','는','카페','에서','에','공부해요']},
+    {lv:'Level 2 · add time and place', en:'I eat rice at a restaurant.',          groups:[['저는','나는'],['식당에서'],['밥을'],['먹어요']],              tray:['저','는','식당','에서','밥','을','먹어요','에'], flex:true},
+    {lv:'Level 2 · add time and place', en:'I go to the market on the weekend.',   groups:[['저는','나는'],['주말에'],['시장에'],['가요']],               tray:['저','는','주말','에','시장','에','가요','에서'], flex:true},
+    {lv:'Level 2 · add time and place', en:'I eat ramen at home in the evening.',  groups:[['저는','나는'],['저녁에'],['집에서'],['라면을'],['먹어요']],     tray:['저','는','저녁','에','집','에서','라면','을','먹어요','를'], flex:true},
+    {lv:'Level 2 · add time and place', en:'I meet a friend today.',               groups:[['저는','나는'],['오늘'],['친구를'],['만나요']],               tray:['저','는','오늘','에','친구','를','만나요'], flex:true},
+    {lv:'Level 2 · add time and place', en:'I work at the company every day.',     groups:[['저는','나는'],['매일'],['회사에서'],['일해요']],              tray:['저','는','매일','회사','에서','에','일해요'], flex:true},
+
+    {lv:'Level 3 · more particles', en:'I also drink coffee.',                 groups:[['저도','나도'],['커피를'],['마셔요']],                       tray:['저','도','는','커피','를','마셔요']},
+    {lv:'Level 3 · more particles', en:"I don't drink coffee.",                groups:[['저는','나는'],['커피를'],['안'],['마셔요']],                  tray:['저','는','커피','를','안','마셔요','을']},
+    {lv:'Level 3 · more particles', en:'This is milk.',                        groups:[['이것은'],['우유예요']],                                    tray:['이것','은','는','우유','예요','이에요']},
+    {lv:'Level 3 · more particles', en:'Here is a station.',                   groups:[['여기는'],['역이에요']],                                    tray:['여기','는','은','역','이에요','예요']},
+    {lv:'Level 3 · more particles', en:'Where is the restroom?',               groups:[['화장실이'],['어디예요']], p:'?',                             tray:['화장실','이','가','어디','예요','이에요']},
+    {lv:'Level 3 · more particles', en:'What is this?',                        groups:[['이것은'],['뭐예요']], p:'?',                                tray:['이것','은','뭐','예요','이에요','는']},
+    {lv:'Level 3 · more particles', en:'My friend works at a company.',        groups:[['저의'],['친구는'],['회사에서'],['일해요']],                    tray:['저','의','친구','는','회사','에서','일해요','에']},
+    {lv:'Level 3 · more particles', en:'My friend and I meet at the cafe.',    groups:[['저와'],['친구는'],['카페에서'],['만나요']],                   tray:['저','와','과','친구','는','카페','에서','만나요']},
+  ];
+  missions.forEach(m => { if(!m.p) m.p = '.'; });
+
+  // ----- grammar checks (used by both modes) -----
+  function pzBatchim(word){
+    const c = word.charCodeAt(word.length - 1) - 0xAC00;
+    return c >= 0 && c % 28 !== 0;
+  }
+  const STACK = ['topic','subj','obj','also'];
+
+  function buildGroups(line){
+    const groups = [];
+    line.forEach(tile => {
+      if(lib[tile.t].attach && groups.length) groups[groups.length - 1].pieces.push(tile);
+      else groups.push({pieces:[tile]});
+    });
+    groups.forEach(g => { g.text = g.pieces.map(x => x.t).join(''); });
+    return groups;
+  }
+
+  function analyze(groups){
+    const issues = [];
+    groups.forEach(g => {
+      const head = lib[g.pieces[0].t];
+      if(head.attach){ issues.push(head.t + ' is a particle — it has to come right after a word.'); return; }
+      let last = head.t, prevKind = null;
+      for(let k = 1; k < g.pieces.length; k++){
+        const pc = lib[g.pieces[k].t];
+        if(head.cat === 'verb' || head.cat === 'adv'){ issues.push('Particles snap onto nouns, pronouns, time and place words — not onto ' + head.t + '.'); break; }
+        if(pc.need){
+          const hasB = pzBatchim(last);
+          if((pc.need === 'cons') !== hasB) issues.push(last + ' ends in a ' + (hasB ? 'consonant' : 'vowel') + ' → use ' + pc.pair + ' (not ' + pc.t + ').');
+        }
+        if(pc.t === '에' && head.standalone) issues.push(head.t + ' stands on its own — no 에. (아침에, 저녁에, 주말에 take 에; 오늘, 내일, 어제, 지금, 매일 do not.)');
+        if(pc.t === '에서' && head.cat === 'time') issues.push('Time words take 에, not 에서. 에서 is for the place where an action happens.');
+        if(STACK.indexOf(pc.kind) >= 0 && STACK.indexOf(prevKind) >= 0) issues.push("Don't stack particles — 은/는, 이/가, 을/를 and 도 each take the place of the others.");
+        prevKind = pc.kind || prevKind;
+        last = pc.t;
+      }
+    });
+    groups.forEach((g, gi) => {
+      const h = lib[g.pieces[0].t];
+      if(h.cat === 'verb' && gi !== groups.length - 1) issues.push('The verb goes last in a Korean sentence — move ' + h.t + ' to the end.');
+    });
+    const vg = groups.find(g => lib[g.pieces[0].t].cat === 'verb');
+    if(vg){
+      const v = vg.pieces[0].t, motion = !!lib[v].motion;
+      groups.forEach(g => {
+        const h = lib[g.pieces[0].t];
+        if(h.cat === 'place' && g.pieces.length > 1){
+          const p2 = g.pieces[1].t;
+          if(p2 === '에' && !motion) issues.push(h.t + '에 is for going or coming to a place. Where an action happens, use 에서: ' + h.t + '에서 ' + v + '.');
+          if(p2 === '에서' && motion) issues.push('With ' + v + ' (go / come) the place is a destination → use 에: ' + h.t + '에 ' + v + '.');
+        }
+      });
+    }
+    return issues.filter((x, i, a) => a.indexOf(x) === i);
+  }
+
+  function endsProperly(groups){
+    if(!groups.length) return false;
+    const lastG = groups[groups.length - 1];
+    const h = lib[lastG.pieces[0].t];
+    const lastPiece = lib[lastG.pieces[lastG.pieces.length - 1].t];
+    return h.cat === 'verb' || lastPiece.kind === 'cop';
+  }
+
+  function altMatch(text, alts){ return alts.indexOf(text) >= 0; }
+  // 0 = no match, 2 = matches in the expected order, 1 = right pieces, different (still fine) order
+  function matchMission(texts, m){
+    const req = m.groups;
+    if(texts.length !== req.length) return 0;
+    if(m.flex){
+      const n = texts.length - 1;
+      if(!altMatch(texts[n], req[n])) return 0;
+      const used = [];
+      const bt = i => {
+        if(i === n) return true;
+        for(let j = 0; j < n; j++){
+          if(!used[j] && altMatch(texts[i], req[j])){ used[j] = true; if(bt(i + 1)) return true; used[j] = false; }
+        }
+        return false;
+      };
+      if(!bt(0)) return 0;
+      for(let i = 0; i < n; i++) if(!altMatch(texts[i], req[i])) return 1;
+      return 2;
+    }
+    for(let i = 0; i < req.length; i++) if(!altMatch(texts[i], req[i])) return 0;
+    return 2;
+  }
+
+  // ----- state -----
+  const el = id => document.getElementById(id);
+  const lineEl = el('pz-line'), trayEl = el('pz-tray'), fbEl = el('pz-feedback'), catsEl = el('pz-cats');
+  let mode = 'mission', mIdx = 0, uid = 0, peek = false, freeCat = 'pron', solved = false;
+  let line = [], pool = [];
+
+  // legend
+  el('pz-legend').innerHTML = CAT_ORDER.map(k => '<span style="--c:' + CAT[k].c + ';--cs:' + CAT[k].cs + ';"><i></i>' + CAT[k].label + '</span>').join('');
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function setFb(msg, cls){
+    fbEl.className = 'quiz-feedback pz-feedback' + (cls ? ' ' + cls : '');
+    fbEl.innerHTML = msg;
+  }
+  function sentenceText(){
+    const g = buildGroups(line);
+    return g.map(x => x.text).join(' ') + (mode === 'mission' && g.length ? missions[mIdx].p : '');
+  }
+
+  // ----- piece element -----
+  function pieceEl(tile, opts){
+    const info = lib[tile.t], cat = CAT[info.cat];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pz' + (opts.sock ? ' sock' : '') + (opts.knob ? ' knob' : '') + (opts.tray && !info.attach && info.cat !== 'verb' && info.cat !== 'adv' ? ' stem' : '') + (opts.tray && info.attach ? ' part' : '');
+    b.style.setProperty('--c', cat.c);
+    b.style.setProperty('--cs', cat.cs);
+    b.innerHTML = '<span class="pz-t">' + tile.t + '</span><span class="pz-en">' + info.en + '</span>';
+    b.setAttribute('aria-label', tile.t + ' — ' + info.en);
+    return b;
+  }
+
+  function flipPeek(b){
+    b.classList.remove('flipanim'); void b.offsetWidth; b.classList.add('flipanim');
+    setTimeout(() => b.classList.toggle('peek'), 160);
+  }
+
+  // ----- rendering -----
+  function render(){
+    const groups = buildGroups(line);
+    lineEl.innerHTML = '';
+    if(!line.length){
+      const e = document.createElement('span'); e.className = 'pz-empty'; e.textContent = 'Tap pieces below to build your sentence here ↓';
+      lineEl.appendChild(e);
+    }
+    groups.forEach(g => {
+      const w = document.createElement('span'); w.className = 'pz-word';
+      g.pieces.forEach((tile, i) => {
+        const b = pieceEl(tile, {sock: i > 0, knob: i < g.pieces.length - 1});
+        b.addEventListener('click', () => {
+          if(peek){ flipPeek(b); return; }
+          line = line.filter(x => x !== tile);
+          if(mode === 'mission'){ pool.push(tile); pool.sort((a, c) => a.rank - c.rank); }
+          solved = false; clearVerdict(); render();
+          if(mode === 'free') liveCoach();
+        });
+        w.appendChild(b);
+      });
+      lineEl.appendChild(w);
+    });
+    if(mode === 'mission' && line.length){
+      const p = document.createElement('span'); p.className = 'pz-punct'; p.textContent = missions[mIdx].p; lineEl.appendChild(p);
+    }
+
+    trayEl.innerHTML = '';
+    if(mode === 'mission'){
+      pool.forEach(tile => {
+        const b = pieceEl(tile, {tray:true});
+        b.addEventListener('click', () => {
+          if(peek){ flipPeek(b); return; }
+          pool = pool.filter(x => x !== tile); line.push(tile); solved = false; clearVerdict(); render();
+        });
+        trayEl.appendChild(b);
+      });
+      if(!pool.length){ const e = document.createElement('span'); e.className = 'pz-empty'; e.textContent = 'All pieces are in the sentence — press Check ✓'; trayEl.appendChild(e); }
+    } else {
+      Object.keys(lib).filter(t => lib[t].cat === freeCat).forEach(t => {
+        const tile = {t:t};
+        const b = pieceEl(tile, {tray:true});
+        b.addEventListener('click', () => {
+          if(peek){ flipPeek(b); return; }
+          line.push({t:t, uid:++uid}); clearVerdict(); render(); liveCoach();
+        });
+        trayEl.appendChild(b);
+      });
+    }
+    el('pz-undo').disabled = !line.length;
+  }
+  function clearVerdict(){ lineEl.classList.remove('ok', 'no'); }
+
+  function renderCats(){
+    catsEl.innerHTML = '';
+    CAT_ORDER.forEach(k => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'dw-theme' + (k === freeCat ? ' active' : '');
+      b.textContent = CAT[k].label;
+      b.addEventListener('click', () => { freeCat = k; renderCats(); render(); });
+      catsEl.appendChild(b);
+    });
+  }
+
+  // ----- free-build coach -----
+  function liveCoach(){
+    const groups = buildGroups(line);
+    if(!groups.length){ setFb('Pick pieces from the tray. Try 저 + 는 + 커피 + 를 + 마셔요.', 'neutral'); return; }
+    const issues = analyze(groups);
+    if(issues.length){ setFb('⚠️ ' + issues.slice(0, 2).join('<br>⚠️ '), 'no'); lineEl.classList.add('no'); lineEl.classList.remove('ok'); return; }
+    if(endsProperly(groups)){ setFb('✓ Looks right! Tap 🔊 to hear it.', 'ok'); lineEl.classList.add('ok'); lineEl.classList.remove('no'); }
+    else { setFb('So far so good — a sentence ends with a verb or 이에요/예요.', 'neutral'); lineEl.classList.remove('ok', 'no'); }
+  }
+
+  // ----- mission flow -----
+  function loadMission(){
+    const m = missions[mIdx];
+    line = []; solved = false;
+    pool = shuffle(m.tray.map(t => ({t:t, uid:++uid})));
+    pool.forEach((t, i) => { t.rank = i; });
+    el('pz-progress').textContent = (mIdx + 1) + ' / ' + missions.length;
+    el('pz-level').textContent = m.lv;
+    el('pz-meaning').textContent = '“' + m.en + '”';
+    clearVerdict(); setFb('', '');
+    render();
+  }
+  function checkMission(){
+    const m = missions[mIdx];
+    const groups = buildGroups(line);
+    if(!groups.length){ setFb('Tap some pieces first.', 'no'); return; }
+    const issues = analyze(groups);
+    if(issues.length){ lineEl.classList.add('no'); setFb('Not quite — ' + issues[0], 'no'); return; }
+    const texts = groups.map(g => g.text);
+    const r = matchMission(texts, m);
+    if(r){
+      solved = true; lineEl.classList.remove('no'); lineEl.classList.add('ok');
+      const sent = texts.join(' ') + m.p;
+      let msg = 'Correct! 🎉 ' + sent;
+      if(r === 1) msg += '<br><span style="font-weight:500;color:var(--ink-soft);">Your order works too! Most natural: ' + m.groups.map(a => a[0]).join(' ') + m.p + '</span>';
+      setFb(msg, 'ok'); speak(sent);
+      return;
+    }
+    lineEl.classList.add('no');
+    if(texts.length < m.groups.length) setFb('Not quite — something is missing. This sentence has ' + m.groups.length + ' words.', 'no');
+    else if(texts.length > m.groups.length) setFb('Not quite — too many words. This sentence has ' + m.groups.length + ' words.', 'no');
+    else setFb('The grammar is fine, but this says something different. Check each word against “' + m.en + '”', 'no');
+  }
+  function hintMission(){
+    const m = missions[mIdx], texts = buildGroups(line).map(g => g.text);
+    let i = 0; while(i < texts.length && i < m.groups.length && altMatch(texts[i], m.groups[i])) i++;
+    if(i >= m.groups.length){ setFb('Everything is in place — press Check ✓', 'neutral'); return; }
+    const parts = m.groups[i][0], bits = [];
+    let rest = parts;
+    // split the hint word back into its pieces (longest known piece first)
+    while(rest){
+      let found = null;
+      Object.keys(lib).forEach(t => { if(rest.indexOf(t) === 0 && (!found || t.length > found.length)) found = t; });
+      if(!found){ bits.push(rest); break; }
+      bits.push(found); rest = rest.slice(found.length);
+    }
+    setFb('💡 Next word: <b>' + bits.join(' + ') + '</b>' + (bits.length > 1 ? ' → ' + parts : ''), 'neutral');
+  }
+
+  // ----- buttons -----
+  function setMode(next){
+    mode = next; line = []; solved = false;
+    document.querySelectorAll('[data-pzmode]').forEach(b => b.classList.toggle('active', b.dataset.pzmode === mode));
+    const isM = mode === 'mission';
+    el('pz-mission-head').style.display = isM ? '' : 'none';
+    catsEl.style.display = isM ? 'none' : '';
+    el('pz-check').style.display = isM ? '' : 'none';
+    el('pz-hint').style.display = isM ? '' : 'none';
+    el('pz-next').style.display = isM ? '' : 'none';
+    clearVerdict();
+    if(isM) loadMission();
+    else { renderCats(); render(); setFb('Free build: make any sentence. I will tell you if a particle looks wrong.', 'neutral'); }
+  }
+  document.querySelectorAll('[data-pzmode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.pzmode)));
+  el('pz-check').addEventListener('click', checkMission);
+  el('pz-hint').addEventListener('click', hintMission);
+  el('pz-next').addEventListener('click', () => { mIdx = (mIdx + 1) % missions.length; loadMission(); });
+  el('pz-undo').addEventListener('click', () => {
+    if(!line.length) return;
+    const t = line.pop();
+    if(mode === 'mission'){ pool.push(t); pool.sort((a, c) => a.rank - c.rank); }
+    solved = false; clearVerdict(); render();
+    if(mode === 'free') liveCoach(); else setFb('', '');
+  });
+  el('pz-clear').addEventListener('click', () => { if(mode === 'mission') loadMission(); else { line = []; clearVerdict(); render(); liveCoach(); } });
+  el('pz-speak').addEventListener('click', () => {
+    if(mode === 'mission' && !line.length){ speak(missions[mIdx].groups.map(a => a[0]).join(' ') + missions[mIdx].p); return; }
+    const s = sentenceText(); if(s) speak(s);
+  });
+  el('pz-peek').addEventListener('click', () => {
+    peek = !peek;
+    const b = el('pz-peek');
+    b.textContent = '👀 Meaning peek: ' + (peek ? 'on — tap a piece to flip it' : 'off');
+    b.setAttribute('aria-pressed', peek ? 'true' : 'false');
+    b.classList.toggle('primary', peek);
+    document.querySelectorAll('#pz-card .pz.peek').forEach(x => x.classList.remove('peek'));
+  });
+
+  // ===== Free Sentence Maker: pick any words, particles are added automatically =====
+  const fm = id => document.getElementById(id);
+  const OBJ_OK = {
+    '먹어요': ['빵','밥','국','김치','고기','과일','계란','라면','간식'],
+    '마셔요': ['물','커피','차','우유','주스'],
+    '읽어요': ['책'],
+    '봐요':   ['영화','책','친구','시계','거울','휴대폰'],
+    '만나요': ['친구'],
+    '씻어요': ['옷','신발'],
+    '사요':   ['우산','신발','옷','지갑','휴대폰','시계','거울','열쇠','빵','커피','차','우유','주스','고기','과일','계란','라면','간식','책','침대','냉장고'],
+  };
+  const PLACE_FOR = {
+    '먹어요':['집','카페','식당','편의점','공원','회사'], '마셔요':['집','카페','식당','편의점','공원','회사'],
+    '공부해요':['집','카페','회사'], '일해요':['회사','은행','병원','약국','마트','시장','편의점','식당','카페'],
+    '자요':['집'], '읽어요':['집','카페','공원','지하철','버스'], '봐요':['집','카페','공원'],
+    '사요':['마트','시장','편의점'], '만나요':['카페','식당','공원','역','회사'],
+    '일어나요':['집'], '씻어요':['집'], '앉아요':['카페','식당','공원'], '걸어요':['공원'],
+  };
+  const SUBJ_PART = [['topic','은/는 — topic (“as for…”)'], ['subj','이/가 — subject'], ['also','도 — also'], ['none','no particle']];
+  const TIME_ON = ['아침','점심','저녁','밤','주말'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  function fillSel(id, items, noneLabel){
+    const s = fm(id); s.innerHTML = '';
+    if(noneLabel) s.add(new Option(noneLabel, ''));
+    items.forEach(t => s.add(new Option(t + ' — ' + lib[t].en, t)));
+  }
+  const allOf = cat => Object.keys(lib).filter(t => lib[t].cat === cat);
+  const PEOPLE = ['저','나','너','우리','저희','친구','학생'];
+  fillSel('fm-subj', PEOPLE.concat(allOf('noun').filter(t => PEOPLE.indexOf(t) < 0 && t !== '시간')), '— leave out (Korean often drops “I”) —');
+  fm('fm-subjp').innerHTML = '';
+  SUBJ_PART.forEach(p => fm('fm-subjp').add(new Option(p[1], p[0])));
+  fillSel('fm-time', allOf('time'), '— none —');
+  fillSel('fm-place', ['집'].concat(allOf('place').filter(t => t !== '길')), '— none —');
+  fillSel('fm-obj', allOf('noun').filter(t => t !== '학생' && t !== '시간'), '— none —');
+  fillSel('fm-verb', allOf('verb'));
+
+  function fmDefaults(){ return {subj:'저', sp:'topic', time:'', place:'', obj:'커피', verb:'마셔요', neg:false, q:false}; }
+  function fmRead(){
+    return {subj:fm('fm-subj').value, sp:fm('fm-subjp').value, time:fm('fm-time').value, place:fm('fm-place').value,
+            obj:fm('fm-obj').value, verb:fm('fm-verb').value, neg:fm('fm-neg').checked, q:fm('fm-q').checked};
+  }
+  function fmWrite(s){
+    fm('fm-subj').value = s.subj; fm('fm-subjp').value = s.sp; fm('fm-time').value = s.time; fm('fm-place').value = s.place;
+    fm('fm-obj').value = s.obj; fm('fm-verb').value = s.verb; fm('fm-neg').checked = s.neg; fm('fm-q').checked = s.q;
+  }
+
+  // pure function: state -> pieces (groups of pieces), the reasons for each particle, and gentle notes
+  function fmCompose(s){
+    const groups = [], why = [], notes = [];
+    const kindCh = (w, kind) => { const b = pzBatchim(w); return {topic: b ? '은' : '는', subj: b ? '이' : '가', obj: b ? '을' : '를'}[kind]; };
+    const endsIn = w => w + ' ends in a ' + (pzBatchim(w) ? 'consonant' : 'vowel');
+    if(s.subj){
+      const g = [s.subj];
+      if(s.sp === 'also'){ g.push('도'); why.push('도 means “also” — it takes the place of 은/는, 이/가, 을/를.'); }
+      else if(s.sp !== 'none'){ const p = kindCh(s.subj, s.sp); g.push(p); why.push(endsIn(s.subj) + ' → ' + p); }
+      groups.push(g);
+      if(s.subj === '나' || s.subj === '너') notes.push('나 / 너 are casual words — natural with friends. 저 is the polite “I”.');
+      const isPred = s.verb === '맛있어요' || s.verb === '배고파요';
+      if(PEOPLE.indexOf(s.subj) < 0 && !isPred) notes.push(s.subj + ' is a thing, so it can’t do an action like ' + s.verb + '. Try a person as the “who”, or use 맛있어요 (e.g. ' + s.subj + (pzBatchim(s.subj) ? '이' : '가') + ' 맛있어요).');
+      if(s.verb === '맛있어요' && PEOPLE.indexOf(s.subj) >= 0) notes.push('맛있어요 describes food or drinks — try a food as the “who”, e.g. 빵이 맛있어요.');
+      if(s.verb === '배고파요' && PEOPLE.indexOf(s.subj) < 0) notes.push('배고파요 (I’m hungry) is about a person — try 저, 우리 or 친구.');
+    }
+    if(s.time){
+      if(lib[s.time].standalone){ groups.push([s.time]); why.push(s.time + ' stands on its own — no 에.'); }
+      else { groups.push([s.time, '에']); why.push(s.time + ' is a time of day → 에.'); }
+    }
+    const v = lib[s.verb];
+    if(s.place){
+      const p = v.motion ? '에' : '에서';
+      groups.push([s.place, p]);
+      why.push(v.motion ? s.verb + ' (go / come) → the place is a destination → 에' : '에서 = where the action happens (' + s.verb + ')');
+    }
+    if(s.obj){
+      const p = kindCh(s.obj, 'obj');
+      groups.push([s.obj, p]); why.push(endsIn(s.obj) + ' → ' + p);
+      const ok = OBJ_OK[s.verb];
+      if(!ok) notes.push(s.verb + ' doesn’t usually take an object — try setting “What” to none.');
+      else if(ok.indexOf(s.obj) < 0) notes.push('Grammar-wise this works, but it sounds odd: ' + s.verb + ' usually goes with ' + ok.slice(0, 4).join(', ') + (ok.length > 4 ? '…' : '') + '.');
+    }
+    if(s.neg) groups.push(['안']);
+    groups.push([s.verb]);
+    return {groups: groups, why: why, notes: notes, text: groups.map(g => g.join('')).join(' ') + (s.q ? '?' : '.')};
+  }
+
+  // random but sensible combination
+  function fmRandom(){
+    const verbs = allOf('verb').filter(t => t !== '들어요');
+    const verb = pick(verbs);
+    const s = {subj: pick(['저','저','저','우리','친구','나']), sp:'topic', time:'', place:'', obj:'', verb:verb, neg:false, q:false};
+    const times = ['오늘','내일','지금','매일','주말','아침','점심','저녁','밤','보통','자주'];
+    if(Math.random() < 0.65) s.time = pick(times);
+    if(verb === '맛있어요'){ s.subj = pick(OBJ_OK['먹어요'].concat(['김치','커피','차'])); s.sp = 'subj'; }
+    else if(verb === '배고파요'){ s.subj = pick(['저','우리','친구']); }
+    else {
+      if(OBJ_OK[verb]) s.obj = pick(OBJ_OK[verb]);
+      if(verb === '가요' || verb === '와요') s.place = pick(allOf('place').filter(t => t !== '길'));
+      else if(PLACE_FOR[verb] && Math.random() < 0.7) s.place = pick(PLACE_FOR[verb]);
+    }
+    if(Math.random() < 0.15) s.neg = true;
+    if(Math.random() < 0.15) s.q = true;
+    return s;
+  }
+
+  function fmRender(){
+    const s = fmRead();
+    fm('fm-subjp').disabled = !s.subj;
+    const r = fmCompose(s);
+    const box = fm('fm-line'); box.innerHTML = '';
+    r.groups.forEach(g => {
+      const w = document.createElement('span'); w.className = 'pz-word';
+      g.forEach((t, i) => {
+        const b = pieceEl({t:t}, {sock: i > 0, knob: i < g.length - 1});
+        b.addEventListener('click', () => flipPeek(b));
+        w.appendChild(b);
+      });
+      box.appendChild(w);
+    });
+    const p = document.createElement('span'); p.className = 'pz-punct'; p.textContent = s.q ? '?' : '.'; box.appendChild(p);
+    fm('fm-kr').textContent = r.text;
+    fm('fm-why').innerHTML = r.why.length ? '<b>Why these particles?</b><br>' + r.why.map(x => '• ' + x).join('<br>') : '';
+    fm('fm-note').innerHTML = r.notes.map(x => '💡 ' + x).join('<br>');
+    fmRender.text = r.text;
+  }
+  ['fm-subj','fm-subjp','fm-time','fm-place','fm-obj','fm-verb','fm-neg','fm-q'].forEach(id => fm(id).addEventListener('change', fmRender));
+  fm('fm-speak').addEventListener('click', () => speak(fmRender.text));
+  fm('fm-random').addEventListener('click', () => { fmWrite(fmRandom()); fmRender(); speak(fmRender.text); });
+  fm('fm-reset').addEventListener('click', () => { fmWrite(fmDefaults()); fmRender(); });
+  fmWrite(fmDefaults()); fmRender();
+
+
+  setMode('mission');
+})();
 
 // --- Double consonants
 const triRows = [['ㄱ','ㅋ','ㄲ','가','카','까'],['ㄷ','ㅌ','ㄸ','다','타','따'],['ㅂ','ㅍ','ㅃ','바','파','빠'],['ㅈ','ㅊ','ㅉ','자','차','짜'],['ㅅ','—','ㅆ','사','','싸']];
@@ -3188,7 +3945,7 @@ renderWordGrid('tense-words', [
   {kr:'짜요', roman:'jjayo', mean:'salty'}, {kr:'찌개', roman:'jjigae', mean:'Korean stew'},
   {kr:'예뻐요', roman:'yeppeoyo', mean:'pretty'}, {kr:'뜨거워요', roman:'tteugeowoyo', mean:'hot (thing)'},
   {kr:'또', roman:'tto', mean:'again'}, {kr:'아까', roman:'akka', mean:'a little while ago'},
-]);
+], true);
 
 function highlightTense(text){
   let out = '';
@@ -3288,7 +4045,6 @@ function fcRender(){
     document.getElementById('fc-progress').textContent = '0 / 0';
     document.getElementById('fc-en').textContent = '';
     document.getElementById('fc-kr').textContent = '';
-    document.getElementById('fc-roman').textContent = '';
     emptyEl.style.display = '';
     emptyEl.textContent = 'Your review list is empty. Press "Missed it" on a word and it will appear here.';
     return;
@@ -3299,7 +4055,6 @@ function fcRender(){
   document.getElementById('fc-progress').textContent = (fcIdx + 1) + ' / ' + list.length;
   document.getElementById('fc-en').textContent = w.mean;
   document.getElementById('fc-kr').textContent = w.kr;
-  document.getElementById('fc-roman').textContent = w.roman;
 }
 function fcCurrent(){ const l = fcList(); return l.length ? l[fcIdx % l.length] : null; }
 function fcAdvance(){ const l = fcList(); fcIdx = l.length ? (fcIdx + 1) % l.length : 0; fcRender(); }
@@ -4087,6 +4842,745 @@ const schGrammarQuestions = [
 ];
 createMiniQuiz(document.getElementById('sch-grammar-quiz'), schGrammarQuestions);
 
+
+// ===== My Notes: Notion-style block editor (saved in this browser with localStorage) =====
+(function(){
+  const KEY = 'hangul-notes-v1';
+  const $ = id => document.getElementById(id);
+  const els = {pages:$('nb-pages'), blocks:$('nb-blocks'), title:$('nb-title'), icon:$('nb-icon'), status:$('nb-status'), menu:$('nb-menu'), search:$('nb-search')};
+  const ICONS = ['📝','📚','🗓️','💬','⭐','🍜','✈️','🎧','🌱','📌'];
+  const TYPES = [
+    {t:'text',   n:'Text',          d:'Plain paragraph',      i:'¶',  k:'text paragraph plain p'},
+    {t:'h1',     n:'Heading 1',     d:'Big section title',    i:'H1', k:'heading h1 title big'},
+    {t:'h2',     n:'Heading 2',     d:'Medium heading',       i:'H2', k:'heading h2 subtitle'},
+    {t:'h3',     n:'Heading 3',     d:'Small heading',        i:'H3', k:'heading h3 small'},
+    {t:'bullet', n:'Bulleted list', d:'Simple list',          i:'•',  k:'bullet list ul unordered'},
+    {t:'number', n:'Numbered list', d:'1, 2, 3…',             i:'1.', k:'numbered number list ol ordered'},
+    {t:'todo',   n:'To-do list',    d:'Checklist with boxes', i:'☑',  k:'todo to-do task check checklist'},
+    {t:'quote',  n:'Quote',         d:'Capture a sentence',   i:'❝',  k:'quote citation sentence'},
+    {t:'callout',n:'Callout',       d:'Highlighted tip box',  i:'💡', k:'callout note tip highlight'},
+    {t:'code',   n:'Code / words',  d:'Monospace box',        i:'</>',k:'code monospace pre'},
+    {t:'divider',n:'Divider',       d:'Horizontal line',      i:'—',  k:'divider line hr separator'},
+  ];
+  const PH = {text:'', h1:'Heading 1', h2:'Heading 2', h3:'Heading 3', bullet:'List item', number:'List item', todo:'To-do', quote:'Quote', callout:'Type a tip…', code:'Code or words'};
+  const LISTY = {bullet:1, number:1, todo:1};
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const blk = (type, text, checked) => ({id:rid(), type:type, text:text || '', checked:!!checked});
+
+  // ---------- storage ----------
+  let memoryOnly = false;
+  function readStore(){
+    try{ const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }
+    catch(e){ memoryOnly = true; return null; }
+  }
+  function clean(data){
+    if(!data || !Array.isArray(data.pages)) return null;
+    const ok = TYPES.map(x => x.t);
+    const pages = data.pages.slice(0, 500).map(p => ({
+      id: String(p.id || rid()).slice(0, 40), title: String(p.title || '').slice(0, 120), icon: String(p.icon || '📝').slice(0, 8),
+      created: +p.created || Date.now(), updated: +p.updated || Date.now(),
+      blocks: (Array.isArray(p.blocks) ? p.blocks : []).slice(0, 5000).map(b => ({
+        id: String(b.id || rid()).slice(0, 40), type: ok.indexOf(b.type) >= 0 ? b.type : 'text', text: String(b.text || '').slice(0, 20000), checked: !!b.checked}))
+    }));
+    return {pages: pages, current: data.current};
+  }
+  function welcome(){
+    const t = (p, type, text, c) => p.blocks.push(blk(type, text, c));
+    const p = {id:rid(), title:'Welcome to My Notes', icon:'📝', created:Date.now(), updated:Date.now(), blocks:[]};
+    t(p,'callout','This is your own notebook. Everything you type is saved automatically in this browser.');
+    t(p,'h2','Try it');
+    t(p,'todo','Click here and type “/” to open the block menu', true);
+    t(p,'todo','Drag the ⋮⋮ handle on the left to reorder blocks');
+    t(p,'todo','Make a new page from the sidebar');
+    t(p,'h2','Good things to write down');
+    t(p,'bullet','New words — 커피, 학교, 친구');
+    t(p,'bullet','Sentences you made in Chapter 4');
+    t(p,'bullet','Questions for your teacher');
+    t(p,'divider');
+    t(p,'quote','오늘 한국어를 공부했어요.');
+    t(p,'text','');
+    return p;
+  }
+  let state = clean(readStore());
+  if(!state || !state.pages.length){ const w = welcome(); state = {pages:[w], current:w.id}; }
+  if(!state.pages.some(p => p.id === state.current)) state.current = state.pages[0].id;
+
+  let saveTimer = null, dirty = false;
+  function setStatus(msg, warn){ els.status.textContent = msg; els.status.classList.toggle('warn', !!warn); }
+  function persist(){
+    clearTimeout(saveTimer); saveTimer = null;
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); dirty = false; memoryOnly = false;
+      const d = new Date(); setStatus('Saved ✓ ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'));
+    }catch(e){ memoryOnly = true; setStatus('⚠ Can’t save in this browser (private mode or storage full) — use “Back up all”', true); }
+  }
+  function changed(){ cur().updated = Date.now(); dirty = true; setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(persist, 350); }
+  window.addEventListener('pagehide', () => { if(dirty) persist(); });
+  document.addEventListener('visibilitychange', () => { if(document.hidden && dirty) persist(); });
+  window.addEventListener('storage', e => {
+    if(e.key !== KEY || !e.newValue) return;
+    const s = clean(JSON.parse(e.newValue)); if(!s || !s.pages.length) return;
+    state.pages = s.pages; if(!state.pages.some(p => p.id === state.current)) state.current = state.pages[0].id;
+    renderList(); renderPage();
+  });
+
+  const cur = () => state.pages.find(p => p.id === state.current);
+  const idxOf = id => cur().blocks.findIndex(b => b.id === id);
+  const rowOf = id => els.blocks.querySelector('[data-id="' + id + '"]');
+  const textOf = row => row.querySelector('.nb-text');
+
+  // ---------- text / caret helpers ----------
+  const getText = el => el.textContent;
+  function getOffset(el){
+    const sel = getSelection(); if(!sel.rangeCount) return 0;
+    const r = sel.getRangeAt(0), pre = r.cloneRange(); pre.selectNodeContents(el); pre.setEnd(r.startContainer, r.startOffset); return pre.toString().length;
+  }
+  function setCaret(el, off){
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, left = off, r = document.createRange();
+    while((n = w.nextNode())){ if(left <= n.data.length){ r.setStart(n, left); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return; } left -= n.data.length; }
+    r.selectNodeContents(el); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  function focusBlock(id, where){
+    const row = rowOf(id); if(!row) return;
+    const t = textOf(row);
+    if(!t){ const d = row.querySelector('.nb-divider'); if(d) d.focus(); return; }
+    t.focus(); setCaret(t, where === 'start' ? 0 : where >= 0 ? where : getText(t).length);
+  }
+  const collapsedSel = () => { const s = getSelection(); return s.rangeCount && s.isCollapsed; };
+
+  // ---------- rendering ----------
+  function makeRow(b){
+    const row = document.createElement('div');
+    row.className = 'nb-block' + (b.type === 'todo' && b.checked ? ' done' : '');
+    row.dataset.id = b.id; row.dataset.type = b.type;
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'nb-handle'; h.draggable = true; h.textContent = '⋮⋮';
+    h.setAttribute('aria-label', 'Drag to reorder, click for block menu'); h.tabIndex = -1; row.appendChild(h);
+    if(b.type === 'divider'){
+      const d = document.createElement('div'); d.className = 'nb-divider'; d.tabIndex = 0; d.appendChild(document.createElement('hr')); row.appendChild(d); return row;
+    }
+    if(b.type === 'bullet' || b.type === 'number' || b.type === 'callout'){
+      const m = document.createElement('span'); m.className = 'nb-mark'; m.textContent = b.type === 'bullet' ? '•' : b.type === 'callout' ? '💡' : '1.'; row.appendChild(m);
+    }
+    if(b.type === 'todo'){
+      const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'nb-check'; c.checked = b.checked; c.setAttribute('aria-label', 'Done'); row.appendChild(c);
+    }
+    const t = document.createElement('div'); t.className = 'nb-text'; t.contentEditable = 'true'; t.spellcheck = false;
+    t.dataset.ph = PH[b.type] || ''; t.textContent = b.text; row.appendChild(t);
+    return row;
+  }
+  function updateNumbers(){
+    let n = 0;
+    els.blocks.querySelectorAll('.nb-block').forEach(r => {
+      if(r.dataset.type === 'number'){ n++; r.querySelector('.nb-mark').textContent = n + '.'; } else n = 0;
+    });
+  }
+  function renderPage(){
+    const p = cur();
+    els.title.value = p.title; els.icon.textContent = p.icon;
+    if(!p.blocks.length) p.blocks.push(blk('text'));
+    els.blocks.innerHTML = '';
+    p.blocks.forEach(b => els.blocks.appendChild(makeRow(b)));
+    updateNumbers(); closeMenu();
+  }
+  function renderList(){
+    const q = els.search.value.trim().toLowerCase();
+    els.pages.innerHTML = '';
+    state.pages.filter(p => !q || p.title.toLowerCase().indexOf(q) >= 0 || p.blocks.some(b => b.text.toLowerCase().indexOf(q) >= 0)).forEach(p => {
+      const it = document.createElement('div'); it.className = 'nb-pageitem' + (p.id === state.current ? ' active' : ''); it.dataset.pid = p.id;
+      const ic = document.createElement('span'); ic.textContent = p.icon;
+      const ti = document.createElement('span'); ti.className = 'nb-pi-title'; ti.textContent = p.title || 'Untitled';
+      const de = document.createElement('button'); de.type = 'button'; de.className = 'nb-pi-del'; de.textContent = '✕'; de.title = 'Delete page'; de.setAttribute('aria-label', 'Delete page');
+      it.append(ic, ti, de); els.pages.appendChild(it);
+    });
+    if(!els.pages.children.length){ const e = document.createElement('div'); e.className = 'nb-empty'; e.style.cssText = 'padding:10px;font-size:13px;color:var(--ink-soft)'; e.textContent = 'No pages match.'; els.pages.appendChild(e); }
+  }
+
+  // ---------- block operations ----------
+  function insertAfter(idx, b){
+    const p = cur(); p.blocks.splice(idx + 1, 0, b);
+    const row = makeRow(b), prev = rowOf(p.blocks[idx] && p.blocks[idx].id);
+    if(prev) prev.after(row); else els.blocks.appendChild(row);
+    updateNumbers(); return row;
+  }
+  function removeAt(idx){
+    const p = cur(), b = p.blocks[idx]; p.blocks.splice(idx, 1);
+    const r = rowOf(b.id); if(r) r.remove();
+    if(!p.blocks.length){ const nb = blk('text'); p.blocks.push(nb); els.blocks.appendChild(makeRow(nb)); }
+    updateNumbers();
+  }
+  function setType(id, type, text){
+    const b = cur().blocks[idxOf(id)]; if(!b) return;
+    b.type = type; if(text !== undefined) b.text = text; if(type !== 'todo') b.checked = false;
+    const old = rowOf(id), row = makeRow(b); old.replaceWith(row); updateNumbers(); changed();
+    if(type === 'divider'){
+      const i = idxOf(id), next = cur().blocks[i + 1];
+      if(next && next.type === 'text' && !next.text) focusBlock(next.id, 'start');
+      else { const nb = blk('text'); insertAfter(i, nb); focusBlock(nb.id, 'start'); }
+    } else focusBlock(id, -1);
+  }
+  function moveBlock(from, to){
+    const p = cur(); if(to < 0 || to >= p.blocks.length || from === to) return;
+    const [b] = p.blocks.splice(from, 1); p.blocks.splice(to, 0, b);
+    const row = rowOf(b.id), ref = p.blocks[to + 1]; row.remove();
+    if(ref) rowOf(ref.id).before(row); else els.blocks.appendChild(row);
+    updateNumbers(); changed();
+  }
+  function neighbor(id, dir){ const p = cur(), i = idxOf(id) + dir; return p.blocks[i]; }
+
+  // ---------- slash / handle menu ----------
+  let menu = {open:false, kind:'', id:'', items:[], sel:0};
+  function closeMenu(){ menu.open = false; els.menu.hidden = true; }
+  function drawMenu(){
+    els.menu.innerHTML = '';
+    if(!menu.items.length){ const e = document.createElement('div'); e.className = 'nb-empty'; e.textContent = 'No matches'; els.menu.appendChild(e); return; }
+    menu.items.forEach((it, i) => {
+      const d = document.createElement('div'); d.className = 'nb-mi' + (i === menu.sel ? ' sel' : '') + (it.danger ? ' danger' : ''); d.dataset.i = i;
+      d.innerHTML = '<b></b><span><span class="nb-lbl"></span><small></small></span>';
+      d.querySelector('b').textContent = it.i; d.querySelector('.nb-lbl').textContent = it.n; d.querySelector('small').textContent = it.d || '';
+      els.menu.appendChild(d);
+    });
+    const s = els.menu.querySelector('.sel'); if(s) s.scrollIntoView({block:'nearest'});
+  }
+  function openMenu(kind, id, items, anchor){
+    menu = {open:true, kind:kind, id:id, items:items, sel:0};
+    els.menu.hidden = false; drawMenu();
+    const r = anchor.getBoundingClientRect(), mh = Math.min(320, els.menu.scrollHeight), mw = 250;
+    let top = r.bottom + 4; if(top + mh > innerHeight - 8) top = Math.max(8, r.top - mh - 4);
+    els.menu.style.top = top + 'px'; els.menu.style.left = Math.max(8, Math.min(r.left, innerWidth - mw - 8)) + 'px';
+  }
+  function slashItems(q){
+    q = q.toLowerCase();
+    return TYPES.filter(x => !q || (x.n + ' ' + x.k).toLowerCase().indexOf(q) >= 0).map(x => ({i:x.i, n:x.n, d:x.d, t:x.t}));
+  }
+  function runMenu(it){
+    const id = menu.id, kind = menu.kind; closeMenu();
+    if(kind === 'slash') setType(id, it.t, '');
+    else if(kind === 'handle'){
+      const i = idxOf(id);
+      if(it.a === 'up') moveBlock(i, i - 1);
+      else if(it.a === 'down') moveBlock(i, i + 1);
+      else if(it.a === 'dup'){ const b = cur().blocks[i], nb = blk(b.type, b.text, b.checked); insertAfter(i, nb); changed(); }
+      else if(it.a === 'del'){ removeAt(i); changed(); }
+    } else if(kind === 'newpage') newPage(it.a);
+  }
+  els.menu.addEventListener('mousedown', e => e.preventDefault());
+  els.menu.addEventListener('click', e => { const d = e.target.closest('.nb-mi'); if(d && menu.open) runMenu(menu.items[+d.dataset.i]); });
+  document.addEventListener('mousedown', e => { if(menu.open && !els.menu.contains(e.target)) closeMenu(); });
+  window.addEventListener('scroll', () => { if(menu.open && menu.kind !== 'slash') closeMenu(); }, true);
+
+  // ---------- editing events ----------
+  const TRIG = [
+    [/^#$/, 'h1'], [/^##$/, 'h2'], [/^###$/, 'h3'], [/^[-*•]$/, 'bullet'], [/^\d+\.$/, 'number'], [/^\[\]$/, 'todo'], [/^>$/, 'quote'], [/^"$/, 'quote'],
+  ];
+  els.blocks.addEventListener('input', e => {
+    const t = e.target.closest('.nb-text'); if(!t) return;
+    const row = t.closest('.nb-block'), id = row.dataset.id, b = cur().blocks[idxOf(id)]; if(!b) return;
+    let txt = getText(t); if(txt === '' && t.firstChild) t.innerHTML = '';
+    b.text = txt; changed();
+    if(e.isComposing) return;
+    if(b.type === 'text'){
+      const m = txt.match(/^(\S{1,4})[  ]$/);
+      if(m){ const hit = TRIG.find(x => x[0].test(m[1])); if(hit){ setType(id, hit[1], ''); return; } }
+      if(txt === '---'){ setType(id, 'divider', ''); return; }
+    }
+    if(txt.charAt(0) === '/' && txt.indexOf(' ') < 0 && txt.indexOf('\n') < 0 && b.type !== 'code'){
+      const items = slashItems(txt.slice(1));
+      if(items.length || txt.length === 1){ if(!menu.open || menu.kind !== 'slash'){ openMenu('slash', id, items, row); } else { menu.items = items; menu.sel = 0; menu.id = id; drawMenu(); } }
+      else closeMenu();
+    } else if(menu.open && menu.kind === 'slash') closeMenu();
+  });
+  els.blocks.addEventListener('change', e => {
+    if(!e.target.classList.contains('nb-check')) return;
+    const row = e.target.closest('.nb-block'), b = cur().blocks[idxOf(row.dataset.id)];
+    b.checked = e.target.checked; row.classList.toggle('done', b.checked); changed();
+  });
+  els.blocks.addEventListener('keydown', e => {
+    const divider = e.target.closest('.nb-divider'), t = e.target.closest('.nb-text');
+    const row = e.target.closest('.nb-block'); if(!row) return;
+    const id = row.dataset.id, i = idxOf(id), p = cur(), b = p.blocks[i];
+    if(e.isComposing || e.keyCode === 229) return;
+    if(menu.open && menu.kind === 'slash'){
+      if(e.key === 'ArrowDown'){ e.preventDefault(); menu.sel = (menu.sel + 1) % Math.max(1, menu.items.length); drawMenu(); return; }
+      if(e.key === 'ArrowUp'){ e.preventDefault(); menu.sel = (menu.sel - 1 + menu.items.length) % Math.max(1, menu.items.length); drawMenu(); return; }
+      if(e.key === 'Enter' || e.key === 'Tab'){ e.preventDefault(); if(menu.items[menu.sel]) runMenu(menu.items[menu.sel]); else closeMenu(); return; }
+      if(e.key === 'Escape'){ e.preventDefault(); closeMenu(); return; }
+    }
+    if(e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){
+      e.preventDefault(); const to = i + (e.key === 'ArrowUp' ? -1 : 1); moveBlock(i, to);
+      const r2 = rowOf(id), t2 = r2 && textOf(r2); if(t2) t2.focus(); else if(r2) r2.querySelector('.nb-divider').focus(); return;
+    }
+    if(divider){
+      if(e.key === 'Backspace' || e.key === 'Delete'){ e.preventDefault(); const prev = neighbor(id, -1), next = neighbor(id, 1); removeAt(i); changed(); const f = prev || next || cur().blocks[0]; focusBlock(f.id, -1); }
+      else if(e.key === 'Enter'){ e.preventDefault(); const nb = blk('text'); insertAfter(i, nb); changed(); focusBlock(nb.id, 'start'); }
+      else if(e.key === 'ArrowUp'){ const n = neighbor(id, -1); if(n){ e.preventDefault(); focusBlock(n.id, -1); } }
+      else if(e.key === 'ArrowDown'){ const n = neighbor(id, 1); if(n){ e.preventDefault(); focusBlock(n.id, 'start'); } }
+      return;
+    }
+    if(!t) return;
+    const off = getOffset(t), full = getText(t);
+    if(e.key === 'Enter'){
+      if(e.shiftKey || (b.type === 'code' && !(e.ctrlKey || e.metaKey))){
+        e.preventDefault(); const s = getSelection(), r = s.getRangeAt(0); r.deleteContents();
+        r.insertNode(document.createTextNode('\n')); t.normalize();
+        t.querySelectorAll('br').forEach(x => x.remove());
+        const after = off + 1; if(getText(t).length === after) t.appendChild(document.createElement('br'));
+        setCaret(t, after);
+        b.text = getText(t); changed(); return;
+      }
+      e.preventDefault();
+      if(LISTY[b.type] && full === ''){ setType(id, 'text', ''); return; }
+      const before = full.slice(0, off), after = full.slice(off);
+      b.text = before; t.textContent = before;
+      const nt = LISTY[b.type] ? b.type : 'text', nb = blk(nt, after); insertAfter(i, nb); changed(); focusBlock(nb.id, 'start'); return;
+    }
+    if(e.key === 'Backspace' && collapsedSel() && off === 0){
+      e.preventDefault();
+      if(b.type !== 'text'){ setType(id, 'text'); return; }
+      const prev = neighbor(id, -1); if(!prev) return;
+      if(prev.type === 'divider'){ removeAt(i - 1); changed(); focusBlock(id, 'start'); return; }
+      const pl = prev.text.length; prev.text += full; const pr = rowOf(prev.id); textOf(pr).textContent = prev.text;
+      removeAt(i); changed(); focusBlock(prev.id, pl); return;
+    }
+    if(e.key === 'ArrowUp' && collapsedSel() && off === 0 && !e.shiftKey){ const n = neighbor(id, -1); if(n){ e.preventDefault(); focusBlock(n.id, -1); } }
+    if(e.key === 'ArrowDown' && collapsedSel() && off === full.length && !e.shiftKey){ const n = neighbor(id, 1); if(n){ e.preventDefault(); focusBlock(n.id, 'start'); } }
+  });
+  els.blocks.addEventListener('paste', e => {
+    const t = e.target.closest('.nb-text'); if(!t) return;
+    e.preventDefault();
+    const txt = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\r/g, '');
+    const lines = txt.split('\n');
+    const row = t.closest('.nb-block'), id = row.dataset.id, i = idxOf(id), b = cur().blocks[i];
+    if(lines.length === 1 || b.type === 'code'){ document.execCommand('insertText', false, txt); return; }
+    const full = getText(t), off = getOffset(t), tail = full.slice(off);
+    b.text = full.slice(0, off) + lines[0]; t.textContent = b.text;
+    let at = i, last = null;
+    lines.slice(1).forEach((ln, k, arr) => {
+      const isLast = k === arr.length - 1, nb = blk(LISTY[b.type] ? b.type : 'text', ln + (isLast ? tail : '')); insertAfter(at, nb); at++; last = nb;
+    });
+    changed(); if(last) focusBlock(last.id, last.text.length - tail.length);
+  });
+  els.blocks.addEventListener('click', e => {
+    if(e.target === els.blocks){
+      const bl = cur().blocks, l = bl[bl.length - 1];
+      if(l.type === 'text' && !l.text){ focusBlock(l.id, -1); return; }
+      const nb = blk('text'); insertAfter(bl.length - 1, nb); changed(); focusBlock(nb.id, 0); return;
+    }
+    const h = e.target.closest('.nb-handle');
+    if(h){
+      const id = h.closest('.nb-block').dataset.id, i = idxOf(id), n = cur().blocks.length;
+      const items = [];
+      if(i > 0) items.push({i:'↑', n:'Move up', a:'up'});
+      if(i < n - 1) items.push({i:'↓', n:'Move down', a:'down'});
+      items.push({i:'⧉', n:'Duplicate', a:'dup'}, {i:'🗑', n:'Delete', a:'del', danger:true});
+      openMenu('handle', id, items, h);
+    }
+  });
+  // drag & drop reorder (desktop)
+  let dragId = null;
+  els.blocks.addEventListener('dragstart', e => {
+    const h = e.target.closest('.nb-handle'); if(!h){ e.preventDefault(); return; }
+    const row = h.closest('.nb-block'); dragId = row.dataset.id; closeMenu();
+    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); try{ e.dataTransfer.setDragImage(row, 20, 10); }catch(_){}
+    setTimeout(() => row.classList.add('dragging'), 0);
+  });
+  function clearDrop(){ els.blocks.querySelectorAll('.drop-before,.drop-after,.dragging').forEach(r => r.classList.remove('drop-before', 'drop-after', 'dragging')); }
+  els.blocks.addEventListener('dragover', e => {
+    if(!dragId) return; const row = e.target.closest('.nb-block'); if(!row) return;
+    e.preventDefault(); const r = row.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
+    els.blocks.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
+    row.classList.add(before ? 'drop-before' : 'drop-after');
+  });
+  els.blocks.addEventListener('drop', e => {
+    if(!dragId) return; e.preventDefault(); const row = e.target.closest('.nb-block'); if(!row){ clearDrop(); dragId = null; return; }
+    const r = row.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
+    const from = idxOf(dragId); let to = idxOf(row.dataset.id) + (before ? 0 : 1); if(from < to) to--;
+    clearDrop(); dragId = null; moveBlock(from, to);
+  });
+  els.blocks.addEventListener('dragend', () => { clearDrop(); dragId = null; });
+
+  // ---------- pages ----------
+  function selectPage(id){ if(dirty) persist(); state.current = id; renderList(); renderPage(); changedPointer(); }
+  function changedPointer(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  const TEMPLATES = {
+    blank: () => ({title:'', icon:'📝', blocks:[blk('text')]}),
+    journal: () => ({title:'Study journal', icon:'🗓️', blocks:[
+      blk('h2','Today I studied'), blk('todo','Chapter / lesson: '), blk('todo','Practised speaking'),
+      blk('h2','New words'), blk('bullet',''), blk('h2','Sentences I made'), blk('quote',''), blk('h2','Questions'), blk('bullet',''), blk('text','')]}),
+    vocab: () => ({title:'Vocabulary list', icon:'📚', blocks:[
+      blk('callout','Format idea: 한국어 word — meaning'), blk('h2','Words'), blk('number',''), blk('text','')]}),
+    convo: () => ({title:'Conversation notes', icon:'💬', blocks:[
+      blk('h2','Situation'), blk('text',''), blk('h2','Useful lines'), blk('quote',''), blk('h2','Grammar I noticed'), blk('bullet',''), blk('text','')]}),
+  };
+  function newPage(kind){
+    const tpl = (TEMPLATES[kind] || TEMPLATES.blank)();
+    const p = {id:rid(), title:tpl.title, icon:tpl.icon, created:Date.now(), updated:Date.now(), blocks:tpl.blocks};
+    state.pages.push(p); state.current = p.id; renderList(); renderPage(); persist();
+    (kind === 'blank' || !kind ? els.title : els.title).focus();
+    els.pages.scrollTop = els.pages.scrollHeight;
+  }
+  $('nb-new').addEventListener('click', e => {
+    openMenu('newpage', '', [
+      {i:'📝', n:'Blank page', d:'Start empty', a:'blank'}, {i:'🗓️', n:'Study journal', d:'Daily log template', a:'journal'},
+      {i:'📚', n:'Vocabulary list', d:'Numbered word list', a:'vocab'}, {i:'💬', n:'Conversation notes', d:'Lines & grammar', a:'convo'}], e.currentTarget);
+  });
+  els.pages.addEventListener('click', e => {
+    const it = e.target.closest('.nb-pageitem'); if(!it) return;
+    const pid = it.dataset.pid;
+    if(e.target.classList.contains('nb-pi-del')){
+      const btn = e.target;
+      if(!btn.classList.contains('armed')){ btn.classList.add('armed'); btn.textContent = 'Delete?'; setTimeout(() => { btn.classList.remove('armed'); btn.textContent = '✕'; }, 3000); return; }
+      state.pages = state.pages.filter(p => p.id !== pid);
+      if(!state.pages.length){ const w = {id:rid(), title:'', icon:'📝', created:Date.now(), updated:Date.now(), blocks:[blk('text')]}; state.pages.push(w); }
+      if(state.current === pid) state.current = state.pages[0].id;
+      renderList(); renderPage(); persist(); return;
+    }
+    if(pid !== state.current) selectPage(pid);
+  });
+  els.search.addEventListener('input', renderList);
+  els.title.addEventListener('input', () => { cur().title = els.title.value; changed(); const it = els.pages.querySelector('.active .nb-pi-title'); if(it) it.textContent = cur().title || 'Untitled'; });
+  els.title.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); const f = cur().blocks[0]; if(f) focusBlock(f.id, 'start'); } });
+  els.icon.addEventListener('click', () => {
+    const p = cur(), n = (ICONS.indexOf(p.icon) + 1) % ICONS.length; p.icon = ICONS[n]; els.icon.textContent = p.icon; renderList(); changed();
+  });
+
+  // ---------- read aloud / export / import ----------
+  let lastBlockId = null;
+  els.blocks.addEventListener('focusin', e => { const r = e.target.closest('.nb-block'); if(r) lastBlockId = r.dataset.id; });
+  $('nb-listen').addEventListener('click', () => {
+    const sel = String(getSelection()).trim();
+    const b = cur().blocks.find(x => x.id === lastBlockId);
+    const txt = sel || (b && b.text.trim());
+    if(txt && typeof speak === 'function') speak(txt); else setStatus('Click inside a block (or select text) first.');
+  });
+  function download(name, mime, text){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:mime})); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  const safeName = s => (s || 'untitled').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 60) || 'untitled';
+  function toMarkdown(p){
+    let n = 0, prevList = false; const out = ['# ' + (p.title || 'Untitled'), ''];
+    p.blocks.forEach(b => {
+      if(prevList && !LISTY[b.type]) out.push('');
+      prevList = !!LISTY[b.type];
+      n = b.type === 'number' ? n + 1 : 0;
+      const l = b.text.split('\n');
+      const m = {h1:'# ', h2:'## ', h3:'### ', bullet:'- ', number:n + '. ', todo:b.checked ? '- [x] ' : '- [ ] ', quote:'> ', callout:'> 💡 ', text:'', code:''}[b.type];
+      if(b.type === 'divider') out.push('---');
+      else if(b.type === 'code') out.push('```', b.text, '```');
+      else out.push(m + l.join('\n' + (m ? '  ' : '')));
+      if(!LISTY[b.type]) out.push('');
+    });
+    return out.join('\n');
+  }
+  $('nb-md').addEventListener('click', () => { const p = cur(); download(safeName(p.title) + '.md', 'text/markdown', toMarkdown(p)); });
+  $('nb-backup').addEventListener('click', () => {
+    if(dirty) persist();
+    download('my-notes-backup-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json', JSON.stringify({app:'hangul-notes', version:1, exported:new Date().toISOString(), pages:state.pages}, null, 1));
+    setStatus('Backup downloaded ✓');
+  });
+  $('nb-restore').addEventListener('click', () => $('nb-file').click());
+  $('nb-file').addEventListener('change', e => {
+    const f = e.target.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const d = clean(JSON.parse(rd.result)); if(!d || !d.pages.length) throw 0;
+        let added = 0, updated = 0;
+        d.pages.forEach(ip => {
+          const ex = state.pages.find(p => p.id === ip.id);
+          if(!ex){ state.pages.push(ip); added++; }
+          else if(ip.updated > ex.updated){ Object.assign(ex, ip); updated++; }
+        });
+        renderList(); renderPage(); persist(); setStatus('Restored ✓ ' + added + ' new, ' + updated + ' updated');
+      }catch(err){ setStatus('That file isn’t a valid notes backup.', true); }
+    };
+    rd.readAsText(f); e.target.value = '';
+  });
+
+  renderList(); renderPage();
+  if(memoryOnly) setStatus('⚠ Browser storage is blocked — notes won’t persist. Use “Back up all”.', true); else setStatus('Saved ✓');
+})();
+
+
+// ===== Community Board: shared posts through Firebase Firestore (preview mode until configured) =====
+// Paste your Firebase web-app config here (Firebase console → Project settings → Your apps → Web).
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+(function(){
+  const $ = id => document.getElementById(id);
+  const list = $('cb-list'), modeEl = $('cb-mode'), msg = $('cb-msg'), nameEl = $('cb-name'), textEl = $('cb-text');
+  const configured = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+  const DEMO_KEY = 'hangul-board-demo-v1', NAME_KEY = 'hangul-board-name';
+  const safe = (fn, d) => { try{ return fn(); }catch(e){ return d; } };
+  nameEl.value = safe(() => localStorage.getItem(NAME_KEY), '') || '';
+  let backend = null, posts = [];
+
+  function fmt(ts){
+    if(!ts) return 'just now';
+    const d = new Date(ts), diff = (Date.now() - d) / 1000;
+    if(diff < 60) return 'just now';
+    if(diff < 3600) return Math.floor(diff / 60) + ' min ago';
+    if(diff < 86400) return Math.floor(diff / 3600) + ' h ago';
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function render(){
+    list.innerHTML = '';
+    if(!posts.length){ const e = document.createElement('div'); e.className = 'cb-empty'; e.textContent = 'No posts yet — be the first to write one! 🌱'; list.appendChild(e); return; }
+    posts.forEach(p => {
+      const c = document.createElement('div'); c.className = 'cb-post';
+      const meta = document.createElement('div'); meta.className = 'cb-meta';
+      const n = document.createElement('span'); n.className = 'cb-name'; n.textContent = p.name || 'Anonymous';
+      const t = document.createElement('span'); t.textContent = fmt(p.ts);
+      const l = document.createElement('button'); l.type = 'button'; l.className = 'cb-listen'; l.textContent = '🔊'; l.title = 'Listen'; l.setAttribute('aria-label', 'Listen');
+      l.addEventListener('click', () => { if(typeof speak === 'function') speak(p.text); });
+      meta.append(n, t, l);
+      const x = document.createElement('div'); x.className = 'cb-text'; x.textContent = p.text;
+      c.append(meta, x); list.appendChild(c);
+    });
+  }
+  function say(t, err){ msg.textContent = t; msg.classList.toggle('err', !!err); }
+
+  // ----- preview backend (this browser only) -----
+  function demoBackend(){
+    const load = () => safe(() => JSON.parse(localStorage.getItem(DEMO_KEY)), null) || [];
+    return {
+      live: false,
+      subscribe(cb){ cb(load().sort((a, b) => b.ts - a.ts)); },
+      async add(p){ const a = load(); a.push({name:p.name, text:p.text, ts:Date.now()}); safe(() => localStorage.setItem(DEMO_KEY, JSON.stringify(a.slice(-200)))); this.subscribe(r => { posts = r; render(); }); }
+    };
+  }
+  // ----- Firebase backend -----
+  async function firebaseBackend(){
+    const V = '10.14.1', base = 'https://www.gstatic.com/firebasejs/' + V + '/';
+    const [app, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js')]);
+    const db = fs.getFirestore(app.initializeApp(FIREBASE_CONFIG));
+    const col = fs.collection(db, 'posts');
+    return {
+      live: true,
+      subscribe(cb, onErr){
+        return fs.onSnapshot(fs.query(col, fs.orderBy('createdAt', 'desc'), fs.limit(100)), snap => {
+          cb(snap.docs.map(d => { const v = d.data(); return {name:v.name, text:v.text, ts: v.createdAt && v.createdAt.toMillis ? v.createdAt.toMillis() : null}; }));
+        }, onErr);
+      },
+      add(p){ return fs.addDoc(col, {name:p.name, text:p.text, createdAt:fs.serverTimestamp()}); }
+    };
+  }
+
+  async function init(){
+    if(configured){
+      try{
+        backend = await firebaseBackend();
+        backend.subscribe(r => { posts = r; render(); }, () => say('Could not load posts. Check your Firestore rules / config.', true));
+        modeEl.className = 'cb-mode live'; modeEl.textContent = '🟢 Live — posts are shared with everyone who visits.';
+        $('cb-setup').hidden = true; return;
+      }catch(e){ console.warn('Firebase failed', e); modeEl.textContent = '⚠ Could not reach Firebase — showing preview mode.'; }
+    }
+    backend = demoBackend();
+    if(configured !== true || !modeEl.textContent.startsWith('⚠')){ modeEl.className = 'cb-mode demo'; modeEl.textContent = '🟡 Preview mode — posts are saved only in this browser until Firebase is set up (see “Owner setup” below).'; }
+    else modeEl.className = 'cb-mode demo';
+    backend.subscribe(r => { posts = r; render(); });
+  }
+
+  textEl.addEventListener('input', () => { $('cb-count').textContent = textEl.value.length + ' / 500'; });
+  let last = 0;
+  $('cb-form').addEventListener('submit', async e => {
+    e.preventDefault(); if(!backend) return;
+    if($('cb-hp').value) return;                       // bots fill the hidden field
+    const text = textEl.value.trim(), name = (nameEl.value.trim() || 'Anonymous').slice(0, 30);
+    if(!text){ say('Write something first.', true); return; }
+    if(text.length > 500){ say('Too long (max 500).', true); return; }
+    if(Date.now() - last < 5000){ say('Please wait a few seconds before posting again.', true); return; }
+    const btn = $('cb-send'); btn.disabled = true; say('Posting…');
+    try{
+      await backend.add({name:name, text:text}); last = Date.now();
+      safe(() => localStorage.setItem(NAME_KEY, name)); textEl.value = ''; $('cb-count').textContent = '0 / 500'; say('Posted ✓');
+    }catch(err){ say('Could not post. Check your connection or Firestore rules.', true); }
+    btn.disabled = false;
+  });
+  init();
+})();
+
+
+
+// ===== 00 Level Test: tap a level to take a real 4-question test of that "can-do" =====
+(function(){
+  const KEY = 'hangul-level-results-v1', PASS = 3;
+  // t: 'mc' (a = index of the right option in opts as written) | 'order' (words, ans). ko = Korean shown big. listen = hide ko, play audio (Show text button).
+  const Q = {
+    1:[
+      {q:'Which one is written in Hangul (Korean letters)?', opts:['안녕','Hello','你好','こんにちは'], a:0},
+      {q:'What is the Korean writing system called?', opts:['Hangul','Kanji','Hiragana','Pinyin'], a:0},
+      {q:'Which one is the Korean word for “thank you”?', opts:['감사합니다','谢谢','Merci','Danke'], a:0},
+      {q:'Which one is a Korean letter?', opts:['ㄱ','Ω','ß','ñ'], a:0},
+    ],
+    2:[
+      {q:'Which one is a vowel?', opts:['ㅏ','ㄴ','ㅂ','ㅈ'], a:0},
+      {q:'Which one is a consonant?', opts:['ㅗ','ㅁ','ㅣ','ㅜ'], a:1},
+      {q:'Which letter sounds like “m”?', opts:['ㅁ','ㄴ','ㅅ','ㅇ'], a:0},
+      {q:'Which vowel sounds like “oo” in “moon”?', opts:['ㅜ','ㅗ','ㅏ','ㅣ'], a:0},
+    ],
+    3:[
+      {q:'ㄴ + ㅏ makes which syllable?', opts:['나','누','느','니'], a:0},
+      {q:'ㅅ + ㅜ makes which syllable?', opts:['수','소','사','서'], a:0},
+      {q:'Which letters make 한?', opts:['ㅎ + ㅏ + ㄴ','ㅎ + ㅗ + ㄴ','ㅍ + ㅏ + ㄴ','ㅎ + ㅏ + ㅁ'], a:0},
+      {q:'Which syllable has a final consonant (받침)?', opts:['밥','바','보','비'], a:0},
+    ],
+    4:[
+      {q:'Listen and choose the word you hear.', say:'우유', ko:'우유', listen:true, opts:['우유','오리','아이','우리'], a:0},
+      {q:'Which word means “water”?', opts:['물','불','말','발'], a:0},
+      {q:'Which word means “school”?', opts:['학교','한국','학생','친구'], a:0},
+      {q:'Read this word. What is it?', ko:'고양이', opts:['cat','dog','bird','fish'], a:0},
+    ],
+    5:[
+      {q:'Choose the right particle.', ko:'저___ 학생이에요.', opts:['는','를','에','으로'], a:0},
+      {t:'order', q:'Put the words in order: “I study Korean.”', words:['저는','한국어를','공부해요'], ans:'저는 한국어를 공부해요'},
+      {q:'Choose the right ending.', ko:'저는 한국 사람___.', opts:['이에요','예요','가','를'], a:0},
+      {q:'Which sentence says “My name is Mina.”?', opts:['제 이름은 미나예요.','제 이름은 미나를 해요.','저는 이름 미나가.','미나는 저를 이름이에요.'], a:0},
+    ],
+    6:[
+      {q:'Listen. Choose the best answer.', say:'이름이 뭐예요?', ko:'이름이 뭐예요?', listen:true, opts:['민수예요.','학교에 가요.','네, 좋아요.','오후 세 시예요.'], a:0},
+      {q:'Listen. Choose the best answer.', say:'어디에 가요?', ko:'어디에 가요?', listen:true, opts:['학교에 가요.','커피예요.','저는 학생이에요.','네, 괜찮아요.'], a:0},
+      {q:'Listen. Choose the best answer.', say:'커피 좋아해요?', ko:'커피 좋아해요?', listen:true, opts:['네, 좋아해요.','저는 서울에 살아요.','이천 원이에요.','내일 만나요.'], a:0},
+      {q:'Choose the best answer.', ko:'지금 몇 시예요?', opts:['세 시예요.','삼 개예요.','학생이에요.','친구를 만나요.'], a:0},
+    ],
+    7:[
+      {q:'Choose the answer that gives a reason.', ko:'왜 늦었어요?', opts:['차가 막혀서 늦었어요.','네, 늦었어요.','내일 가요.','커피를 마셔요.'], a:0},
+      {q:'Complete the sentence with a reason.', ko:'비가 ___ 집에 있어요.', opts:['와서','가서','먹어서','봐서'], a:0},
+      {q:'Choose the answer that gives a reason.', ko:'왜 한국어를 공부해요?', opts:['한국 드라마를 좋아해서 공부해요.','한국어는 어려워요.','학교에서 공부해요.','매일 공부해요.'], a:0},
+      {q:'Which one gives an example? “I like fruit — for example, apples.”', opts:['저는 과일을 좋아해요. 예를 들어 사과를 좋아해요.','저는 과일을 좋아해요. 그래서 비가 와요.','저는 사과예요. 과일을 먹어요.','저는 과일이 없어요. 사과도 없어요.'], a:0},
+    ],
+    8:[
+      {q:'Choose the most natural reply to keep the conversation going.', ko:'A: 주말에 뭐 했어요?\nB: 영화를 봤어요.\nA: ___', opts:['무슨 영화를 봤어요?','저는 학생이에요.','안녕히 가세요.','얼마예요?'], a:0},
+      {q:'Choose the most natural reply.', ko:'A: 저는 지난주에 제주도에 갔어요.\nB: ___', opts:['정말요? 어땠어요?','그래요. 안녕히 계세요.','저는 커피예요.','네, 제 이름은 민수예요.'], a:0},
+      {q:'Which phrase politely asks someone to say it again?', opts:['다시 한번 말해 주세요.','빨리 가세요.','저는 몰라요.','아니요, 싫어요.'], a:0},
+      {q:'Choose the most natural reply.', ko:'A: 저는 요즘 한국어를 공부해요.\nB: 와, 대단해요! ___', opts:['얼마나 공부했어요?','저는 한국어예요.','어디에서 먹어요?','오늘 월요일이에요.'], a:0},
+    ],
+    9:[
+      {q:'Which one explains a preference with a reason?', opts:['저는 커피보다 차가 더 좋아요. 차가 몸에 좋아서요.','저는 커피예요. 차예요.','커피를 마셔요. 차를 마셔요.','차가 어디에 있어요?'], a:0},
+      {q:'Choose the phrase that means “In my opinion”.', ko:'___ 한국 음식은 맵지만 맛있어요.', opts:['제 생각에는','어제는','저 하고','그래서는'], a:0},
+      {q:'Which sentence politely disagrees?', opts:['그렇게 생각할 수도 있지만, 저는 조금 다르게 생각해요.','아니요, 틀려요. 몰라요.','맞아요. 싫어요.','저는 대답이 없어요.'], a:0},
+      {q:'Why does the speaker prefer the countryside?', ko:'저는 도시보다 시골이 더 좋아요. 조용하고 공기가 좋아서요.', opts:['It is quiet and the air is good.','It has many restaurants.','It is close to school.','It is cheaper.'], a:0},
+    ],
+    10:[
+      {q:'What is the main idea?', ko:'요즘 많은 사람들이 집에서 일하고 있어요. 출퇴근 시간이 줄어서 편하지만, 동료와 이야기할 기회가 적어서 외로움을 느끼는 사람도 있어요.', opts:['Working from home is convenient but can feel lonely.','Everyone prefers the office.','Commuting is getting longer.','People are changing jobs often.'], a:0},
+      {q:'What benefit of working from home is mentioned?', ko:'요즘 많은 사람들이 집에서 일하고 있어요. 출퇴근 시간이 줄어서 편하지만, 동료와 이야기할 기회가 적어서 외로움을 느끼는 사람도 있어요.', opts:['Less time spent commuting.','Higher pay.','More vacation.','Free lunch.'], a:0},
+      {q:'How did the speaker improve their pronunciation?', ko:'저는 처음에는 한국어 발음이 너무 어려웠어요. 하지만 매일 드라마를 보면서 따라 말하다 보니 조금씩 자연스러워졌어요.', opts:['By watching dramas and repeating them every day.','By living in Korea.','By taking a test.','By reading silently.'], a:0},
+      {q:'What does “조금씩 자연스러워졌어요” mean?', ko:'조금씩 자연스러워졌어요.', opts:['It gradually became more natural.','It suddenly became perfect.','It became harder.','It stayed the same.'], a:0},
+    ],
+  };
+  const NAMES = {}; document.querySelectorAll('.lv-row').forEach(r => NAMES[+r.dataset.level] = r.querySelector('.lv-name').textContent);
+  const START = {0:['1','01 · Hangul Basics'],1:['1','01 · Hangul Basics'],2:['1','01 · Hangul Basics'],3:['2','02 · Basic Words'],4:['2','02 · Basic Words'],5:['3','03 · Conversation'],6:['3','03 · Conversation'],7:['5','04 · Daily Life'],8:['5','04 · Daily Life'],9:['5','04 · Daily Life'],10:['5','04 · Daily Life']};
+  const $ = id => document.getElementById(id), rows = Array.from(document.querySelectorAll('.lv-row')), panel = $('lt-panel');
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let results = {}; try{ results = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(results)); }catch(e){} };
+  const myLevel = () => { let n = 0; while(n < 10 && results[n + 1] && results[n + 1].passed) n++; return n; };
+  let placement = false, T = null;
+
+  function paintRows(){
+    rows.forEach(r => {
+      const n = +r.dataset.level, res = results[n]; let b = r.querySelector('.lv-badge');
+      if(!b){ b = document.createElement('span'); b.className = 'lv-badge'; r.querySelector('.lv-what').appendChild(b); }
+      b.className = 'lv-badge' + (res ? (res.passed ? ' ok' : ' no') : '');
+      b.textContent = res ? (res.passed ? '✓ Passed ' : 'Not yet ') + res.score + '/' + res.total : 'Take test';
+      r.setAttribute('aria-pressed', String(!!T && T.level === n));
+    });
+    const m = myLevel(); $('lt-summary').innerHTML = '';
+    const s = document.createElement('span'); s.textContent = m ? 'Confirmed level so far: ' + m + ' · ' + NAMES[m] : 'No level confirmed yet — take the placement test or tap any level.'; $('lt-summary').appendChild(s);
+  }
+  function el(tag, cls, txt){ const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+
+  function start(level, fromPlacement){
+    placement = !!fromPlacement;
+    T = {level:level, i:0, score:0, qs:Q[level].map(q => q.t === 'order' ? q : Object.assign({}, q, {order:shuffle(q.opts.map((o, k) => k))})), answered:false};
+    paintRows(); drawQ(); panel.hidden = false; panel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function head(){
+    const h = el('div', 'lt-head');
+    h.append(el('div', 'lt-lvl', 'Level ' + T.level + ' · ' + NAMES[T.level]), el('div', 'lt-prog', (placement ? 'Placement · ' : '') + 'Question ' + (T.i + 1) + ' of ' + T.qs.length));
+    return h;
+  }
+  function drawQ(){
+    const q = T.qs[T.i]; T.answered = false; panel.innerHTML = '';
+    panel.appendChild(head());
+    panel.appendChild(el('div', 'lt-q', q.q));
+    let koEl = null;
+    if(q.ko){ koEl = el('div', 'lt-ko', q.ko); }
+    if(q.listen){
+      const row = el('div', 'lt-listen'); const b = el('button', 'mini-btn primary', '🔊 Play'); b.type = 'button'; b.addEventListener('click', () => speak(q.say));
+      const sh = el('button', 'mini-btn', 'Show text'); sh.type = 'button'; sh.addEventListener('click', () => { koEl.hidden = false; sh.hidden = true; });
+      row.append(b, sh); panel.appendChild(row); koEl.hidden = true; panel.appendChild(koEl); setTimeout(() => speak(q.say), 250);
+    } else if(koEl){ panel.appendChild(koEl); }
+    const fb = el('div', 'lt-fb'); fb.setAttribute('aria-live', 'polite');
+    if(q.t === 'order') drawOrder(q, fb); else drawMC(q, fb);
+    panel.appendChild(fb);
+    const nav = el('div', 'canvas-actions'); nav.style.marginTop = '10px';
+    const nx = el('button', 'mini-btn primary', T.i + 1 < T.qs.length ? 'Next →' : 'See result →'); nx.type = 'button'; nx.id = 'lt-next'; nx.hidden = true; nx.addEventListener('click', () => { T.i++; if(T.i < T.qs.length) drawQ(); else finish(); });
+    const ex = el('button', 'mini-btn', 'Quit test'); ex.type = 'button'; ex.addEventListener('click', () => { T = null; placement = false; panel.hidden = true; paintRows(); });
+    nav.append(nx, ex); panel.appendChild(nav);
+  }
+  function mark(ok, fb, correctText){
+    T.answered = true; if(ok) T.score++;
+    fb.className = 'lt-fb show ' + (ok ? 'good' : 'bad');
+    fb.textContent = ok ? 'Correct! ✓' : 'Not quite. Answer: ' + correctText;
+    $('lt-next').hidden = false; $('lt-next').focus();
+  }
+  function drawMC(q, fb){
+    const box = el('div', 'lt-opts');
+    q.order.forEach(k => {
+      const b = el('button', 'lt-opt', q.opts[k]); b.type = 'button';
+      b.addEventListener('click', () => {
+        if(T.answered) return;
+        box.querySelectorAll('.lt-opt').forEach(x => { x.disabled = true; if(x.textContent === q.opts[q.a]) x.classList.add('right'); });
+        if(k !== q.a) b.classList.add('wrong');
+        mark(k === q.a, fb, q.opts[q.a]);
+      });
+      box.appendChild(b);
+    });
+    panel.appendChild(box);
+  }
+  function drawOrder(q, fb){
+    const line = el('div', 'lt-line'), bank = el('div', 'lt-bank'), picked = []; let words = shuffle(q.words.map((w, i) => ({w:w, i:i})));
+    if(words.map(x => x.w).join(' ') === q.ans) words = words.reverse();
+    const chk = el('button', 'mini-btn primary', 'Check ✓'); chk.type = 'button';
+    function draw(){
+      line.innerHTML = ''; bank.innerHTML = '';
+      if(!picked.length) line.appendChild(el('span', 'lt-ph', 'Tap the words in order'));
+      picked.forEach(x => { const b = el('button', 'lt-piece', x.w); b.type = 'button'; b.addEventListener('click', () => { if(T.answered) return; picked.splice(picked.indexOf(x), 1); draw(); }); line.appendChild(b); });
+      words.filter(x => picked.indexOf(x) < 0).forEach(x => { const b = el('button', 'lt-piece', x.w); b.type = 'button'; b.addEventListener('click', () => { if(T.answered) return; picked.push(x); draw(); }); bank.appendChild(b); });
+      chk.disabled = picked.length !== words.length || T.answered;
+    }
+    chk.addEventListener('click', () => { if(T.answered) return; chk.disabled = true; mark(picked.map(x => x.w).join(' ') === q.ans, fb, q.ans); });
+    panel.append(line, bank, chk); draw();
+  }
+  function finish(){
+    const total = T.qs.length, passed = T.score >= PASS, lv = T.level;
+    results[lv] = {score:T.score, total:total, passed:passed, at:Date.now()}; save();
+    panel.innerHTML = ''; panel.appendChild(head());
+    panel.appendChild(el('div', 'lt-score ' + (passed ? 'good' : 'bad'), T.score + ' / ' + total));
+    panel.appendChild(el('div', 'lt-q', passed ? 'Level ' + lv + ' confirmed — you can do this! 🎉' : 'Not yet — you need ' + PASS + ' of ' + total + ' to confirm this level.'));
+    const m = myLevel(), st = START[m];
+    const sum = el('div', 'lt-fb show good'); sum.innerHTML = 'Confirmed level so far: <b></b>. Suggested place to study: <b></b>.';
+    const bs = sum.querySelectorAll('b'); bs[0].textContent = m ? m + ' · ' + NAMES[m] : 'none yet'; bs[1].textContent = st[1]; panel.appendChild(sum);
+    const nav = el('div', 'canvas-actions'); nav.style.cssText = 'margin-top:12px;flex-wrap:wrap;';
+    const add = (label, fn, primary) => { const b = el('button', 'mini-btn' + (primary ? ' primary' : ''), label); b.type = 'button'; b.addEventListener('click', fn); nav.appendChild(b); };
+    if(passed && lv < 10) add('Try level ' + (lv + 1) + ' →', () => start(lv + 1, placement), true);
+    if(!passed) add('Retry level ' + lv, () => start(lv, placement), true);
+    if(passed && lv === 10) add('🎉 All levels done', () => {}, true);
+    add('Go to ' + st[1] + ' →', () => { document.querySelector('.chapter-tab[data-chapter="' + st[0] + '"]').click(); window.scrollTo(0, 0); });
+    add('Close', () => { T = null; placement = false; panel.hidden = true; paintRows(); });
+    panel.appendChild(nav); T = Object.assign({}, T, {done:true}); paintRows();
+  }
+  rows.forEach(r => r.addEventListener('click', () => start(+r.dataset.level, false)));
+  $('lt-placement').addEventListener('click', () => { const m = myLevel(); start(Math.min(10, m >= 10 ? 10 : m + 1), true); });
+  $('lt-reset').addEventListener('click', () => { results = {}; save(); T = null; panel.hidden = true; paintRows(); });
+  paintRows();
+})();
+
 </script>
 </body>
-</html>
