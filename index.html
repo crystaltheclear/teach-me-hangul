@@ -1120,23 +1120,23 @@
 
   <main>
     <section class="grid-panel active" id="theme-family">
-      <p class="panel-note">Tap a card to flip it and see the pronunciation and meaning.</p>
+      <p class="panel-note">Tap a card to flip it and see the meaning, then 🔊 to listen.</p>
       <div class="grid word-grid" id="grid-family"></div>
     </section>
     <section class="grid-panel" id="theme-food">
-      <p class="panel-note">Tap a card to flip it and see the pronunciation and meaning.</p>
+      <p class="panel-note">Tap a card to flip it and see the meaning, then 🔊 to listen.</p>
       <div class="grid word-grid" id="grid-food"></div>
     </section>
     <section class="grid-panel" id="theme-days">
-      <p class="panel-note">Tap a card to flip it and see the pronunciation and meaning.</p>
+      <p class="panel-note">Tap a card to flip it and see the meaning, then 🔊 to listen.</p>
       <div class="grid word-grid" id="grid-days"></div>
     </section>
     <section class="grid-panel" id="theme-colors">
-      <p class="panel-note">Tap a card to flip it and see the pronunciation and meaning.</p>
+      <p class="panel-note">Tap a card to flip it and see the meaning, then 🔊 to listen.</p>
       <div class="grid word-grid" id="grid-colors"></div>
     </section>
     <section class="grid-panel" id="theme-animals">
-      <p class="panel-note">Tap a card to flip it and see the pronunciation and meaning.</p>
+      <p class="panel-note">Tap a card to flip it and see the meaning, then 🔊 to listen.</p>
       <div class="grid word-grid" id="grid-animals"></div>
     </section>
     <section class="grid-panel" id="theme-writing">
@@ -2467,11 +2467,11 @@ function renderWordGrid(containerId, data, meaningOnly){
     container.appendChild(card);
   });
 }
-renderWordGrid('grid-family', wordThemes.family);
-renderWordGrid('grid-food', wordThemes.food);
-renderWordGrid('grid-days', wordThemes.days);
-renderWordGrid('grid-colors', wordThemes.colors);
-renderWordGrid('grid-animals', wordThemes.animals);
+renderWordGrid('grid-family', wordThemes.family, true);
+renderWordGrid('grid-food', wordThemes.food, true);
+renderWordGrid('grid-days', wordThemes.days, true);
+renderWordGrid('grid-colors', wordThemes.colors, true);
+renderWordGrid('grid-animals', wordThemes.animals, true);
 
 // ---------- Chapter 2: Writing Practice (one-syllable words) ----------
 const oneSyllableWords = [
