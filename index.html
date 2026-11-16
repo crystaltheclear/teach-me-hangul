@@ -618,6 +618,46 @@
   .lt-fb.show{display:block;} .lt-fb.good{background:var(--pine-soft);color:var(--pine);} .lt-fb.bad{background:var(--vermilion-soft);color:var(--vermilion);}
   .lt-score{font-family:'Noto Serif KR',serif;font-size:54px;font-weight:700;line-height:1.1;margin:4px 0;}
   .lt-score.good{color:var(--pine);} .lt-score.bad{color:var(--vermilion);}
+
+  .hw-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0 0 14px;}
+  .hw-group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;}
+  .hw-glabel{font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;}
+  .hw-chips{display:flex;gap:6px;flex-wrap:wrap;}
+  .hw-chip{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;}
+  .hw-chip:hover{border-color:var(--indigo);}
+  .hw-chip.done{background:var(--pine-soft);color:var(--pine);border-color:transparent;}
+  .hw-chip.on{background:var(--indigo);border-color:var(--indigo);color:#fff;}
+  .hw-topic{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px;}
+  .hw-meta{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--indigo);}
+  .hw-title{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;margin:4px 0 6px;}
+  .hw-prompt{font-size:15px;line-height:1.65;color:var(--ink);}
+  .hw-ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;background:var(--paper);border-radius:10px;padding:8px 12px;}
+  .hw-exlabel{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+  .hw-exko{font-family:'Noto Serif KR',serif;font-size:16px;flex:1;min-width:0;}
+  .hw-count{font-weight:700;font-variant-numeric:tabular-nums;} .hw-count.full{color:var(--vermilion);}
+  .hw-listhead{margin:18px 2px 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+
+  .hwc-bar{height:10px;background:var(--paper-deep);border-radius:999px;overflow:hidden;margin:12px 0 6px;}
+  .hwc-fill{height:100%;width:0;background:var(--pine);border-radius:999px;transition:width .3s ease;}
+  .hwc-count{font-size:13px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .hwc-group{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;}
+  .hwc-ghead{display:flex;justify-content:space-between;gap:10px;background:var(--paper-deep);font-size:12.5px;font-weight:700;color:var(--ink-soft);padding:9px 16px;}
+  .hwc-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 12px;padding:12px 16px;border-top:1px solid var(--line);}
+  .hwc-row:first-of-type{border-top:0;}
+  .ghead + .hwc-row{border-top:0;}
+  .hwc-main{display:flex;gap:12px;align-items:flex-start;flex:1 1 320px;min-width:0;cursor:pointer;}
+  .hwc-check{width:22px;height:22px;margin:2px 0 0;accent-color:var(--pine);flex:0 0 auto;cursor:pointer;}
+  .hwc-text{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .hwc-title{font-weight:700;font-size:15.5px;}
+  .hwc-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--indigo-soft);color:var(--indigo);border-radius:999px;padding:1px 8px;margin-right:8px;vertical-align:1px;}
+  .hwc-sub{font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+  .hwc-ex{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:10px;padding:5px 10px;max-width:100%;margin-left:34px;}
+  .hwc-row.done .hwc-title,.hwc-row.done .hwc-sub{text-decoration:line-through;color:var(--ink-soft);}
+  .hwc-row.done .hwc-tag{background:var(--pine-soft);color:var(--pine);}
+  .hwc-del{margin-left:auto;border:0;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:14px;border-radius:8px;padding:2px 8px;}
+  .hwc-del:hover{background:var(--vermilion-soft);color:var(--vermilion);}
+  .hwc-add{display:flex;gap:8px;margin-top:8px;}
+  .hwc-add input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);}
 </style>
 </head>
 <body>
@@ -637,7 +677,7 @@
     <button class="chapter-tab" data-chapter="5"><span class="num">04</span><span class="lbl">Daily Life</span></button>
     <button class="chapter-tab" data-chapter="4"><span class="num">05</span><span class="lbl">Korean Culture</span></button>
     <button class="chapter-tab" data-chapter="6"><span class="num">06</span><span class="lbl">My Notes</span></button>
-    <button class="chapter-tab" data-chapter="7"><span class="num">07</span><span class="lbl">Community</span></button>
+    <button class="chapter-tab" data-chapter="7"><span class="num">07</span><span class="lbl">Homework</span></button>
   </nav>
 
   <div id="chapter-0" class="chapter-section active">
@@ -1661,47 +1701,25 @@
   <div id="chapter-7" class="chapter-section">
     <div class="cb-wrap">
       <div class="lesson-card" style="margin:0 0 16px;max-width:none;">
-        <h3>💬 Community Board — write for everyone</h3>
-        <p>Leave a Korean sentence, a question or a tip. Everyone who opens this site can read it, and new posts appear live.</p>
+        <h3>✅ Homework checklist</h3>
+        <p>Day 1 to Day 30 follow the ten levels from the Level Test, three days per level. Tick each task when it's done. Your checks are saved in this browser.</p>
+        <div class="hwc-bar" aria-hidden="true"><div class="hwc-fill" id="hwc-fill"></div></div>
+        <div class="hwc-count" id="hwc-count" aria-live="polite"></div>
+        <div class="hw-chips" style="margin-top:10px;" id="hwc-filter" role="group" aria-label="Filter">
+          <button class="hw-chip on" type="button" data-f="all">All</button>
+          <button class="hw-chip" type="button" data-f="todo">To do</button>
+          <button class="hw-chip" type="button" data-f="done">Done</button>
+        </div>
       </div>
-      <div class="cb-mode demo" id="cb-mode">Connecting…</div>
-      <form class="cb-form" id="cb-form" autocomplete="off">
-        <input type="text" id="cb-name" maxlength="30" placeholder="Your name or nickname" aria-label="Your name">
-        <input type="text" id="cb-hp" class="cb-hp" tabindex="-1" aria-hidden="true">
-        <textarea id="cb-text" maxlength="500" placeholder="Write something in Korean or English… (최대 500자)" aria-label="Message"></textarea>
-        <div class="cb-row"><span id="cb-count">0 / 500</span><button class="mini-btn primary" id="cb-send" type="submit">Post ✎</button></div>
-        <div class="cb-msg" id="cb-msg" aria-live="polite"></div>
-      </form>
-      <div id="cb-list"></div>
-
-      <details class="cb-setup" id="cb-setup">
-        <summary>🔧 Owner setup (Firebase) — do this once to make the board shared</summary>
-        <ol>
-          <li>Go to <b>console.firebase.google.com</b> → <b>Add project</b> (Analytics can be off).</li>
-          <li><b>Build → Firestore Database → Create database</b> (production mode, any region).</li>
-          <li>Open the <b>Rules</b> tab, paste the rules below, press <b>Publish</b>.</li>
-          <li><b>Project settings (⚙) → General → Your apps → Web (&lt;/&gt;)</b>, register an app, and copy the <code>firebaseConfig</code> values.</li>
-          <li>Paste them into <code>FIREBASE_CONFIG</code> in <code>index.html</code> (search for that word), then upload the file to GitHub again.</li>
-          <li>Optional: <b>Authentication → Settings → Authorized domains</b> should contain <code>crystaltheclear.github.io</code> (it usually does by default).</li>
-        </ol>
-<pre>rules_version = '2';
-service cloud.firestore {
-  match /databases/{db}/documents {
-    match /posts/{id} {
-      allow read: if true;
-      allow create: if request.resource.data.keys().hasOnly(['name','text','createdAt'])
-        &amp;&amp; request.resource.data.name is string
-        &amp;&amp; request.resource.data.name.size() &lt;= 30
-        &amp;&amp; request.resource.data.text is string
-        &amp;&amp; request.resource.data.text.size() &gt;= 1
-        &amp;&amp; request.resource.data.text.size() &lt;= 500
-        &amp;&amp; request.resource.data.createdAt == request.time;
-      allow update, delete: if false;
-    }
-  }
-}</pre>
-        <p style="margin:6px 0 0;">Visitors can only <b>add</b> posts. To remove a post, open the Firestore console and delete the document yourself. The Firebase config values are not secrets — the rules above are what protect your data.</p>
-      </details>
+      <div id="hwc-list"></div>
+      <div class="lesson-card" style="margin:16px 0 0;max-width:none;">
+        <h3>＋ Extra homework</h3>
+        <form id="hwc-form" class="hwc-add" autocomplete="off">
+          <input type="text" id="hwc-input" maxlength="140" placeholder="Add a task, e.g. “Review level 5 words”" aria-label="New homework task">
+          <button class="mini-btn primary" type="submit">Add</button>
+        </form>
+        <div class="canvas-actions" style="justify-content:flex-start;margin-top:10px;"><button class="mini-btn" id="hwc-reset" type="button">Uncheck everything</button></div>
+      </div>
     </div>
   </div>
 
@@ -5301,111 +5319,94 @@ createMiniQuiz(document.getElementById('sch-grammar-quiz'), schGrammarQuestions)
 })();
 
 
-// ===== Community Board: shared posts through Firebase Firestore (preview mode until configured) =====
-// Paste your Firebase web-app config here (Firebase console → Project settings → Your apps → Web).
-const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
-};
+// ===== Homework checklist: Day 1-30 tasks by level, ticks saved in this browser =====
 (function(){
   const $ = id => document.getElementById(id);
-  const list = $('cb-list'), modeEl = $('cb-mode'), msg = $('cb-msg'), nameEl = $('cb-name'), textEl = $('cb-text');
-  const configured = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-  const DEMO_KEY = 'hangul-board-demo-v1', NAME_KEY = 'hangul-board-name';
-  const safe = (fn, d) => { try{ return fn(); }catch(e){ return d; } };
-  nameEl.value = safe(() => localStorage.getItem(NAME_KEY), '') || '';
-  let backend = null, posts = [];
+  const KEY = 'hangul-hw-checklist-v1';
+  const LEVELS = ['New to Korean','Alphabet Aware','Syllable Builder','Word Reader','Basic Sentence Maker','Everyday Answerer','Reason Giver','Natural Conversation Starter','Opinion Speaker','Advanced Communicator'];
+  // [title, what to do, Korean example]; Day 1..30, three days per level
+  const D = [
+    ['Hello, Hangul','Write 안녕하세요 and your name in Hangul. Add one more Korean word you know.','안녕하세요. 제 이름은 민수예요.'],
+    ['Letters I like','Write 5 Hangul letters you like and say why in a few words.','ㅁ ㅏ ㄴ ㅜ ㄱ'],
+    ['Korean I saw today','Write 3 Korean words you saw or heard today (a sign, a song, a menu).','커피, 지하철, 안녕'],
+    ['Vowels and consonants','Write vowels and consonants you can recognize now.','ㅏ ㅗ ㅜ / ㄱ ㄴ ㅁ'],
+    ['Sounds I can hear','Write 3 words that start with ㅁ or ㄴ.','물, 나무, 마음'],
+    ['Letters in the wild','Copy Hangul from a sign, a package or a screen.','편의점, 출구, 주차'],
+    ['Building syllables','Build syllables from letters: ㄴ+ㅏ=나. Write 5 new ones.','나, 수, 보, 미, 리'],
+    ['Names, syllable by syllable','Write your name and a friend\'s name in Hangul.','민수, 지우'],
+    ['Words with 받침','Write 5 words with a final consonant (받침).','밥, 물, 집, 책, 한국'],
+    ['My room','Write the words for things in your room.','책, 침대, 물, 시계'],
+    ['What I ate','Write the foods and drinks you had today.','빵, 우유, 커피, 밥'],
+    ['Places I passed','Write the places you went by or visited today.','학교, 카페, 집, 공원'],
+    ['About me','Write a short self-introduction with 저는 … 이에요/예요.','저는 학생이에요. 저는 한국어를 공부해요.'],
+    ['What I did today','Write 3 short sentences about today with 먹어요, 가요, 공부해요.','저는 아침에 빵을 먹어요. 학교에 가요.'],
+    ['Someone I know','Write 3 sentences about a friend or family member.','제 친구는 민수예요. 친구는 학생이에요.'],
+    ['오늘 뭐 했어요?','Answer “What did you do today?” in your own words.','오늘 친구를 만났어요. 카페에 갔어요.'],
+    ['Where and when','Write where you went and what time. Use 에, 에서 and a time.','오후 세 시에 도서관에 갔어요.'],
+    ['Do you like it?','Write 3 things you like and 1 you don\'t, with 좋아해요 / 안 좋아해요.','저는 커피를 좋아해요. 비는 안 좋아해요.'],
+    ['Why I learn Korean','Say why you study Korean. Use -아서/어서 or 왜냐하면.','한국 드라마를 좋아해서 한국어를 공부해요.'],
+    ['Weather changed my day','Write how today\'s weather changed your plans. Use … 해서.','비가 와서 집에 있었어요.'],
+    ['Favorite food, with an example','Write about a favorite food and give one example.','저는 한식을 좋아해요. 예를 들어 비빔밥이 맛있어요.'],
+    ['Weekend dialogue','Write a short 2-person dialogue about the weekend.','A: 주말에 뭐 했어요? B: 영화를 봤어요.'],
+    ['Café dialogue','Write a café conversation with at least one follow-up question.','A: 뭐 드릴까요? B: 아메리카노요. 따뜻한 거요?'],
+    ['Reactions','Write a dialogue that uses reactions like 정말요? 대단해요!','A: 저 한국에 가요. B: 정말요? 언제 가요?'],
+    ['A or B?','Say which you prefer, A or B, and why. Use 보다 더 좋아요.','저는 커피보다 차가 더 좋아요. 몸에 좋아서요.'],
+    ['In my opinion','Give an opinion about Korean food, a city or a habit. Start with 제 생각에는.','제 생각에는 한국 음식은 맵지만 맛있어요.'],
+    ['Politely disagree','Write about something you see differently from others, politely.','그렇게 생각할 수도 있지만, 저는 조금 다르게 생각해요.'],
+    ['A short summary','Summarize something you read, watched or heard this week.','이 영화는 친구들의 이야기예요. 마지막이 감동적이었어요.'],
+    ['Before and after','Describe a change in you. Use 처음에는 … 하지만 ….','처음에는 어려웠지만 지금은 조금 자연스러워요.'],
+    ['Looking back','What did you learn in 30 days, and what do you want to do next?','30일 동안 한국어를 공부했어요. 앞으로 더 말하고 싶어요.'],
+  ];
+  let S = {done:{}, custom:[]}; try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v && v.done && Array.isArray(v.custom)) S = v; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+  let filter = 'all';
+  const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; };
+  const show = id => filter === 'all' || (filter === 'done') === !!S.done[id];
 
-  function fmt(ts){
-    if(!ts) return 'just now';
-    const d = new Date(ts), diff = (Date.now() - d) / 1000;
-    if(diff < 60) return 'just now';
-    if(diff < 3600) return Math.floor(diff / 60) + ' min ago';
-    if(diff < 86400) return Math.floor(diff / 3600) + ' h ago';
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  }
-  function render(){
-    list.innerHTML = '';
-    if(!posts.length){ const e = document.createElement('div'); e.className = 'cb-empty'; e.textContent = 'No posts yet — be the first to write one! 🌱'; list.appendChild(e); return; }
-    posts.forEach(p => {
-      const c = document.createElement('div'); c.className = 'cb-post';
-      const meta = document.createElement('div'); meta.className = 'cb-meta';
-      const n = document.createElement('span'); n.className = 'cb-name'; n.textContent = p.name || 'Anonymous';
-      const t = document.createElement('span'); t.textContent = fmt(p.ts);
-      const l = document.createElement('button'); l.type = 'button'; l.className = 'cb-listen'; l.textContent = '🔊'; l.title = 'Listen'; l.setAttribute('aria-label', 'Listen');
-      l.addEventListener('click', () => { if(typeof speak === 'function') speak(p.text); });
-      meta.append(n, t, l);
-      const x = document.createElement('div'); x.className = 'cb-text'; x.textContent = p.text;
-      c.append(meta, x); list.appendChild(c);
-    });
-  }
-  function say(t, err){ msg.textContent = t; msg.classList.toggle('err', !!err); }
-
-  // ----- preview backend (this browser only) -----
-  function demoBackend(){
-    const load = () => safe(() => JSON.parse(localStorage.getItem(DEMO_KEY)), null) || [];
-    return {
-      live: false,
-      subscribe(cb){ cb(load().sort((a, b) => b.ts - a.ts)); },
-      async add(p){ const a = load(); a.push({name:p.name, text:p.text, ts:Date.now()}); safe(() => localStorage.setItem(DEMO_KEY, JSON.stringify(a.slice(-200)))); this.subscribe(r => { posts = r; render(); }); }
-    };
-  }
-  // ----- Firebase backend -----
-  async function firebaseBackend(){
-    const V = '10.14.1', base = 'https://www.gstatic.com/firebasejs/' + V + '/';
-    const [app, fs] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-firestore.js')]);
-    const db = fs.getFirestore(app.initializeApp(FIREBASE_CONFIG));
-    const col = fs.collection(db, 'posts');
-    return {
-      live: true,
-      subscribe(cb, onErr){
-        return fs.onSnapshot(fs.query(col, fs.orderBy('createdAt', 'desc'), fs.limit(100)), snap => {
-          cb(snap.docs.map(d => { const v = d.data(); return {name:v.name, text:v.text, ts: v.createdAt && v.createdAt.toMillis ? v.createdAt.toMillis() : null}; }));
-        }, onErr);
-      },
-      add(p){ return fs.addDoc(col, {name:p.name, text:p.text, createdAt:fs.serverTimestamp()}); }
-    };
-  }
-
-  async function init(){
-    if(configured){
-      try{
-        backend = await firebaseBackend();
-        backend.subscribe(r => { posts = r; render(); }, () => say('Could not load posts. Check your Firestore rules / config.', true));
-        modeEl.className = 'cb-mode live'; modeEl.textContent = '🟢 Live — posts are shared with everyone who visits.';
-        $('cb-setup').hidden = true; return;
-      }catch(e){ console.warn('Firebase failed', e); modeEl.textContent = '⚠ Could not reach Firebase — showing preview mode.'; }
+  function row(id, tag, title, sub, ex, custom){
+    const r = el('div', 'hwc-row' + (S.done[id] ? ' done' : '')); r.dataset.id = id;
+    const lab = el('label', 'hwc-main'), cb = el('input'); cb.type = 'checkbox'; cb.className = 'hwc-check'; cb.checked = !!S.done[id]; cb.setAttribute('aria-label', 'Done: ' + title);
+    cb.addEventListener('change', () => { if(cb.checked) S.done[id] = true; else delete S.done[id]; save(); draw(); });
+    const txt = el('span', 'hwc-text'); const t = el('span', 'hwc-title'); t.append(el('span', 'hwc-tag', tag), document.createTextNode(title)); txt.appendChild(t);
+    if(sub) txt.appendChild(el('span', 'hwc-sub', sub));
+    lab.append(cb, txt); r.appendChild(lab);
+    if(ex){
+      const e = el('div', 'hwc-ex'); e.append(el('span', 'hw-exko', ex));
+      const l = el('button', 'cb-listen', '🔊'); l.type = 'button'; l.title = 'Listen'; l.setAttribute('aria-label', 'Listen to the example');
+      l.addEventListener('click', () => { if(typeof speak === 'function') speak(ex.replace(/\s*\/\s*/g, '. ')); }); e.appendChild(l); r.appendChild(e);
     }
-    backend = demoBackend();
-    if(configured !== true || !modeEl.textContent.startsWith('⚠')){ modeEl.className = 'cb-mode demo'; modeEl.textContent = '🟡 Preview mode — posts are saved only in this browser until Firebase is set up (see “Owner setup” below).'; }
-    else modeEl.className = 'cb-mode demo';
-    backend.subscribe(r => { posts = r; render(); });
+    if(custom){ const d = el('button', 'hwc-del', '✕'); d.type = 'button'; d.title = 'Remove'; d.setAttribute('aria-label', 'Remove task');
+      d.addEventListener('click', () => { S.custom = S.custom.filter(c => c.id !== id); delete S.done[id]; save(); draw(); }); r.appendChild(d); }
+    return r;
   }
-
-  textEl.addEventListener('input', () => { $('cb-count').textContent = textEl.value.length + ' / 500'; });
-  let last = 0;
-  $('cb-form').addEventListener('submit', async e => {
-    e.preventDefault(); if(!backend) return;
-    if($('cb-hp').value) return;                       // bots fill the hidden field
-    const text = textEl.value.trim(), name = (nameEl.value.trim() || 'Anonymous').slice(0, 30);
-    if(!text){ say('Write something first.', true); return; }
-    if(text.length > 500){ say('Too long (max 500).', true); return; }
-    if(Date.now() - last < 5000){ say('Please wait a few seconds before posting again.', true); return; }
-    const btn = $('cb-send'); btn.disabled = true; say('Posting…');
-    try{
-      await backend.add({name:name, text:text}); last = Date.now();
-      safe(() => localStorage.setItem(NAME_KEY, name)); textEl.value = ''; $('cb-count').textContent = '0 / 500'; say('Posted ✓');
-    }catch(err){ say('Could not post. Check your connection or Firestore rules.', true); }
-    btn.disabled = false;
-  });
-  init();
+  function draw(){
+    const box = $('hwc-list'); box.innerHTML = '';
+    LEVELS.forEach((n, li) => {
+      const rows = [0, 1, 2].map(k => { const d = li * 3 + k + 1; return {id:'d' + d, d:d}; }).filter(x => show(x.id));
+      if(!rows.length) return;
+      const g = el('div', 'hwc-group'), done = [0, 1, 2].filter(k => S.done['d' + (li * 3 + k + 1)]).length;
+      const h = el('div', 'hwc-ghead'); h.append(el('span', '', 'Level ' + (li + 1) + ' · ' + n), el('span', 'hwc-gcount', done + '/3')); g.appendChild(h);
+      rows.forEach(x => { const t = D[x.d - 1]; g.appendChild(row(x.id, 'Day ' + x.d, t[0], t[1], t[2], false)); });
+      box.appendChild(g);
+    });
+    const ex = S.custom.filter(c => show(c.id));
+    if(ex.length){ const g = el('div', 'hwc-group'); const h = el('div', 'hwc-ghead'); h.append(el('span', '', 'Extra homework'), el('span', 'hwc-gcount', S.custom.filter(c => S.done[c.id]).length + '/' + S.custom.length)); g.appendChild(h);
+      ex.forEach(c => g.appendChild(row(c.id, 'Extra', c.text, '', '', true))); box.appendChild(g); }
+    if(!box.children.length) box.appendChild(el('div', 'cb-empty', filter === 'done' ? 'Nothing is ticked yet.' : 'All done — nice work! 🎉'));
+    const total = 30 + S.custom.length, n = Object.keys(S.done).filter(k => /^d(\d+)$/.test(k) ? +k.slice(1) <= 30 : S.custom.some(c => c.id === k)).length;
+    $('hwc-count').textContent = n + ' / ' + total + ' done';
+    $('hwc-fill').style.width = (total ? n / total * 100 : 0) + '%';
+  }
+  $('hwc-filter').addEventListener('click', e => { const b = e.target.closest('.hw-chip'); if(!b) return; filter = b.dataset.f;
+    $('hwc-filter').querySelectorAll('.hw-chip').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('hwc-form').addEventListener('submit', e => { e.preventDefault(); const v = $('hwc-input').value.trim(); if(!v) return;
+    S.custom.push({id:'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text:v}); $('hwc-input').value = ''; save(); draw(); });
+  let armed = null;
+  $('hwc-reset').addEventListener('click', e => { const b = e.currentTarget;
+    if(!armed){ b.textContent = 'Tap again to uncheck all'; armed = setTimeout(() => { b.textContent = 'Uncheck everything'; armed = null; }, 3000); return; }
+    clearTimeout(armed); armed = null; b.textContent = 'Uncheck everything'; S.done = {}; save(); draw(); });
+  draw();
 })();
-
-
 
 // ===== 00 Level Test: tap a level to take a real 4-question test of that "can-do" =====
 (function(){
