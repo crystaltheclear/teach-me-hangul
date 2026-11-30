@@ -468,77 +468,6 @@
   .fm-why:empty,.fm-note:empty{display:none;}
   .fm-note{font-size:12.5px;color:#8a5a12;margin:8px 0;line-height:1.55;background:#fbf1dc;border-radius:10px;padding:9px 12px;}
 
-  /* ---------- My Notes: Notion-style block editor ---------- */
-  .nb-app{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start;}
-  .nb-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;}
-  .nb-side h4{margin:2px 6px 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
-  .nb-search{width:100%;font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);margin-bottom:8px;}
-  .nb-pages{overflow:auto;flex:1;min-height:60px;}
-  .nb-pageitem{display:flex;align-items:center;gap:8px;padding:8px 8px;border-radius:10px;cursor:pointer;font-size:14px;color:var(--ink);}
-  .nb-pageitem:hover{background:var(--paper);}
-  .nb-pageitem.active{background:var(--indigo-soft);color:var(--indigo);font-weight:700;}
-  .nb-pageitem .nb-pi-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .nb-pageitem .nb-pi-del{border:0;background:transparent;color:var(--ink-soft);cursor:pointer;border-radius:6px;font-size:12px;padding:2px 6px;opacity:0;}
-  .nb-pageitem:hover .nb-pi-del,.nb-pageitem .nb-pi-del.armed{opacity:1;}
-  .nb-pageitem .nb-pi-del.armed{background:var(--vermilion);color:#fff;}
-  .nb-side-actions{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
-  .nb-side-actions .mini-btn{width:100%;}
-  .nb-main{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 26px 40px;min-height:520px;min-width:0;}
-  .nb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:12px;color:var(--ink-soft);}
-  .nb-status{font-weight:600;}
-  .nb-status.warn{color:var(--vermilion);}
-  .nb-titlerow{display:flex;align-items:center;gap:10px;margin:8px 0 10px;}
-  .nb-icon{font-size:34px;line-height:1;border:0;background:transparent;cursor:pointer;border-radius:10px;padding:4px;}
-  .nb-icon:hover{background:var(--paper);}
-  .nb-title{flex:1;min-width:0;font-family:'Noto Serif KR',serif;font-size:32px;font-weight:700;border:0;outline:0;background:transparent;color:var(--ink);padding:4px 0;}
-  .nb-title::placeholder{color:rgba(34,31,26,.3);}
-  .nb-blocks{padding-bottom:60px;}
-  .nb-block{position:relative;display:flex;align-items:flex-start;gap:4px;padding:2px 0 2px 34px;border-radius:6px;}
-  .nb-block.drop-before::before,.nb-block.drop-after::after{content:"";position:absolute;left:34px;right:0;height:3px;border-radius:2px;background:var(--indigo);}
-  .nb-block.drop-before::before{top:-2px;} .nb-block.drop-after::after{bottom:-2px;}
-  .nb-block.dragging{opacity:.4;}
-  .nb-handle{position:absolute;left:0;top:4px;width:28px;height:26px;border:0;background:transparent;color:rgba(34,31,26,.35);cursor:grab;border-radius:6px;font-size:15px;opacity:0;touch-action:none;}
-  .nb-block:hover .nb-handle,.nb-block:focus-within .nb-handle{opacity:1;}
-  .nb-handle:hover{background:var(--paper);color:var(--ink);}
-  @media (hover:none){.nb-handle{opacity:.7;}}
-  .nb-mark{flex:0 0 auto;min-width:22px;text-align:center;font-size:16px;line-height:1.7;color:var(--ink-soft);user-select:none;}
-  .nb-text{flex:1;min-width:0;outline:0;white-space:pre-wrap;word-break:break-word;line-height:1.7;font-size:16px;padding:1px 2px;}
-  .nb-text:empty::before{content:attr(data-ph);color:rgba(34,31,26,.28);pointer-events:none;}
-  .nb-block:not(:focus-within) .nb-text:empty::before{content:"";}
-  .nb-block[data-type="text"]:focus-within .nb-text:empty::before{content:"Type '/' for commands";}
-  .nb-block[data-type="h1"] .nb-text{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:700;line-height:1.35;margin-top:14px;}
-  .nb-block[data-type="h2"] .nb-text{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;line-height:1.4;margin-top:10px;}
-  .nb-block[data-type="h3"] .nb-text{font-size:18px;font-weight:700;line-height:1.5;margin-top:6px;}
-  .nb-block[data-type="quote"] .nb-text{border-left:4px solid var(--ink);padding-left:12px;font-family:'Noto Serif KR',serif;font-size:17px;}
-  .nb-block[data-type="callout"] .nb-text{background:var(--paper);border-radius:10px;padding:10px 12px;}
-  .nb-block[data-type="callout"] .nb-mark{padding-top:8px;}
-  .nb-block[data-type="code"] .nb-text{background:#2a2722;color:#f3eede;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;border-radius:10px;padding:10px 12px;}
-  .nb-block[data-type="todo"].done .nb-text{text-decoration:line-through;color:var(--ink-soft);}
-  .nb-check{width:18px;height:18px;margin:6px 4px 0 2px;accent-color:var(--pine);cursor:pointer;flex:0 0 auto;}
-  .nb-divider{flex:1;padding:12px 0;outline:0;}
-  .nb-divider hr{border:0;border-top:1.5px solid var(--line);margin:0;}
-  .nb-divider:focus hr{border-top-color:var(--indigo);}
-  .nb-menu{position:fixed;z-index:200;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(34,31,26,.22);padding:6px;width:250px;max-height:320px;overflow:auto;}
-  .nb-menu[hidden]{display:none;}
-  .nb-menu .nb-mi{display:flex;gap:10px;align-items:center;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:14px;}
-  .nb-menu .nb-mi b{width:28px;text-align:center;font-size:15px;background:var(--paper);border-radius:6px;padding:2px 0;}
-  .nb-menu .nb-mi small{display:block;color:var(--ink-soft);font-size:11px;}
-  .nb-menu .nb-mi.sel,.nb-menu .nb-mi:hover{background:var(--indigo-soft);}
-  .nb-menu .nb-mi.danger{color:var(--vermilion);}
-  .nb-menu .nb-empty{padding:10px;font-size:13px;color:var(--ink-soft);}
-  .nb-help{margin:14px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
-  .nb-help kbd{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;}
-  @media (max-width:780px){
-    .nb-app{grid-template-columns:1fr;}
-    .nb-side{position:static;max-height:none;}
-    .nb-pages{max-height:170px;}
-    .nb-main{padding:14px 12px 30px;}
-    .nb-title{font-size:25px;}
-    .nb-block{padding-left:30px;}
-    .nb-block.drop-before::before,.nb-block.drop-after::after{left:30px;}
-    .nb-pageitem .nb-pi-del{opacity:1;}
-  }
-
   /* ---------- Community Board (shared, Firebase) ---------- */
   .cb-wrap{max-width:760px;margin:0 auto;}
   .cb-mode{font-size:12.5px;font-weight:700;border-radius:10px;padding:8px 12px;margin:0 0 12px;}
@@ -658,6 +587,10 @@
   .hwc-del:hover{background:var(--vermilion-soft);color:var(--vermilion);}
   .hwc-add{display:flex;gap:8px;margin-top:8px;}
   .hwc-add input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);}
+
+  .tv-situations{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px;}
+  .tv-lv{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;background:var(--indigo-soft);color:var(--indigo);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:1px;}
+  .tv-intro-line{font-size:14px;color:var(--ink-soft);margin:4px 0 0;}
 </style>
 </head>
 <body>
@@ -676,8 +609,7 @@
     <button class="chapter-tab" data-chapter="3"><span class="num">03</span><span class="lbl">Conversation</span></button>
     <button class="chapter-tab" data-chapter="5"><span class="num">04</span><span class="lbl">Daily Life</span></button>
     <button class="chapter-tab" data-chapter="4"><span class="num">05</span><span class="lbl">Korean Culture</span></button>
-    <button class="chapter-tab" data-chapter="6"><span class="num">06</span><span class="lbl">My Notes</span></button>
-    <button class="chapter-tab" data-chapter="7"><span class="num">07</span><span class="lbl">Homework</span></button>
+    <button class="chapter-tab" data-chapter="7"><span class="num">06</span><span class="lbl">Homework</span></button>
   </nav>
 
   <div id="chapter-0" class="chapter-section active">
@@ -1169,6 +1101,7 @@
     <button class="convo-tab active" data-topic="greetings">Conversation 1 · 인사</button>
     <button class="convo-tab" data-topic="family">Conversation 2 · 가족</button>
     <button class="convo-tab" data-topic="school">Conversation 3 · 학교</button>
+    <button class="convo-tab" data-topic="travel">Conversation 4 · 여행</button>
   </nav>
 
   <main>
@@ -1330,6 +1263,12 @@
           <div class="quiz-box" id="sch-grammar-quiz"></div>
         </div>
       </div>
+    </section>
+    <section class="grid-panel" id="topic-travel">
+      <p class="panel-note">Travel conversations for <b>Level 6–7</b> (Everyday Answerer · Reason Giver). <b>A</b> is you, the traveler. <b>B</b> is the staff member or local. Tap 🔊 on any line, or play the whole conversation.</p>
+      <div class="tv-situations" id="tv-situations" role="group" aria-label="Choose a situation"></div>
+      <div class="lesson-card highlight" id="tv-intro" style="max-width:600px;margin:0 auto 18px;"></div>
+      <div id="tv-dialogue" class="dialogue-block"></div>
     </section>
   </main>
   </div>
@@ -1662,42 +1601,6 @@
   </main>
   </div>
 
-  <div id="chapter-6" class="chapter-section">
-    <div class="lesson-card" style="margin:0 0 18px;max-width:none;">
-      <h3>✍️ My Notes — write, organize and save</h3>
-      <p>Your own notebook for new words, sentences and study logs. Type <b>/</b> for blocks (headings, lists, to-dos…), drag the <b>⋮⋮</b> handle to reorder. Everything saves automatically <b>in this browser</b> — no account needed.</p>
-    </div>
-    <div class="nb-app" id="nb-app">
-      <aside class="nb-side">
-        <h4>Pages</h4>
-        <input class="nb-search" id="nb-search" type="search" placeholder="Search pages…" aria-label="Search pages">
-        <div class="nb-pages" id="nb-pages"></div>
-        <div class="nb-side-actions">
-          <button class="mini-btn primary" id="nb-new" type="button">＋ New page</button>
-          <button class="mini-btn" id="nb-backup" type="button">⬇ Back up all (.json)</button>
-          <button class="mini-btn" id="nb-restore" type="button">⬆ Restore from backup</button>
-          <input type="file" id="nb-file" accept="application/json,.json" hidden>
-        </div>
-      </aside>
-      <section class="nb-main">
-        <div class="nb-bar">
-          <span class="nb-status" id="nb-status">Saved ✓</span>
-          <span style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="mini-btn" id="nb-listen" type="button">🔊 Read block aloud</button>
-            <button class="mini-btn" id="nb-md" type="button">⬇ Page as .md</button>
-          </span>
-        </div>
-        <div class="nb-titlerow">
-          <button class="nb-icon" id="nb-icon" type="button" title="Change icon" aria-label="Change page icon">📝</button>
-          <input class="nb-title" id="nb-title" type="text" placeholder="Untitled" aria-label="Page title" maxlength="120">
-        </div>
-        <div class="nb-blocks" id="nb-blocks"></div>
-        <p class="nb-help"><b>Shortcuts:</b> <kbd>/</kbd> block menu · <kbd>#</kbd> <kbd>##</kbd> <kbd>###</kbd> + space = headings · <kbd>-</kbd> + space = bullet · <kbd>1.</kbd> + space = numbered · <kbd>[]</kbd> + space = to-do · <kbd>&gt;</kbd> + space = quote · <kbd>---</kbd> = divider · <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> moves a block · <kbd>Shift</kbd>+<kbd>Enter</kbd> = new line inside a block.<br>Notes live only in this browser on this device. Use <b>Back up all</b> now and then — clearing browser data would erase them.</p>
-      </section>
-    </div>
-    <div class="nb-menu" id="nb-menu" hidden></div>
-  </div>
-
   <div id="chapter-7" class="chapter-section">
     <div class="cb-wrap">
       <div class="lesson-card" style="margin:0 0 16px;max-width:none;">
@@ -1840,7 +1743,6 @@ const chapterSections = {
   3: document.getElementById('chapter-3'),
   4: document.getElementById('chapter-4'),
   5: document.getElementById('chapter-5'),
-  6: document.getElementById('chapter-6'),
   7: document.getElementById('chapter-7'),
 };
 chapterTabs.forEach(t => t.addEventListener('click', () => {
@@ -1856,6 +1758,7 @@ const convoPanels = {
   greetings: document.getElementById('topic-greetings'),
   family: document.getElementById('topic-family'),
   school: document.getElementById('topic-school'),
+  travel: document.getElementById('topic-travel'),
 };
 convoTabs.forEach(t => t.addEventListener('click', () => {
   convoTabs.forEach(x => x.classList.remove('active'));
@@ -4861,464 +4764,6 @@ const schGrammarQuestions = [
 createMiniQuiz(document.getElementById('sch-grammar-quiz'), schGrammarQuestions);
 
 
-// ===== My Notes: Notion-style block editor (saved in this browser with localStorage) =====
-(function(){
-  const KEY = 'hangul-notes-v1';
-  const $ = id => document.getElementById(id);
-  const els = {pages:$('nb-pages'), blocks:$('nb-blocks'), title:$('nb-title'), icon:$('nb-icon'), status:$('nb-status'), menu:$('nb-menu'), search:$('nb-search')};
-  const ICONS = ['📝','📚','🗓️','💬','⭐','🍜','✈️','🎧','🌱','📌'];
-  const TYPES = [
-    {t:'text',   n:'Text',          d:'Plain paragraph',      i:'¶',  k:'text paragraph plain p'},
-    {t:'h1',     n:'Heading 1',     d:'Big section title',    i:'H1', k:'heading h1 title big'},
-    {t:'h2',     n:'Heading 2',     d:'Medium heading',       i:'H2', k:'heading h2 subtitle'},
-    {t:'h3',     n:'Heading 3',     d:'Small heading',        i:'H3', k:'heading h3 small'},
-    {t:'bullet', n:'Bulleted list', d:'Simple list',          i:'•',  k:'bullet list ul unordered'},
-    {t:'number', n:'Numbered list', d:'1, 2, 3…',             i:'1.', k:'numbered number list ol ordered'},
-    {t:'todo',   n:'To-do list',    d:'Checklist with boxes', i:'☑',  k:'todo to-do task check checklist'},
-    {t:'quote',  n:'Quote',         d:'Capture a sentence',   i:'❝',  k:'quote citation sentence'},
-    {t:'callout',n:'Callout',       d:'Highlighted tip box',  i:'💡', k:'callout note tip highlight'},
-    {t:'code',   n:'Code / words',  d:'Monospace box',        i:'</>',k:'code monospace pre'},
-    {t:'divider',n:'Divider',       d:'Horizontal line',      i:'—',  k:'divider line hr separator'},
-  ];
-  const PH = {text:'', h1:'Heading 1', h2:'Heading 2', h3:'Heading 3', bullet:'List item', number:'List item', todo:'To-do', quote:'Quote', callout:'Type a tip…', code:'Code or words'};
-  const LISTY = {bullet:1, number:1, todo:1};
-  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const blk = (type, text, checked) => ({id:rid(), type:type, text:text || '', checked:!!checked});
-
-  // ---------- storage ----------
-  let memoryOnly = false;
-  function readStore(){
-    try{ const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }
-    catch(e){ memoryOnly = true; return null; }
-  }
-  function clean(data){
-    if(!data || !Array.isArray(data.pages)) return null;
-    const ok = TYPES.map(x => x.t);
-    const pages = data.pages.slice(0, 500).map(p => ({
-      id: String(p.id || rid()).slice(0, 40), title: String(p.title || '').slice(0, 120), icon: String(p.icon || '📝').slice(0, 8),
-      created: +p.created || Date.now(), updated: +p.updated || Date.now(),
-      blocks: (Array.isArray(p.blocks) ? p.blocks : []).slice(0, 5000).map(b => ({
-        id: String(b.id || rid()).slice(0, 40), type: ok.indexOf(b.type) >= 0 ? b.type : 'text', text: String(b.text || '').slice(0, 20000), checked: !!b.checked}))
-    }));
-    return {pages: pages, current: data.current};
-  }
-  function welcome(){
-    const t = (p, type, text, c) => p.blocks.push(blk(type, text, c));
-    const p = {id:rid(), title:'Welcome to My Notes', icon:'📝', created:Date.now(), updated:Date.now(), blocks:[]};
-    t(p,'callout','This is your own notebook. Everything you type is saved automatically in this browser.');
-    t(p,'h2','Try it');
-    t(p,'todo','Click here and type “/” to open the block menu', true);
-    t(p,'todo','Drag the ⋮⋮ handle on the left to reorder blocks');
-    t(p,'todo','Make a new page from the sidebar');
-    t(p,'h2','Good things to write down');
-    t(p,'bullet','New words — 커피, 학교, 친구');
-    t(p,'bullet','Sentences you made in Chapter 4');
-    t(p,'bullet','Questions for your teacher');
-    t(p,'divider');
-    t(p,'quote','오늘 한국어를 공부했어요.');
-    t(p,'text','');
-    return p;
-  }
-  let state = clean(readStore());
-  if(!state || !state.pages.length){ const w = welcome(); state = {pages:[w], current:w.id}; }
-  if(!state.pages.some(p => p.id === state.current)) state.current = state.pages[0].id;
-
-  let saveTimer = null, dirty = false;
-  function setStatus(msg, warn){ els.status.textContent = msg; els.status.classList.toggle('warn', !!warn); }
-  function persist(){
-    clearTimeout(saveTimer); saveTimer = null;
-    try{ localStorage.setItem(KEY, JSON.stringify(state)); dirty = false; memoryOnly = false;
-      const d = new Date(); setStatus('Saved ✓ ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'));
-    }catch(e){ memoryOnly = true; setStatus('⚠ Can’t save in this browser (private mode or storage full) — use “Back up all”', true); }
-  }
-  function changed(){ cur().updated = Date.now(); dirty = true; setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(persist, 350); }
-  window.addEventListener('pagehide', () => { if(dirty) persist(); });
-  document.addEventListener('visibilitychange', () => { if(document.hidden && dirty) persist(); });
-  window.addEventListener('storage', e => {
-    if(e.key !== KEY || !e.newValue) return;
-    const s = clean(JSON.parse(e.newValue)); if(!s || !s.pages.length) return;
-    state.pages = s.pages; if(!state.pages.some(p => p.id === state.current)) state.current = state.pages[0].id;
-    renderList(); renderPage();
-  });
-
-  const cur = () => state.pages.find(p => p.id === state.current);
-  const idxOf = id => cur().blocks.findIndex(b => b.id === id);
-  const rowOf = id => els.blocks.querySelector('[data-id="' + id + '"]');
-  const textOf = row => row.querySelector('.nb-text');
-
-  // ---------- text / caret helpers ----------
-  const getText = el => el.textContent;
-  function getOffset(el){
-    const sel = getSelection(); if(!sel.rangeCount) return 0;
-    const r = sel.getRangeAt(0), pre = r.cloneRange(); pre.selectNodeContents(el); pre.setEnd(r.startContainer, r.startOffset); return pre.toString().length;
-  }
-  function setCaret(el, off){
-    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, left = off, r = document.createRange();
-    while((n = w.nextNode())){ if(left <= n.data.length){ r.setStart(n, left); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return; } left -= n.data.length; }
-    r.selectNodeContents(el); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-  }
-  function focusBlock(id, where){
-    const row = rowOf(id); if(!row) return;
-    const t = textOf(row);
-    if(!t){ const d = row.querySelector('.nb-divider'); if(d) d.focus(); return; }
-    t.focus(); setCaret(t, where === 'start' ? 0 : where >= 0 ? where : getText(t).length);
-  }
-  const collapsedSel = () => { const s = getSelection(); return s.rangeCount && s.isCollapsed; };
-
-  // ---------- rendering ----------
-  function makeRow(b){
-    const row = document.createElement('div');
-    row.className = 'nb-block' + (b.type === 'todo' && b.checked ? ' done' : '');
-    row.dataset.id = b.id; row.dataset.type = b.type;
-    const h = document.createElement('button'); h.type = 'button'; h.className = 'nb-handle'; h.draggable = true; h.textContent = '⋮⋮';
-    h.setAttribute('aria-label', 'Drag to reorder, click for block menu'); h.tabIndex = -1; row.appendChild(h);
-    if(b.type === 'divider'){
-      const d = document.createElement('div'); d.className = 'nb-divider'; d.tabIndex = 0; d.appendChild(document.createElement('hr')); row.appendChild(d); return row;
-    }
-    if(b.type === 'bullet' || b.type === 'number' || b.type === 'callout'){
-      const m = document.createElement('span'); m.className = 'nb-mark'; m.textContent = b.type === 'bullet' ? '•' : b.type === 'callout' ? '💡' : '1.'; row.appendChild(m);
-    }
-    if(b.type === 'todo'){
-      const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'nb-check'; c.checked = b.checked; c.setAttribute('aria-label', 'Done'); row.appendChild(c);
-    }
-    const t = document.createElement('div'); t.className = 'nb-text'; t.contentEditable = 'true'; t.spellcheck = false;
-    t.dataset.ph = PH[b.type] || ''; t.textContent = b.text; row.appendChild(t);
-    return row;
-  }
-  function updateNumbers(){
-    let n = 0;
-    els.blocks.querySelectorAll('.nb-block').forEach(r => {
-      if(r.dataset.type === 'number'){ n++; r.querySelector('.nb-mark').textContent = n + '.'; } else n = 0;
-    });
-  }
-  function renderPage(){
-    const p = cur();
-    els.title.value = p.title; els.icon.textContent = p.icon;
-    if(!p.blocks.length) p.blocks.push(blk('text'));
-    els.blocks.innerHTML = '';
-    p.blocks.forEach(b => els.blocks.appendChild(makeRow(b)));
-    updateNumbers(); closeMenu();
-  }
-  function renderList(){
-    const q = els.search.value.trim().toLowerCase();
-    els.pages.innerHTML = '';
-    state.pages.filter(p => !q || p.title.toLowerCase().indexOf(q) >= 0 || p.blocks.some(b => b.text.toLowerCase().indexOf(q) >= 0)).forEach(p => {
-      const it = document.createElement('div'); it.className = 'nb-pageitem' + (p.id === state.current ? ' active' : ''); it.dataset.pid = p.id;
-      const ic = document.createElement('span'); ic.textContent = p.icon;
-      const ti = document.createElement('span'); ti.className = 'nb-pi-title'; ti.textContent = p.title || 'Untitled';
-      const de = document.createElement('button'); de.type = 'button'; de.className = 'nb-pi-del'; de.textContent = '✕'; de.title = 'Delete page'; de.setAttribute('aria-label', 'Delete page');
-      it.append(ic, ti, de); els.pages.appendChild(it);
-    });
-    if(!els.pages.children.length){ const e = document.createElement('div'); e.className = 'nb-empty'; e.style.cssText = 'padding:10px;font-size:13px;color:var(--ink-soft)'; e.textContent = 'No pages match.'; els.pages.appendChild(e); }
-  }
-
-  // ---------- block operations ----------
-  function insertAfter(idx, b){
-    const p = cur(); p.blocks.splice(idx + 1, 0, b);
-    const row = makeRow(b), prev = rowOf(p.blocks[idx] && p.blocks[idx].id);
-    if(prev) prev.after(row); else els.blocks.appendChild(row);
-    updateNumbers(); return row;
-  }
-  function removeAt(idx){
-    const p = cur(), b = p.blocks[idx]; p.blocks.splice(idx, 1);
-    const r = rowOf(b.id); if(r) r.remove();
-    if(!p.blocks.length){ const nb = blk('text'); p.blocks.push(nb); els.blocks.appendChild(makeRow(nb)); }
-    updateNumbers();
-  }
-  function setType(id, type, text){
-    const b = cur().blocks[idxOf(id)]; if(!b) return;
-    b.type = type; if(text !== undefined) b.text = text; if(type !== 'todo') b.checked = false;
-    const old = rowOf(id), row = makeRow(b); old.replaceWith(row); updateNumbers(); changed();
-    if(type === 'divider'){
-      const i = idxOf(id), next = cur().blocks[i + 1];
-      if(next && next.type === 'text' && !next.text) focusBlock(next.id, 'start');
-      else { const nb = blk('text'); insertAfter(i, nb); focusBlock(nb.id, 'start'); }
-    } else focusBlock(id, -1);
-  }
-  function moveBlock(from, to){
-    const p = cur(); if(to < 0 || to >= p.blocks.length || from === to) return;
-    const [b] = p.blocks.splice(from, 1); p.blocks.splice(to, 0, b);
-    const row = rowOf(b.id), ref = p.blocks[to + 1]; row.remove();
-    if(ref) rowOf(ref.id).before(row); else els.blocks.appendChild(row);
-    updateNumbers(); changed();
-  }
-  function neighbor(id, dir){ const p = cur(), i = idxOf(id) + dir; return p.blocks[i]; }
-
-  // ---------- slash / handle menu ----------
-  let menu = {open:false, kind:'', id:'', items:[], sel:0};
-  function closeMenu(){ menu.open = false; els.menu.hidden = true; }
-  function drawMenu(){
-    els.menu.innerHTML = '';
-    if(!menu.items.length){ const e = document.createElement('div'); e.className = 'nb-empty'; e.textContent = 'No matches'; els.menu.appendChild(e); return; }
-    menu.items.forEach((it, i) => {
-      const d = document.createElement('div'); d.className = 'nb-mi' + (i === menu.sel ? ' sel' : '') + (it.danger ? ' danger' : ''); d.dataset.i = i;
-      d.innerHTML = '<b></b><span><span class="nb-lbl"></span><small></small></span>';
-      d.querySelector('b').textContent = it.i; d.querySelector('.nb-lbl').textContent = it.n; d.querySelector('small').textContent = it.d || '';
-      els.menu.appendChild(d);
-    });
-    const s = els.menu.querySelector('.sel'); if(s) s.scrollIntoView({block:'nearest'});
-  }
-  function openMenu(kind, id, items, anchor){
-    menu = {open:true, kind:kind, id:id, items:items, sel:0};
-    els.menu.hidden = false; drawMenu();
-    const r = anchor.getBoundingClientRect(), mh = Math.min(320, els.menu.scrollHeight), mw = 250;
-    let top = r.bottom + 4; if(top + mh > innerHeight - 8) top = Math.max(8, r.top - mh - 4);
-    els.menu.style.top = top + 'px'; els.menu.style.left = Math.max(8, Math.min(r.left, innerWidth - mw - 8)) + 'px';
-  }
-  function slashItems(q){
-    q = q.toLowerCase();
-    return TYPES.filter(x => !q || (x.n + ' ' + x.k).toLowerCase().indexOf(q) >= 0).map(x => ({i:x.i, n:x.n, d:x.d, t:x.t}));
-  }
-  function runMenu(it){
-    const id = menu.id, kind = menu.kind; closeMenu();
-    if(kind === 'slash') setType(id, it.t, '');
-    else if(kind === 'handle'){
-      const i = idxOf(id);
-      if(it.a === 'up') moveBlock(i, i - 1);
-      else if(it.a === 'down') moveBlock(i, i + 1);
-      else if(it.a === 'dup'){ const b = cur().blocks[i], nb = blk(b.type, b.text, b.checked); insertAfter(i, nb); changed(); }
-      else if(it.a === 'del'){ removeAt(i); changed(); }
-    } else if(kind === 'newpage') newPage(it.a);
-  }
-  els.menu.addEventListener('mousedown', e => e.preventDefault());
-  els.menu.addEventListener('click', e => { const d = e.target.closest('.nb-mi'); if(d && menu.open) runMenu(menu.items[+d.dataset.i]); });
-  document.addEventListener('mousedown', e => { if(menu.open && !els.menu.contains(e.target)) closeMenu(); });
-  window.addEventListener('scroll', () => { if(menu.open && menu.kind !== 'slash') closeMenu(); }, true);
-
-  // ---------- editing events ----------
-  const TRIG = [
-    [/^#$/, 'h1'], [/^##$/, 'h2'], [/^###$/, 'h3'], [/^[-*•]$/, 'bullet'], [/^\d+\.$/, 'number'], [/^\[\]$/, 'todo'], [/^>$/, 'quote'], [/^"$/, 'quote'],
-  ];
-  els.blocks.addEventListener('input', e => {
-    const t = e.target.closest('.nb-text'); if(!t) return;
-    const row = t.closest('.nb-block'), id = row.dataset.id, b = cur().blocks[idxOf(id)]; if(!b) return;
-    let txt = getText(t); if(txt === '' && t.firstChild) t.innerHTML = '';
-    b.text = txt; changed();
-    if(e.isComposing) return;
-    if(b.type === 'text'){
-      const m = txt.match(/^(\S{1,4})[  ]$/);
-      if(m){ const hit = TRIG.find(x => x[0].test(m[1])); if(hit){ setType(id, hit[1], ''); return; } }
-      if(txt === '---'){ setType(id, 'divider', ''); return; }
-    }
-    if(txt.charAt(0) === '/' && txt.indexOf(' ') < 0 && txt.indexOf('\n') < 0 && b.type !== 'code'){
-      const items = slashItems(txt.slice(1));
-      if(items.length || txt.length === 1){ if(!menu.open || menu.kind !== 'slash'){ openMenu('slash', id, items, row); } else { menu.items = items; menu.sel = 0; menu.id = id; drawMenu(); } }
-      else closeMenu();
-    } else if(menu.open && menu.kind === 'slash') closeMenu();
-  });
-  els.blocks.addEventListener('change', e => {
-    if(!e.target.classList.contains('nb-check')) return;
-    const row = e.target.closest('.nb-block'), b = cur().blocks[idxOf(row.dataset.id)];
-    b.checked = e.target.checked; row.classList.toggle('done', b.checked); changed();
-  });
-  els.blocks.addEventListener('keydown', e => {
-    const divider = e.target.closest('.nb-divider'), t = e.target.closest('.nb-text');
-    const row = e.target.closest('.nb-block'); if(!row) return;
-    const id = row.dataset.id, i = idxOf(id), p = cur(), b = p.blocks[i];
-    if(e.isComposing || e.keyCode === 229) return;
-    if(menu.open && menu.kind === 'slash'){
-      if(e.key === 'ArrowDown'){ e.preventDefault(); menu.sel = (menu.sel + 1) % Math.max(1, menu.items.length); drawMenu(); return; }
-      if(e.key === 'ArrowUp'){ e.preventDefault(); menu.sel = (menu.sel - 1 + menu.items.length) % Math.max(1, menu.items.length); drawMenu(); return; }
-      if(e.key === 'Enter' || e.key === 'Tab'){ e.preventDefault(); if(menu.items[menu.sel]) runMenu(menu.items[menu.sel]); else closeMenu(); return; }
-      if(e.key === 'Escape'){ e.preventDefault(); closeMenu(); return; }
-    }
-    if(e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')){
-      e.preventDefault(); const to = i + (e.key === 'ArrowUp' ? -1 : 1); moveBlock(i, to);
-      const r2 = rowOf(id), t2 = r2 && textOf(r2); if(t2) t2.focus(); else if(r2) r2.querySelector('.nb-divider').focus(); return;
-    }
-    if(divider){
-      if(e.key === 'Backspace' || e.key === 'Delete'){ e.preventDefault(); const prev = neighbor(id, -1), next = neighbor(id, 1); removeAt(i); changed(); const f = prev || next || cur().blocks[0]; focusBlock(f.id, -1); }
-      else if(e.key === 'Enter'){ e.preventDefault(); const nb = blk('text'); insertAfter(i, nb); changed(); focusBlock(nb.id, 'start'); }
-      else if(e.key === 'ArrowUp'){ const n = neighbor(id, -1); if(n){ e.preventDefault(); focusBlock(n.id, -1); } }
-      else if(e.key === 'ArrowDown'){ const n = neighbor(id, 1); if(n){ e.preventDefault(); focusBlock(n.id, 'start'); } }
-      return;
-    }
-    if(!t) return;
-    const off = getOffset(t), full = getText(t);
-    if(e.key === 'Enter'){
-      if(e.shiftKey || (b.type === 'code' && !(e.ctrlKey || e.metaKey))){
-        e.preventDefault(); const s = getSelection(), r = s.getRangeAt(0); r.deleteContents();
-        r.insertNode(document.createTextNode('\n')); t.normalize();
-        t.querySelectorAll('br').forEach(x => x.remove());
-        const after = off + 1; if(getText(t).length === after) t.appendChild(document.createElement('br'));
-        setCaret(t, after);
-        b.text = getText(t); changed(); return;
-      }
-      e.preventDefault();
-      if(LISTY[b.type] && full === ''){ setType(id, 'text', ''); return; }
-      const before = full.slice(0, off), after = full.slice(off);
-      b.text = before; t.textContent = before;
-      const nt = LISTY[b.type] ? b.type : 'text', nb = blk(nt, after); insertAfter(i, nb); changed(); focusBlock(nb.id, 'start'); return;
-    }
-    if(e.key === 'Backspace' && collapsedSel() && off === 0){
-      e.preventDefault();
-      if(b.type !== 'text'){ setType(id, 'text'); return; }
-      const prev = neighbor(id, -1); if(!prev) return;
-      if(prev.type === 'divider'){ removeAt(i - 1); changed(); focusBlock(id, 'start'); return; }
-      const pl = prev.text.length; prev.text += full; const pr = rowOf(prev.id); textOf(pr).textContent = prev.text;
-      removeAt(i); changed(); focusBlock(prev.id, pl); return;
-    }
-    if(e.key === 'ArrowUp' && collapsedSel() && off === 0 && !e.shiftKey){ const n = neighbor(id, -1); if(n){ e.preventDefault(); focusBlock(n.id, -1); } }
-    if(e.key === 'ArrowDown' && collapsedSel() && off === full.length && !e.shiftKey){ const n = neighbor(id, 1); if(n){ e.preventDefault(); focusBlock(n.id, 'start'); } }
-  });
-  els.blocks.addEventListener('paste', e => {
-    const t = e.target.closest('.nb-text'); if(!t) return;
-    e.preventDefault();
-    const txt = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\r/g, '');
-    const lines = txt.split('\n');
-    const row = t.closest('.nb-block'), id = row.dataset.id, i = idxOf(id), b = cur().blocks[i];
-    if(lines.length === 1 || b.type === 'code'){ document.execCommand('insertText', false, txt); return; }
-    const full = getText(t), off = getOffset(t), tail = full.slice(off);
-    b.text = full.slice(0, off) + lines[0]; t.textContent = b.text;
-    let at = i, last = null;
-    lines.slice(1).forEach((ln, k, arr) => {
-      const isLast = k === arr.length - 1, nb = blk(LISTY[b.type] ? b.type : 'text', ln + (isLast ? tail : '')); insertAfter(at, nb); at++; last = nb;
-    });
-    changed(); if(last) focusBlock(last.id, last.text.length - tail.length);
-  });
-  els.blocks.addEventListener('click', e => {
-    if(e.target === els.blocks){
-      const bl = cur().blocks, l = bl[bl.length - 1];
-      if(l.type === 'text' && !l.text){ focusBlock(l.id, -1); return; }
-      const nb = blk('text'); insertAfter(bl.length - 1, nb); changed(); focusBlock(nb.id, 0); return;
-    }
-    const h = e.target.closest('.nb-handle');
-    if(h){
-      const id = h.closest('.nb-block').dataset.id, i = idxOf(id), n = cur().blocks.length;
-      const items = [];
-      if(i > 0) items.push({i:'↑', n:'Move up', a:'up'});
-      if(i < n - 1) items.push({i:'↓', n:'Move down', a:'down'});
-      items.push({i:'⧉', n:'Duplicate', a:'dup'}, {i:'🗑', n:'Delete', a:'del', danger:true});
-      openMenu('handle', id, items, h);
-    }
-  });
-  // drag & drop reorder (desktop)
-  let dragId = null;
-  els.blocks.addEventListener('dragstart', e => {
-    const h = e.target.closest('.nb-handle'); if(!h){ e.preventDefault(); return; }
-    const row = h.closest('.nb-block'); dragId = row.dataset.id; closeMenu();
-    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); try{ e.dataTransfer.setDragImage(row, 20, 10); }catch(_){}
-    setTimeout(() => row.classList.add('dragging'), 0);
-  });
-  function clearDrop(){ els.blocks.querySelectorAll('.drop-before,.drop-after,.dragging').forEach(r => r.classList.remove('drop-before', 'drop-after', 'dragging')); }
-  els.blocks.addEventListener('dragover', e => {
-    if(!dragId) return; const row = e.target.closest('.nb-block'); if(!row) return;
-    e.preventDefault(); const r = row.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
-    els.blocks.querySelectorAll('.drop-before,.drop-after').forEach(x => x.classList.remove('drop-before', 'drop-after'));
-    row.classList.add(before ? 'drop-before' : 'drop-after');
-  });
-  els.blocks.addEventListener('drop', e => {
-    if(!dragId) return; e.preventDefault(); const row = e.target.closest('.nb-block'); if(!row){ clearDrop(); dragId = null; return; }
-    const r = row.getBoundingClientRect(), before = e.clientY < r.top + r.height / 2;
-    const from = idxOf(dragId); let to = idxOf(row.dataset.id) + (before ? 0 : 1); if(from < to) to--;
-    clearDrop(); dragId = null; moveBlock(from, to);
-  });
-  els.blocks.addEventListener('dragend', () => { clearDrop(); dragId = null; });
-
-  // ---------- pages ----------
-  function selectPage(id){ if(dirty) persist(); state.current = id; renderList(); renderPage(); changedPointer(); }
-  function changedPointer(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-  const TEMPLATES = {
-    blank: () => ({title:'', icon:'📝', blocks:[blk('text')]}),
-    journal: () => ({title:'Study journal', icon:'🗓️', blocks:[
-      blk('h2','Today I studied'), blk('todo','Chapter / lesson: '), blk('todo','Practised speaking'),
-      blk('h2','New words'), blk('bullet',''), blk('h2','Sentences I made'), blk('quote',''), blk('h2','Questions'), blk('bullet',''), blk('text','')]}),
-    vocab: () => ({title:'Vocabulary list', icon:'📚', blocks:[
-      blk('callout','Format idea: 한국어 word — meaning'), blk('h2','Words'), blk('number',''), blk('text','')]}),
-    convo: () => ({title:'Conversation notes', icon:'💬', blocks:[
-      blk('h2','Situation'), blk('text',''), blk('h2','Useful lines'), blk('quote',''), blk('h2','Grammar I noticed'), blk('bullet',''), blk('text','')]}),
-  };
-  function newPage(kind){
-    const tpl = (TEMPLATES[kind] || TEMPLATES.blank)();
-    const p = {id:rid(), title:tpl.title, icon:tpl.icon, created:Date.now(), updated:Date.now(), blocks:tpl.blocks};
-    state.pages.push(p); state.current = p.id; renderList(); renderPage(); persist();
-    (kind === 'blank' || !kind ? els.title : els.title).focus();
-    els.pages.scrollTop = els.pages.scrollHeight;
-  }
-  $('nb-new').addEventListener('click', e => {
-    openMenu('newpage', '', [
-      {i:'📝', n:'Blank page', d:'Start empty', a:'blank'}, {i:'🗓️', n:'Study journal', d:'Daily log template', a:'journal'},
-      {i:'📚', n:'Vocabulary list', d:'Numbered word list', a:'vocab'}, {i:'💬', n:'Conversation notes', d:'Lines & grammar', a:'convo'}], e.currentTarget);
-  });
-  els.pages.addEventListener('click', e => {
-    const it = e.target.closest('.nb-pageitem'); if(!it) return;
-    const pid = it.dataset.pid;
-    if(e.target.classList.contains('nb-pi-del')){
-      const btn = e.target;
-      if(!btn.classList.contains('armed')){ btn.classList.add('armed'); btn.textContent = 'Delete?'; setTimeout(() => { btn.classList.remove('armed'); btn.textContent = '✕'; }, 3000); return; }
-      state.pages = state.pages.filter(p => p.id !== pid);
-      if(!state.pages.length){ const w = {id:rid(), title:'', icon:'📝', created:Date.now(), updated:Date.now(), blocks:[blk('text')]}; state.pages.push(w); }
-      if(state.current === pid) state.current = state.pages[0].id;
-      renderList(); renderPage(); persist(); return;
-    }
-    if(pid !== state.current) selectPage(pid);
-  });
-  els.search.addEventListener('input', renderList);
-  els.title.addEventListener('input', () => { cur().title = els.title.value; changed(); const it = els.pages.querySelector('.active .nb-pi-title'); if(it) it.textContent = cur().title || 'Untitled'; });
-  els.title.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); const f = cur().blocks[0]; if(f) focusBlock(f.id, 'start'); } });
-  els.icon.addEventListener('click', () => {
-    const p = cur(), n = (ICONS.indexOf(p.icon) + 1) % ICONS.length; p.icon = ICONS[n]; els.icon.textContent = p.icon; renderList(); changed();
-  });
-
-  // ---------- read aloud / export / import ----------
-  let lastBlockId = null;
-  els.blocks.addEventListener('focusin', e => { const r = e.target.closest('.nb-block'); if(r) lastBlockId = r.dataset.id; });
-  $('nb-listen').addEventListener('click', () => {
-    const sel = String(getSelection()).trim();
-    const b = cur().blocks.find(x => x.id === lastBlockId);
-    const txt = sel || (b && b.text.trim());
-    if(txt && typeof speak === 'function') speak(txt); else setStatus('Click inside a block (or select text) first.');
-  });
-  function download(name, mime, text){
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:mime})); a.download = name;
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  }
-  const safeName = s => (s || 'untitled').replace(/[\\/:*?"<>|]+/g, '').trim().slice(0, 60) || 'untitled';
-  function toMarkdown(p){
-    let n = 0, prevList = false; const out = ['# ' + (p.title || 'Untitled'), ''];
-    p.blocks.forEach(b => {
-      if(prevList && !LISTY[b.type]) out.push('');
-      prevList = !!LISTY[b.type];
-      n = b.type === 'number' ? n + 1 : 0;
-      const l = b.text.split('\n');
-      const m = {h1:'# ', h2:'## ', h3:'### ', bullet:'- ', number:n + '. ', todo:b.checked ? '- [x] ' : '- [ ] ', quote:'> ', callout:'> 💡 ', text:'', code:''}[b.type];
-      if(b.type === 'divider') out.push('---');
-      else if(b.type === 'code') out.push('```', b.text, '```');
-      else out.push(m + l.join('\n' + (m ? '  ' : '')));
-      if(!LISTY[b.type]) out.push('');
-    });
-    return out.join('\n');
-  }
-  $('nb-md').addEventListener('click', () => { const p = cur(); download(safeName(p.title) + '.md', 'text/markdown', toMarkdown(p)); });
-  $('nb-backup').addEventListener('click', () => {
-    if(dirty) persist();
-    download('my-notes-backup-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json', JSON.stringify({app:'hangul-notes', version:1, exported:new Date().toISOString(), pages:state.pages}, null, 1));
-    setStatus('Backup downloaded ✓');
-  });
-  $('nb-restore').addEventListener('click', () => $('nb-file').click());
-  $('nb-file').addEventListener('change', e => {
-    const f = e.target.files[0]; if(!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      try{
-        const d = clean(JSON.parse(rd.result)); if(!d || !d.pages.length) throw 0;
-        let added = 0, updated = 0;
-        d.pages.forEach(ip => {
-          const ex = state.pages.find(p => p.id === ip.id);
-          if(!ex){ state.pages.push(ip); added++; }
-          else if(ip.updated > ex.updated){ Object.assign(ex, ip); updated++; }
-        });
-        renderList(); renderPage(); persist(); setStatus('Restored ✓ ' + added + ' new, ' + updated + ' updated');
-      }catch(err){ setStatus('That file isn’t a valid notes backup.', true); }
-    };
-    rd.readAsText(f); e.target.value = '';
-  });
-
-  renderList(); renderPage();
-  if(memoryOnly) setStatus('⚠ Browser storage is blocked — notes won’t persist. Use “Back up all”.', true); else setStatus('Saved ✓');
-})();
-
-
 // ===== Homework checklist: Day 1-30 tasks by level, ticks saved in this browser =====
 (function(){
   const $ = id => document.getElementById(id);
@@ -5581,6 +5026,51 @@ createMiniQuiz(document.getElementById('sch-grammar-quiz'), schGrammarQuestions)
   $('lt-placement').addEventListener('click', () => { const m = myLevel(); start(Math.min(10, m >= 10 ? 10 : m + 1), true); });
   $('lt-reset').addEventListener('click', () => { results = {}; save(); T = null; panel.hidden = true; paintRows(); });
   paintRows();
+})();
+
+
+// ===== Conversation 4: travel dialogues (Level 6-7) =====
+(function(){
+  const TV = [{"id": "cafe", "icon": "☕", "ko": "카페", "en": "Café", "lv": 6, "lvname": "Everyday Answerer", "lines": [{"s": "A", "kr": "안녕하세요. 아이스 아메리카노 한 잔 주세요.", "mean": "Hello. One iced americano, please.", "note": "주세요 = “please give me” — the key phrase for ordering. 한 잔 = one cup."}, {"s": "B", "kr": "네. 다른 건 필요 없으세요?", "mean": "Yes. Would you like anything else?", "note": ""}, {"s": "A", "kr": "케이크도 하나 주세요. 얼마예요?", "mean": "A cake too, please. How much is it?", "note": "도 = “also / too”."}, {"s": "B", "kr": "모두 구천오백 원이에요. 여기서 드세요?", "mean": "That’s 9,500 won in total. Will you eat here?", "note": ""}, {"s": "A", "kr": "네, 여기서 먹을 거예요.", "mean": "Yes, I’ll eat here.", "note": "-(으)ㄹ 거예요 = “I will …”."}, {"s": "B", "kr": "카드로 하시겠어요?", "mean": "Would you like to pay by card?", "note": ""}, {"s": "A", "kr": "네, 카드로 할게요.", "mean": "Yes, I’ll pay by card.", "note": "-(으)ㄹ게요 = “I’ll do it” (a decision made now)."}, {"s": "B", "kr": "진동벨이 울리면 가져가세요.", "mean": "When the buzzer rings, please pick it up.", "note": ""}, {"s": "A", "kr": "와이파이 비밀번호가 뭐예요?", "mean": "What’s the Wi-Fi password?", "note": ""}, {"s": "B", "kr": "영수증에 있어요.", "mean": "It’s on the receipt.", "note": ""}, {"s": "A", "kr": "감사합니다.", "mean": "Thank you.", "note": ""}]}, {"id": "hotel", "icon": "🏨", "ko": "호텔", "en": "Hotel", "lv": 7, "lvname": "Reason Giver", "lines": [{"s": "A", "kr": "안녕하세요. 예약했어요. 이름은 사라예요.", "mean": "Hello. I have a reservation. My name is Sara.", "note": ""}, {"s": "B", "kr": "네, 확인해 볼게요. 2박 3일 예약이시네요.", "mean": "Yes, let me check. It’s a 3-day, 2-night booking.", "note": "2박 3일 = 2 nights, 3 days."}, {"s": "A", "kr": "네, 맞아요. 체크인은 몇 시부터예요?", "mean": "Yes, that’s right. From what time is check-in?", "note": ""}, {"s": "B", "kr": "오후 세 시부터인데, 지금 방이 준비되어 있어서 바로 들어가실 수 있어요.", "mean": "From 3 p.m., but the room is ready now, so you can go in right away.", "note": "-아서/어서 gives a reason: 준비되어 있어서 = “because it’s ready”."}, {"s": "A", "kr": "정말요? 감사합니다. 짐이 많아서 좀 도와주실 수 있어요?", "mean": "Really? Thank you. I have a lot of luggage, so could you help me a bit?", "note": "Reason first (짐이 많아서), then the request."}, {"s": "B", "kr": "물론이죠. 직원이 방까지 들어 드릴게요.", "mean": "Of course. A staff member will carry them to your room.", "note": ""}, {"s": "A", "kr": "아침 식사는 포함되어 있어요?", "mean": "Is breakfast included?", "note": ""}, {"s": "B", "kr": "네, 아침 일곱 시부터 열 시까지 2층 식당에서 드실 수 있어요.", "mean": "Yes, you can eat from 7 to 10 a.m. at the restaurant on the 2nd floor.", "note": "-부터 -까지 = “from … to …”."}, {"s": "A", "kr": "알겠습니다. 와이파이는 어떻게 연결해요?", "mean": "Got it. How do I connect to the Wi-Fi?", "note": ""}, {"s": "B", "kr": "방에 안내문이 있어요. 502호예요. 편안한 시간 보내세요.", "mean": "There’s a guide in the room. It’s room 502. Have a comfortable stay.", "note": "호 = room number: 502호."}]}, {"id": "shop", "icon": "🛍️", "ko": "쇼핑", "en": "Shopping", "lv": 6, "lvname": "Everyday Answerer", "lines": [{"s": "A", "kr": "실례합니다. 이 티셔츠 다른 색 있어요?", "mean": "Excuse me. Do you have this T-shirt in another color?", "note": "있어요? = “Do you have it?”"}, {"s": "B", "kr": "네, 파란색이랑 검은색이 있어요.", "mean": "Yes, we have blue and black.", "note": "이랑 = “and” (spoken)."}, {"s": "A", "kr": "파란색으로 보여 주세요.", "mean": "Please show me the blue one.", "note": "-아/어 주세요 = “please do … for me”."}, {"s": "B", "kr": "사이즈가 어떻게 되세요?", "mean": "What size are you?", "note": ""}, {"s": "A", "kr": "보통 M을 입어요.", "mean": "I usually wear M.", "note": ""}, {"s": "B", "kr": "여기 있어요. 입어 보세요. 탈의실은 저쪽이에요.", "mean": "Here you are. Please try it on. The fitting room is over there.", "note": "-아/어 보세요 = “try …ing”."}, {"s": "A", "kr": "조금 작아요. 한 사이즈 큰 거 있어요?", "mean": "It’s a bit small. Do you have one size bigger?", "note": ""}, {"s": "B", "kr": "네, L 사이즈 가져다 드릴게요.", "mean": "Yes, I’ll bring you size L.", "note": ""}, {"s": "A", "kr": "딱 맞아요. 얼마예요?", "mean": "It fits perfectly. How much is it?", "note": ""}, {"s": "B", "kr": "삼만 오천 원이에요.", "mean": "It’s 35,000 won.", "note": ""}, {"s": "A", "kr": "조금 깎아 주실 수 있어요?", "mean": "Could you give me a small discount?", "note": ""}, {"s": "B", "kr": "죄송해요, 오늘은 세일 중이라서 더 깎아 드리기 어려워요.", "mean": "Sorry, it’s already on sale today, so it’s hard to discount more.", "note": ""}, {"s": "A", "kr": "알겠어요. 그걸로 살게요.", "mean": "OK. I’ll take that one.", "note": "살게요 = “I’ll buy it”."}]}, {"id": "way", "icon": "🧭", "ko": "길 찾기", "en": "Asking directions", "lv": 7, "lvname": "Reason Giver", "lines": [{"s": "A", "kr": "실례합니다. 경복궁에 가려고 하는데, 어떻게 가야 해요?", "mean": "Excuse me. I’m trying to go to Gyeongbokgung — how do I get there?", "note": "-(으)려고 하다 = “to be planning to …”."}, {"s": "B", "kr": "지하철 3호선을 타고 경복궁역에서 내리세요.", "mean": "Take subway line 3 and get off at Gyeongbokgung Station.", "note": "타다 = take (a ride), 내리다 = get off."}, {"s": "A", "kr": "여기서 지하철역까지 멀어요?", "mean": "Is the subway station far from here?", "note": ""}, {"s": "B", "kr": "아니요, 걸어서 5분쯤 걸려요. 저 사거리에서 오른쪽으로 가세요.", "mean": "No, it’s about 5 minutes on foot. Turn right at that intersection.", "note": "오른쪽 = right, 왼쪽 = left, 직진 = straight."}, {"s": "A", "kr": "오른쪽이요? 그다음에는요?", "mean": "To the right? And after that?", "note": ""}, {"s": "B", "kr": "쭉 직진하면 편의점 옆에 지하철역 입구가 있어요.", "mean": "Go straight, and next to the convenience store you’ll find the station entrance.", "note": "-(으)면 = “if / when”."}, {"s": "A", "kr": "버스를 타는 게 더 편해요?", "mean": "Is it easier to take the bus?", "note": ""}, {"s": "B", "kr": "지금은 길이 막혀서 버스보다 지하철이 더 빨라요.", "mean": "The roads are jammed right now, so the subway is faster than the bus.", "note": "-보다 = “than”."}, {"s": "A", "kr": "아, 그렇군요. 친절하게 알려 주셔서 감사합니다.", "mean": "I see. Thank you for kindly telling me.", "note": ""}, {"s": "B", "kr": "천만에요. 조심히 가세요.", "mean": "You’re welcome. Take care.", "note": ""}]}, {"id": "taxi", "icon": "🚕", "ko": "택시", "en": "Taxi", "lv": 7, "lvname": "Reason Giver", "lines": [{"s": "A", "kr": "서울역으로 가 주세요.", "mean": "To Seoul Station, please.", "note": "-(으)로 = “to / toward” a place."}, {"s": "B", "kr": "네. 짐은 트렁크에 넣을까요?", "mean": "Sure. Shall I put your luggage in the trunk?", "note": ""}, {"s": "A", "kr": "네, 부탁드려요. 서울역까지 얼마나 걸려요?", "mean": "Yes, please. How long does it take to Seoul Station?", "note": "얼마나 걸려요? = “How long does it take?”"}, {"s": "B", "kr": "길이 안 막히면 20분쯤 걸려요.", "mean": "About 20 minutes if there’s no traffic.", "note": ""}, {"s": "A", "kr": "기차 시간이 있어서 좀 빨리 가 주실 수 있어요?", "mean": "I have a train to catch, so could you go a bit faster?", "note": ""}, {"s": "B", "kr": "알겠습니다. 안전하게 빨리 갈게요.", "mean": "Understood. I’ll go quickly but safely.", "note": ""}, {"s": "A", "kr": "여기서 세워 주세요. 카드로 계산할 수 있어요?", "mean": "Please stop here. Can I pay by card?", "note": ""}, {"s": "B", "kr": "그럼요. 요금은 만 이천 원이에요.", "mean": "Of course. The fare is 12,000 won.", "note": ""}]}];
+  const box = document.getElementById('tv-situations'), dlg = document.getElementById('tv-dialogue'), intro = document.getElementById('tv-intro');
+  let cur = TV[0].id, timers = [], playing = false, playBtn = null;
+  function stop(){ timers.forEach(clearTimeout); timers = []; playing = false; document.querySelectorAll('#tv-dialogue .dialogue-line.active').forEach(r => r.classList.remove('active')); if(window.speechSynthesis) speechSynthesis.cancel(); if(playBtn) playBtn.textContent = '▶ Play Full Dialogue'; }
+  function draw(){
+    stop();
+    box.innerHTML = '';
+    TV.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dw-theme' + (t.id === cur ? ' active' : ''); b.textContent = t.icon + ' ' + t.ko + ' · ' + t.en; b.addEventListener('click', () => { cur = t.id; draw(); }); box.appendChild(b); });
+    const t = TV.find(x => x.id === cur);
+    intro.innerHTML = ''; const h = document.createElement('h3'); h.textContent = t.icon + ' ' + t.ko + ' · ' + t.en;
+    const lv = document.createElement('span'); lv.className = 'tv-lv'; lv.textContent = 'Level ' + t.lv + ' · ' + t.lvname; h.appendChild(lv); intro.appendChild(h);
+    const p = document.createElement('p'); p.className = 'tv-intro-line'; p.textContent = t.lines.length + ' lines · listen first, then read along.'; intro.appendChild(p);
+    dlg.innerHTML = '';
+    const head = document.createElement('div'); head.className = 'dialogue-head';
+    const title = document.createElement('div'); title.className = 'dialogue-title'; title.textContent = t.ko + ' 대화';
+    playBtn = document.createElement('button'); playBtn.type = 'button'; playBtn.className = 'dialogue-play'; playBtn.textContent = '▶ Play Full Dialogue';
+    head.append(title, playBtn); dlg.appendChild(head);
+    const rows = t.lines.map(l => {
+      const row = document.createElement('div'); row.className = 'dialogue-line speaker' + l.s;
+      const av = document.createElement('div'); av.className = 'dialogue-avatar'; av.textContent = l.s;
+      const bub = document.createElement('div'); bub.className = 'dialogue-bubble';
+      const kr = document.createElement('div'); kr.className = 'dialogue-kr'; kr.textContent = l.kr;
+      const mn = document.createElement('div'); mn.className = 'dialogue-mean'; mn.textContent = l.mean;
+      bub.append(kr, mn);
+      if(l.note){ const n = document.createElement('div'); n.className = 'dialogue-note'; n.textContent = l.note; bub.appendChild(n); }
+      const sp = document.createElement('button'); sp.type = 'button'; sp.className = 'dialogue-speak'; sp.setAttribute('aria-label', 'Listen'); sp.textContent = '🔊';
+      sp.addEventListener('click', () => speak(l.kr)); bub.appendChild(sp);
+      row.append(av, bub); dlg.appendChild(row); return row;
+    });
+    playBtn.addEventListener('click', () => {
+      if(playing){ stop(); return; }
+      playing = true; playBtn.textContent = '■ Stop';
+      t.lines.forEach((l, i) => timers.push(setTimeout(() => {
+        rows.forEach(r => r.classList.remove('active')); rows[i].classList.add('active'); speak(l.kr);
+        if(i === t.lines.length - 1) timers.push(setTimeout(stop, 2500));
+      }, i * 2600)));
+    });
+  }
+  document.querySelectorAll('.convo-tab').forEach(b => b.addEventListener('click', stop));
+  draw();
 })();
 
 </script>
