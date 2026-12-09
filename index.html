@@ -591,6 +591,61 @@
   .tv-situations{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px;}
   .tv-lv{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;background:var(--indigo-soft);color:var(--indigo);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:1px;}
   .tv-intro-line{font-size:14px;color:var(--ink-soft);margin:4px 0 0;}
+
+  /* ---------- Lessons (14-step course) ---------- */
+  .ls-wrap{max-width:760px;margin:0 auto;}
+  .ls-flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px;padding:0;}
+  .ls-flow li{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700;}
+  .ls-flow b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .ls-flow small{display:block;font-weight:500;font-size:11px;color:var(--ink-soft);}
+  .ls-map{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .ls-item{font-family:inherit;text-align:left;display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:all .2s ease;color:var(--ink);}
+  .ls-item:hover{border-color:var(--indigo);transform:translateY(-1px);}
+  .ls-item .n{flex:none;width:38px;height:38px;border-radius:10px;background:var(--indigo-soft);color:var(--indigo);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;}
+  .ls-item .t{flex:1;min-width:0;}
+  .ls-item .ko{display:block;font-family:'Noto Serif KR',serif;font-weight:700;font-size:15px;line-height:1.3;}
+  .ls-item .en{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+  .ls-item .st{flex:none;font-size:11.5px;font-weight:700;color:var(--ink-soft);}
+  .ls-item.done{border-color:var(--pine);background:var(--pine-soft);}
+  .ls-item.done .n{background:var(--pine);color:#fff;}
+  .ls-item.done .st{color:var(--pine);}
+  .ls-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;}
+  .ls-head h2{font-family:'Noto Serif KR',serif;font-size:24px;margin:2px 0 4px;}
+  .ls-head p{margin:0;color:var(--ink-soft);font-size:14px;}
+  .ls-head .lsn{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--indigo);}
+  .ls-step{margin:26px 0 12px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;}
+  .ls-step b{width:26px;height:26px;border-radius:50%;background:var(--indigo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .ls-step small{font-weight:500;color:var(--ink-soft);font-size:12.5px;}
+  .ls-key{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--indigo-soft);border:1.5px solid var(--indigo);border-radius:16px;padding:18px 20px;}
+  .ls-key .kr{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;line-height:1.4;}
+  .ls-key .mn{font-size:14px;color:var(--ink-soft);margin-top:4px;}
+  .ls-words{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .ls-word{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;}
+  .ls-word .w{font-family:'Noto Serif KR',serif;font-weight:700;font-size:18px;}
+  .ls-word .m{font-size:13px;color:var(--vermilion);font-weight:700;margin-left:8px;}
+  .ls-word .e{font-size:14px;margin-top:6px;padding-right:34px;}
+  .ls-word .em{font-size:12.5px;color:var(--ink-soft);}
+  .ls-sp{font-family:inherit;flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1;}
+  .ls-sp:hover{border-color:var(--indigo);}
+  .ls-word .ls-sp{position:absolute;right:10px;bottom:10px;}
+  .ls-g{background:#fbf9f1;border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;}
+  .ls-g h3{margin:0;font-size:18px;font-family:'Noto Serif KR',serif;}
+  .ls-g h3 span{font-family:'Noto Sans KR',system-ui,sans-serif;font-size:12.5px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;}
+  .ls-g .rule{margin:10px 0 14px;font-size:14px;line-height:1.55;color:var(--ink-soft);}
+  .ls-g .dialogue-line{margin-bottom:8px;}
+  .ls-g .pair{padding:8px 0;border-top:1px dashed var(--line);}
+  .ls-g .pair:first-of-type{border-top:0;}
+  .ls-q{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;}
+  .ls-q .p{font-weight:700;font-size:15px;margin-bottom:10px;font-family:'Noto Serif KR','Noto Sans KR',serif;}
+  .ls-opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .ls-opt{font-family:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+  .ls-opt:hover:not(:disabled){border-color:var(--indigo);}
+  .ls-opt.right{background:var(--pine-soft);border-color:var(--pine);color:var(--pine);}
+  .ls-opt.wrong{background:#f8e3df;border-color:var(--vermilion);color:var(--vermilion);}
+  .ls-why{font-size:13px;color:var(--ink-soft);margin-top:8px;min-height:0;}
+  .ls-res{font-weight:800;font-size:15px;margin:14px 0 4px;}
+  .ls-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;}
+  @media (max-width:640px){.ls-flow{grid-template-columns:repeat(2,1fr);}.ls-map,.ls-words{grid-template-columns:1fr;}.ls-key .kr{font-size:19px;}}
 </style>
 </head>
 <body>
@@ -605,11 +660,12 @@
   <nav class="chapter-tabs" aria-label="Sections">
     <button class="chapter-tab active" data-chapter="0"><span class="num">00</span><span class="lbl">Level Test</span></button>
     <button class="chapter-tab" data-chapter="1"><span class="num">01</span><span class="lbl">Hangul Basics</span></button>
-    <button class="chapter-tab" data-chapter="2"><span class="num">02</span><span class="lbl">Basic Words</span></button>
-    <button class="chapter-tab" data-chapter="3"><span class="num">03</span><span class="lbl">Conversation</span></button>
-    <button class="chapter-tab" data-chapter="5"><span class="num">04</span><span class="lbl">Daily Life</span></button>
-    <button class="chapter-tab" data-chapter="4"><span class="num">05</span><span class="lbl">Korean Culture</span></button>
-    <button class="chapter-tab" data-chapter="7"><span class="num">06</span><span class="lbl">Homework</span></button>
+    <button class="chapter-tab" data-chapter="8"><span class="num">02</span><span class="lbl">Lessons</span></button>
+    <button class="chapter-tab" data-chapter="2"><span class="num">03</span><span class="lbl">Basic Words</span></button>
+    <button class="chapter-tab" data-chapter="3"><span class="num">04</span><span class="lbl">Conversation</span></button>
+    <button class="chapter-tab" data-chapter="5"><span class="num">05</span><span class="lbl">Daily Life</span></button>
+    <button class="chapter-tab" data-chapter="4"><span class="num">06</span><span class="lbl">Korean Culture</span></button>
+    <button class="chapter-tab" data-chapter="7"><span class="num">07</span><span class="lbl">Homework</span></button>
   </nav>
 
   <div id="chapter-0" class="chapter-section active">
@@ -1601,6 +1657,26 @@
   </main>
   </div>
 
+  <div id="chapter-8" class="chapter-section">
+    <div class="ls-wrap">
+      <p class="panel-note">A 14-step course. Every lesson follows the same four steps, so you always know what comes next.</p>
+      <ol class="ls-flow" aria-label="Lesson steps">
+        <li><b>1</b><span>Say it<small>Key sentence</small></span></li>
+        <li><b>2</b><span>Words<small>어휘</small></span></li>
+        <li><b>3</b><span>Grammar<small>문법 · 2 points</small></span></li>
+        <li><b>4</b><span>Check<small>3 quick questions</small></span></li>
+      </ol>
+      <div id="ls-home">
+        <div class="lesson-card" style="margin:0 auto 18px;">
+          <div class="hwc-bar" aria-hidden="true"><div class="hwc-fill" id="ls-fill"></div></div>
+          <div class="hwc-count" id="ls-count" aria-live="polite"></div>
+        </div>
+        <div class="ls-map" id="ls-map"></div>
+      </div>
+      <div id="ls-view" hidden></div>
+    </div>
+  </div>
+
   <div id="chapter-7" class="chapter-section">
     <div class="cb-wrap">
       <div class="lesson-card" style="margin:0 0 16px;max-width:none;">
@@ -1744,6 +1820,7 @@ const chapterSections = {
   4: document.getElementById('chapter-4'),
   5: document.getElementById('chapter-5'),
   7: document.getElementById('chapter-7'),
+  8: document.getElementById('chapter-8'),
 };
 chapterTabs.forEach(t => t.addEventListener('click', () => {
   chapterTabs.forEach(x => x.classList.remove('active'));
@@ -4920,7 +4997,7 @@ createMiniQuiz(document.getElementById('sch-grammar-quiz'), schGrammarQuestions)
     ],
   };
   const NAMES = {}; document.querySelectorAll('.lv-row').forEach(r => NAMES[+r.dataset.level] = r.querySelector('.lv-name').textContent);
-  const START = {0:['1','01 · Hangul Basics'],1:['1','01 · Hangul Basics'],2:['1','01 · Hangul Basics'],3:['2','02 · Basic Words'],4:['2','02 · Basic Words'],5:['3','03 · Conversation'],6:['3','03 · Conversation'],7:['5','04 · Daily Life'],8:['5','04 · Daily Life'],9:['5','04 · Daily Life'],10:['5','04 · Daily Life']};
+  const START = {0:['1','01 · Hangul Basics'],1:['1','01 · Hangul Basics'],2:['1','01 · Hangul Basics'],3:['8','02 · Lessons'],4:['8','02 · Lessons'],5:['3','04 · Conversation'],6:['3','04 · Conversation'],7:['5','05 · Daily Life'],8:['5','05 · Daily Life'],9:['5','05 · Daily Life'],10:['5','05 · Daily Life']};
   const $ = id => document.getElementById(id), rows = Array.from(document.querySelectorAll('.lv-row')), panel = $('lt-panel');
   const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let results = {}; try{ results = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
@@ -5073,5 +5150,133 @@ createMiniQuiz(document.getElementById('sch-grammar-quiz'), schGrammarQuestions)
   draw();
 })();
 
+
+
+// ===== 02 Lessons: 14-step course (say it -> words -> grammar -> check) =====
+(function(){
+  const LS = [{"n":1,"ko":"저는 학생이에요","en":"Introducing yourself","goal":"Say who you are, what you do and where you are from.","key":["안녕하세요. 저는 민수예요.","Hello. I'm Minsu."],"words":[["학생","student","저는 대학교 학생이에요.","I'm a university student."],["선생님","teacher","이분은 한국어 선생님이에요.","This person is a Korean teacher."],["의사","doctor","제 동생은 의사예요.","My younger sibling is a doctor."],["회사원","office worker","아버지는 회사원이에요.","My father is an office worker."],["일본","Japan","유미 씨는 일본 사람이에요.","Yumi is Japanese."],["영국","the UK","저는 영국에서 왔어요.","I'm from the UK."],["태국","Thailand","여기는 태국이에요.","This is Thailand."],["캐나다","Canada","앤디 씨는 캐나다 사람이에요?","Is Andy Canadian?"]],"g":[{"t":"이에요 / 예요","en":"is · am · are","rule":"Put it right after a noun to say “is / am / are”. Use 이에요 after a consonant and 예요 after a vowel.","d":[[["이름이 뭐예요?","What's your name?"],["제 이름은 하나예요.","My name is Hana."]],[["학생이에요?","Are you a student?"],["네, 학생이에요.","Yes, I'm a student."]]]},{"t":"은 / 는","en":"topic marker","rule":"Marks what you are talking about. Use 은 after a consonant and 는 after a vowel. It is also used to contrast two things.","d":[[["저는 학생이에요. 민수 씨는요?","I'm a student. And you, Minsu?"],["저는 회사원이에요.","I'm an office worker."]],[["지아 씨는 어느 나라 사람이에요?","Which country is Jia from?"],["지아 씨는 캐나다 사람이에요.","Jia is Canadian."]]]}],"q":[["저는 의사___.",["이에요","예요","은"],1,"의사 ends in a vowel, so use 예요."],["학생___",["예요","이에요","는"],1,"학생 ends in a consonant (ㅇ), so use 이에요."],["저___ 학생이에요.",["은","는","가"],1,"저 ends in a vowel, so the topic marker is 는."]]},{"n":2,"ko":"지금 뭐 해요?","en":"Everyday verbs and places","goal":"Say what you do and where you go in the polite present tense.","key":["저는 지금 학교에 가요.","I'm going to school now."],"words":[["가다","to go","저는 시장에 가요.","I go to the market."],["오다","to come","친구가 우리 집에 와요.","A friend comes to my house."],["먹다","to eat","저는 빵을 먹어요.","I eat bread."],["마시다","to drink","동생은 우유를 마셔요.","My younger sibling drinks milk."],["자다","to sleep","아기가 방에서 자요.","The baby sleeps in the room."],["읽다","to read","저는 책을 읽어요.","I read a book."],["학교","school","지금 학교에 가요.","I'm going to school now."],["은행","bank","은행에 가요.","I'm going to the bank."]],"g":[{"t":"-아요 / -어요 / 해요","en":"polite present","rule":"Take the verb stem (remove 다). If its last vowel is ㅏ or ㅗ add 아요, otherwise add 어요. Verbs ending in 하다 become 해요.","d":[[["지금 뭐 해요?","What are you doing now?"],["책을 읽어요.","I'm reading a book."]],[["지민 씨는 뭐 해요?","What is Jimin doing?"],["공부해요.","Studying."]]]},{"t":"에 가다 / 오다","en":"to a place","rule":"Put 에 after a place to mark where you are heading with 가다 (go) or 오다 (come).","d":[[["어디에 가요?","Where are you going?"],["은행에 가요.","I'm going to the bank."]],[["내일 학교에 와요?","Are you coming to school tomorrow?"],["네, 학교에 와요.","Yes, I'm coming to school."]]]}],"q":[["‘먹다’ in the polite present is…",["먹아요","먹어요","먹해요"],1,"The last vowel ㅓ is not ㅏ/ㅗ, so add 어요."],["‘가다’ in the polite present is…",["가요","가어요","가해요"],0,"가 + 아요 shortens to 가요."],["저는 학교___ 가요.",["을","이","에"],2,"에 marks the destination."]]},{"n":3,"ko":"이거 얼마예요?","en":"Numbers and prices","goal":"Read numbers, ask a price and say what exists.","key":["이 사과는 이천 원이에요.","This apple is 2,000 won."],"words":[["일 (1)","one","일 번 버스예요.","It's bus number 1."],["이 (2)","two","이 층이에요.","It's the 2nd floor."],["삼 (3)","three","삼 번 버스가 와요.","Bus number 3 is coming."],["오 (5)","five","오 층에 식당이 있어요.","There's a restaurant on the 5th floor."],["십 (10)","ten","십 층이에요.","It's the 10th floor."],["백 (100)","hundred","이 사탕은 백 원이에요.","This candy is 100 won."],["천 (1,000)","thousand","이 물은 천 원이에요.","This water is 1,000 won."],["만 (10,000)","ten thousand","이 가방은 만 원이에요.","This bag is 10,000 won."]],"g":[{"t":"이 / 가","en":"subject marker","rule":"Marks who or what does the action. Use 이 after a consonant and 가 after a vowel. Question words like 누가 and 뭐가 take it too.","d":[[["누가 와요?","Who is coming?"],["민수 씨가 와요.","Minsu is coming."]],[["뭐가 싸요?","What is cheap?"],["이 모자가 싸요.","This hat is cheap."]]]},{"t":"있어요 / 없어요","en":"there is · there isn't","rule":"있어요 means “have / there is”, 없어요 means “don't have / there isn't”. The thing you have takes 이/가.","d":[[["오늘 시간이 있어요?","Do you have time today?"],["네, 시간이 있어요.","Yes, I have time."]],[["돈이 있어요?","Do you have money?"],["아니요, 돈이 없어요.","No, I don't have money."]]]}],"q":[["책___ 있어요.",["가","이","를"],1,"책 ends in a consonant, so use 이."],["‘I don't have money.’ → 돈이 ___",["있어요","없어요","아니에요"],1,"없어요 means “don't have”."],["Which one means “It's 1,000 won.”?",["백 원이에요","천 원이에요","만 원이에요"],1,"천 = 1,000."]]},{"n":4,"ko":"가방이 책상 위에 있어요","en":"Where things are","goal":"Say where something is and say what something is not.","key":["우산이 가방 안에 있어요.","The umbrella is inside the bag."],"words":[["위","on · above","고양이가 책상 위에 있어요.","The cat is on the desk."],["아래","under · below","공이 의자 아래에 있어요.","The ball is under the chair."],["앞","front","학교 앞에 서점이 있어요.","There's a bookstore in front of the school."],["뒤","behind","우리 집 뒤에 공원이 있어요.","There's a park behind my house."],["옆","next to","은행 옆에 카페가 있어요.","There's a café next to the bank."],["안","inside","가방 안에 우산이 있어요.","There's an umbrella in the bag."],["가방","bag","저는 가방이 있어요.","I have a bag."],["책상","desk","책상이 방에 있어요.","The desk is in the room."]],"g":[{"t":"에 있어요 / 없어요","en":"location","rule":"Place + 에 + 있어요/없어요 tells where something is or is not. Position words (위, 앞, 옆…) come before 에.","d":[[["우산이 어디에 있어요?","Where is the umbrella?"],["가방 안에 있어요.","It's in the bag."]],[["은행이 어디에 있어요?","Where is the bank?"],["학교 옆에 있어요.","It's next to the school."]]]},{"t":"이 / 가 아니에요","en":"is not","rule":"Noun + 이/가 아니에요 means “is not”. 이 after a consonant, 가 after a vowel. Answer a yes/no question with 아니요 first.","d":[[["학생이에요?","Are you a student?"],["아니요, 학생이 아니에요. 선생님이에요.","No, I'm not a student. I'm a teacher."]],[["이거 물이에요?","Is this water?"],["아니요, 물이 아니에요. 주스예요.","No, it's not water. It's juice."]]]}],"q":[["고양이가 의자 ___ 있어요. (under)",["위에","아래에","옆에"],1,"아래 = under."],["저는 의사___ 아니에요.",["이","가","은"],1,"의사 ends in a vowel, so use 가 아니에요."],["은행이 학교 ___ 있어요. (next to)",["옆에","앞에","안에"],0,"옆 = next to."]]},{"n":5,"ko":"커피 한 잔 주세요","en":"Ordering and counting things","goal":"Order food and drinks and count things with counters.","key":["커피 두 잔 주세요.","Two cups of coffee, please."],"words":[["커피","coffee","커피 주세요.","Coffee, please."],["빵","bread","빵 두 개 주세요.","Two pieces of bread, please."],["케이크","cake","케이크 한 개 주세요.","One cake, please."],["주스","juice","주스 한 잔 주세요.","One glass of juice, please."],["잔","cup (counter)","물 세 잔 주세요.","Three glasses of water, please."],["개","item (counter)","사과 네 개 주세요.","Four apples, please."],["명","person (counter)","두 명이에요.","It's two people."],["마리","animal (counter)","강아지가 한 마리 있어요.","There's one puppy."]],"g":[{"t":"주세요","en":"please give me","rule":"Item + 주세요 is the easiest way to ask for something. Add the amount between them: item + number + counter + 주세요.","d":[[["뭐 드릴까요?","What can I get you?"],["커피 한 잔 주세요.","One coffee, please."]],[["여기 있어요.","Here you go."],["감사합니다.","Thank you."]]]},{"t":"한 · 두 · 세 · 네 + counter","en":"counting with native numbers","rule":"Before a counter use the native numbers: 한 (1), 두 (2), 세 (3), 네 (4). The counter depends on the thing: 잔 for drinks, 개 for objects, 명 for people, 마리 for animals.","d":[[["몇 명이에요?","How many people?"],["세 명이에요.","Three people."]],[["강아지가 몇 마리 있어요?","How many puppies do you have?"],["두 마리 있어요.","Two."]]]}],"q":[["커피 ___ 잔 주세요. (two cups)",["이","두","둘"],1,"Before a counter, 2 is 두."],["Three people is…",["세 명","삼 명","셋 명"],0,"Native number 세 + 명."],["빵 한 개 ___",["와요","가요","주세요"],2,"주세요 = please give me."]]},{"n":6,"ko":"저는 김밥을 좋아해요","en":"Likes and dislikes","goal":"Say what you like, what tastes good and what you do not do.","key":["저는 과일을 좋아해요.","I like fruit."],"words":[["좋아하다","to like","저는 음악을 좋아해요.","I like music."],["싫어하다","to dislike","동생은 커피를 싫어해요.","My younger sibling dislikes coffee."],["맛있다","to be delicious","이 김밥은 정말 맛있어요.","This gimbap is really delicious."],["맛없다","to not taste good","이 라면은 맛없어요.","This ramen doesn't taste good."],["김밥","gimbap","김밥을 좋아해요?","Do you like gimbap?"],["라면","ramen","저는 라면을 먹어요.","I eat ramen."],["과일","fruit","저는 과일을 좋아해요.","I like fruit."],["운동","exercise","운동을 좋아해요?","Do you like exercise?"]],"g":[{"t":"을 / 를","en":"object marker","rule":"Marks what the action is done to. Use 을 after a consonant and 를 after a vowel. In speech it is often dropped.","d":[[["뭘 마셔요?","What are you drinking?"],["물을 마셔요.","I'm drinking water."]],[["무슨 과일을 좋아해요?","What fruit do you like?"],["저는 딸기를 좋아해요.","I like strawberries."]]]},{"t":"안 / -지 않다","en":"not doing","rule":"Put 안 before a verb, or attach -지 않아요 to the stem, to say you do not do something.","d":[[["커피를 마셔요?","Do you drink coffee?"],["아니요, 커피를 안 마셔요.","No, I don't drink coffee."]],[["라면을 먹어요?","Do you eat ramen?"],["아니요, 라면을 먹지 않아요.","No, I don't eat ramen."]]]}],"q":[["물___ 마셔요.",["을","를","이"],0,"물 ends in ㄹ, a consonant, so use 을."],["‘I don't eat bread.’",["빵을 안 먹어요","안 빵을 먹어요","빵을 먹어요 안"],0,"안 goes right before the verb."],["과일___ 좋아해요.",["를","을","가"],1,"과일 ends in ㄹ, so use 을."]]},{"n":7,"ko":"주말에 뭐 해요?","en":"Days and times","goal":"Talk about when you do things and politely ask others to do something.","key":["저는 토요일에 영화를 봐요.","I watch a movie on Saturday."],"words":[["월요일","Monday","월요일에 학교에 가요.","I go to school on Monday."],["금요일","Friday","금요일에 친구를 만나요.","I meet a friend on Friday."],["토요일","Saturday","토요일에 영화를 봐요.","I watch a movie on Saturday."],["주말","weekend","주말에 집에서 쉬어요.","I rest at home on the weekend."],["오늘","today","오늘은 날씨가 좋아요.","The weather is nice today."],["내일","tomorrow","내일 시험이 있어요.","I have an exam tomorrow."],["아침","morning","저는 아침에 물을 마셔요.","I drink water in the morning."],["저녁","evening","저녁에 운동해요.","I exercise in the evening."]],"g":[{"t":"에 (time)","en":"at · on · in","rule":"Put 에 after a time word to say when. Do not use it with 오늘, 내일 or 어제.","d":[[["주말에 뭐 해요?","What do you do on the weekend?"],["친구를 만나요.","I meet a friend."]],[["내일 학교에 가요?","Are you going to school tomorrow?"],["아니요, 내일은 안 가요.","No, I'm not going tomorrow."]]]},{"t":"-으세요 / -세요","en":"polite request","rule":"Verb stem + 으세요 (consonant) or 세요 (vowel) gently asks someone to do something. It is also the honorific form for respected people.","d":[[["여기에 앉으세요.","Please sit here."],["감사합니다.","Thank you."]],[["이 책을 읽으세요.","Please read this book."],["네, 알겠어요.","Okay, got it."]]]}],"q":[["주말___ 뭐 해요?",["에","을","가"],0,"Time words take 에."],["Which is natural?",["내일에 학교에 가요","내일 학교에 가요","내일을 학교에 가요"],1,"No 에 with 내일."],["‘Please sit.’ (앉다)",["앉으세요","앉세요","앉아세요"],0,"앉 ends in a consonant, so use 으세요."]]},{"n":8,"ko":"어제 뭐 했어요?","en":"Talking about the past","goal":"Say what you did and where you did it.","key":["어제 친구를 만났어요.","I met a friend yesterday."],"words":[["어제","yesterday","어제 친구를 만났어요.","I met a friend yesterday."],["지난주","last week","지난주에 부산에 갔어요.","I went to Busan last week."],["만나다","to meet","저는 친구를 만났어요.","I met a friend."],["보다","to see · watch","어제 영화를 봤어요.","I watched a movie yesterday."],["사다","to buy","시장에서 사과를 샀어요.","I bought apples at the market."],["영화","movie","영화가 재미있었어요.","The movie was fun."],["도서관","library","도서관에서 공부했어요.","I studied at the library."],["시험","exam","어제 시험을 봤어요.","I took an exam yesterday."]],"g":[{"t":"-았어요 / -었어요 / 했어요","en":"polite past","rule":"Same vowel rule as the present: stem ending in ㅏ/ㅗ takes 았어요, others take 었어요, and 하다 becomes 했어요.","d":[[["어제 뭐 했어요?","What did you do yesterday?"],["집에서 쉬었어요.","I rested at home."]],[["아침을 먹었어요?","Did you eat breakfast?"],["네, 먹었어요.","Yes, I did."]]]},{"t":"에서","en":"where an action happens","rule":"Place + 에서 says where an action takes place. Use 에 for destinations and 에서 for places where you do something.","d":[[["어디에서 공부했어요?","Where did you study?"],["도서관에서 했어요.","I did it at the library."]],[["어디에서 샀어요?","Where did you buy it?"],["시장에서 샀어요.","I bought it at the market."]]]}],"q":[["‘먹다’ in the past is…",["먹았어요","먹었어요","먹해요"],1,"The last vowel is ㅓ, so 었어요."],["‘가다’ in the past is…",["갔어요","가었어요","가았어요"],0,"가 + 았어요 shortens to 갔어요."],["도서관___ 공부했어요.",["에","을","에서"],2,"에서 marks where an action happens."]]},{"n":9,"ko":"내일 같이 운동해요","en":"Plans and suggestions","goal":"Tell your plans and invite someone to do something.","key":["내일 같이 운동해요.","Let's exercise together tomorrow."],"words":[["같이","together","우리 같이 점심 먹어요.","Let's eat lunch together."],["혼자","alone","저는 혼자 살아요.","I live alone."],["요즘","these days","요즘 한국어를 공부해요.","I'm studying Korean these days."],["다음 주","next week","다음 주에 여행을 가요.","I'm going on a trip next week."],["산책하다","to take a walk","공원에서 산책해요.","I take a walk in the park."],["운동하다","to exercise","저녁에 같이 운동해요.","Let's exercise together in the evening."],["축구","soccer","주말에 축구를 할 거예요.","I'm going to play soccer on the weekend."],["쇼핑","shopping","내일 쇼핑할 거예요.","I'm going shopping tomorrow."]],"g":[{"t":"-을 거예요 / -ㄹ 거예요","en":"will · plan to","rule":"Stem + ㄹ 거예요 after a vowel, 을 거예요 after a consonant. It states a plan or a future action.","d":[[["내일 뭐 할 거예요?","What will you do tomorrow?"],["집에서 쉴 거예요.","I'll rest at home."]],[["저녁에 뭐 먹을 거예요?","What will you eat tonight?"],["김치찌개를 먹을 거예요.","I'll eat kimchi stew."]]]},{"t":"-아요 / -어요 (let's)","en":"suggestion","rule":"The same polite present form also means “let's…” when you say it to invite someone. A word like 같이 makes the invitation clear.","d":[[["오늘 같이 점심 먹어요.","Let's have lunch together today."],["좋아요.","Sounds good."]],[["주말에 산책해요.","Let's take a walk on the weekend."],["네, 좋아요.","Yes, great."]]]}],"q":[["‘I will watch’ (보다)",["볼 거예요","보을 거예요","본 거예요"],0,"보 ends in a vowel, so ㄹ 거예요."],["‘I will eat’ (먹다)",["먹 거예요","먹을 거예요","먹ㄹ 거예요"],1,"먹 ends in a consonant, so 을 거예요."],["내일 운동___. (I will exercise)",["했어요","할 거예요","하었어요"],1,"Plans use -ㄹ 거예요."]]},{"n":10,"ko":"공원에 놀러 갔어요","en":"Purpose and respect","goal":"Say why you go somewhere and speak politely about elders.","key":["점심을 먹으러 식당에 가요.","I'm going to a restaurant to eat lunch."],"words":[["놀다","to play · hang out","공원에 놀러 가요.","I go to the park to hang out."],["쉬다","to rest","주말에는 집에서 쉬어요.","I rest at home on weekends."],["여행","trip","가족 여행을 가요.","We're going on a family trip."],["바다","sea","바다에 가요.","I'm going to the sea."],["산","mountain","우리는 산에 가요.","We're going to the mountain."],["가족","family","우리 가족은 네 명이에요.","My family has four people."],["할아버지","grandfather","할아버지께서 신문을 읽으세요.","My grandfather reads the newspaper."],["할머니","grandmother","할머니께서 시장에 가세요.","My grandmother goes to the market."]],"g":[{"t":"-으러 / -러 가다","en":"go in order to","rule":"Stem + 러 (vowel or ㄹ) or 으러 (consonant) + 가요 / 와요 says the purpose of going or coming.","d":[[["어디에 가요?","Where are you going?"],["점심을 먹으러 식당에 가요.","I'm going to a restaurant to eat lunch."]],[["왜 학교에 와요?","Why do you come to school?"],["한국어를 배우러 와요.","I come to learn Korean."]]]},{"t":"-(으)시- / 께서","en":"honorific","rule":"Add 시 (after a vowel) or 으시 (after a consonant) to honor the person doing the action. For respected people, 이/가 can become 께서.","d":[[["할아버지는 뭐 하세요?","What is Grandfather doing?"],["신문을 읽으세요.","He is reading the newspaper."]],[["어머니께서 어디에 가세요?","Where is Mother going?"],["시장에 가세요.","She's going to the market."]]]}],"q":[["밥을 먹___ 가요.",["으러","러","려"],0,"먹 ends in a consonant, so 으러."],["영화를 ___ 가요. (to watch)",["보러","보으러","보려"],0,"보 ends in a vowel, so 러."],["할아버지께서 책을 ___.",["읽어요","읽으세요","읽세요"],1,"Use 으세요 for a respected person."]]},{"n":11,"ko":"영화 볼까요?","en":"Wants and invitations","goal":"Say what you want to do and ask “shall we…?”.","key":["주말에 바다에 가고 싶어요.","I want to go to the sea on the weekend."],"words":[["영화관","movie theater","영화관에서 영화를 봐요.","I watch a movie at the theater."],["공원","park","공원에서 사진을 찍어요.","I take photos at the park."],["카페","café","카페에서 차를 마셔요.","I drink tea at the café."],["점심","lunch","점심에 뭐 먹을까요?","What shall we eat for lunch?"],["저녁","dinner · evening","저녁에 우리 집에서 먹어요.","Let's eat at my place for dinner."],["노래","song","한국 노래를 듣고 싶어요.","I want to listen to Korean songs."],["사진","photo","같이 사진을 찍을까요?","Shall we take a photo together?"],["표","ticket","영화 표가 두 장 있어요.","I have two movie tickets."]],"g":[{"t":"-고 싶다","en":"want to","rule":"Stem + 고 싶어요 says what you want to do. It attaches to any verb stem, with no change.","d":[[["주말에 뭐 하고 싶어요?","What do you want to do this weekend?"],["바다에 가고 싶어요.","I want to go to the sea."]],[["뭐 먹고 싶어요?","What do you want to eat?"],["비빔밥을 먹고 싶어요.","I want to eat bibimbap."]]]},{"t":"-ㄹ까요? / -을까요?","en":"shall we…?","rule":"Stem + ㄹ까요 (vowel) or 을까요 (consonant) asks “shall we…?” or “what should we…?”.","d":[[["우리 어디에서 만날까요?","Where shall we meet?"],["카페에서 만나요.","Let's meet at the café."]],[["점심에 뭐 먹을까요?","What shall we eat for lunch?"],["김밥을 먹어요.","Let's eat gimbap."]]]}],"q":[["밥을 먹___ 싶어요.",["고","을","러"],0,"-고 싶다 attaches directly to the stem."],["‘Shall we go?’ (가다)",["갈까요?","가을까요?","가ㄹ까요?"],0,"가 ends in a vowel, so ㄹ까요."],["‘Shall we eat?’ (먹다)",["먹까요?","먹을까요?","먹ㄹ까요?"],1,"먹 ends in a consonant, so 을까요."]]},{"n":12,"ko":"내일은 비가 올 거예요","en":"Weather and guesses","goal":"Describe the weather and say what you expect will happen.","key":["오늘은 날씨가 맑아요.","The weather is clear today."],"words":[["날씨","weather","오늘 날씨가 어때요?","How's the weather today?"],["비","rain","비가 와요.","It's raining."],["눈","snow","겨울에는 눈이 와요.","It snows in winter."],["덥다","to be hot","여름에는 너무 더워요.","It's too hot in summer."],["춥다","to be cold","오늘은 정말 추워요.","It's really cold today."],["따뜻하다","to be warm","봄은 따뜻해요.","Spring is warm."],["시원하다","to be cool","바람이 시원해요.","The wind is cool."],["맑다","to be clear","하늘이 맑아요.","The sky is clear."]],"g":[{"t":"어때요?","en":"how is it?","rule":"Ask about the condition or your opinion of something. The answer is usually an adjective like 따뜻해요 or 맛있어요.","d":[[["오늘 날씨가 어때요?","How's the weather today?"],["아주 따뜻해요.","It's very warm."]],[["한국 음식은 어때요?","How is Korean food?"],["정말 맛있어요.","It's really delicious."]]]},{"t":"-ㄹ 거예요 (guess)","en":"it will · probably","rule":"The same ㄹ/을 거예요 also makes a forecast or guess. Adjectives like 덥다 and 춥다 change their ending: 더울 거예요, 추울 거예요.","d":[[["내일은 어때요?","How will tomorrow be?"],["비가 올 거예요.","It will rain."]],[["주말에도 더울 거예요?","Will it be hot on the weekend too?"],["아니요, 시원할 거예요.","No, it will be cool."]]]}],"q":[["비가 ___ 거예요. (오다)",["올","오을","온"],0,"오 ends in a vowel, so ㄹ 거예요."],["‘춥다’ in the polite present is…",["춥어요","추워요","추어요"],1,"춥다 drops ㅂ and adds 워요: 추워요."],["오늘 날씨가 ___?",["어때요","뭐예요","누구예요"],0,"어때요 asks how something is."]]},{"n":13,"ko":"친구한테 선물했어요","en":"Giving things and contrasting","goal":"Say who you give or call and connect two contrasting ideas.","key":["동생한테 카드를 줘요.","I give my younger sibling a card."],"words":[["선물","gift","친구한테 선물을 줘요.","I give my friend a gift."],["편지","letter","동생한테 편지를 써요.","I write a letter to my younger sibling."],["전화","phone call","어머니한테 전화해요.","I call my mother."],["생일","birthday","내일은 제 생일이에요.","Tomorrow is my birthday."],["부모님","parents","부모님은 서울에 사세요.","My parents live in Seoul."],["동생","younger sibling","동생한테 카드를 줘요.","I give my younger sibling a card."],["꽃","flower","꽃을 샀어요.","I bought flowers."],["카드","card","생일 카드를 써요.","I write a birthday card."]],"g":[{"t":"에게 / 한테","en":"to someone","rule":"Person + 에게 or 한테 (more casual) marks the one who receives or is contacted. For honored people use 께.","d":[[["누구한테 전화해요?","Who are you calling?"],["어머니한테 전화해요.","I'm calling my mother."]],[["이 선물은 누구한테 줘요?","Who is this gift for?"],["동생한테 줘요.","For my younger sibling."]]]},{"t":"-지만","en":"but","rule":"Attach 지만 to a verb or adjective stem to link two contrasting ideas. It never changes with the stem's ending.","d":[[["한국어가 어려워요?","Is Korean difficult?"],["어렵지만 재미있어요.","It's difficult but fun."]],[["이 가방 어때요?","How is this bag?"],["비싸지만 좋아요.","It's expensive but good."]]]}],"q":[["동생___ 선물을 줘요.",["한테","에서","을"],0,"한테 marks the person who receives."],["비싸___ 좋아요. (expensive but good)",["지만","아서","으러"],0,"지만 = but."],["누구___ 전화해요?",["에","한테","에서"],1,"한테 marks the person you call."]]},{"n":14,"ko":"피곤해서 못 갔어요","en":"Reasons and “can't”","goal":"Give a reason and say you could not do something.","key":["아파서 학교에 못 갔어요.","I was sick, so I couldn't go to school."],"words":[["피곤하다","to be tired","오늘은 너무 피곤해요.","I'm so tired today."],["아프다","to be sick · hurt","머리가 아파요.","I have a headache."],["바쁘다","to be busy","요즘 너무 바빠요.","I'm too busy these days."],["배고프다","to be hungry","아침을 안 먹어서 배고파요.","I'm hungry because I skipped breakfast."],["배부르다","to be full","많이 먹어서 배불러요.","I'm full because I ate a lot."],["늦다","to be late","회의에 늦었어요.","I was late for the meeting."],["못","cannot","저는 수영을 못 해요.","I can't swim."],["그래서","so · therefore","비가 와요. 그래서 집에 있어요.","It's raining. So I'm staying home."]],"g":[{"t":"-아서 / -어서 / -해서","en":"because · so","rule":"Attach to the stem (same vowel rule as -아요/-어요) to give a reason. It never takes a tense, and the second clause cannot be a command or a suggestion.","d":[[["왜 학교에 안 갔어요?","Why didn't you go to school?"],["아파서 못 갔어요.","I was sick, so I couldn't."]],[["왜 일찍 자요?","Why are you going to bed early?"],["피곤해서 일찍 자요.","Because I'm tired."]]]},{"t":"못","en":"cannot","rule":"Put 못 before a verb to say you are unable to do it, usually because of ability or circumstances. 안 means you choose not to.","d":[[["수영할 수 있어요?","Can you swim?"],["아니요, 수영을 못 해요.","No, I can't swim."]],[["어제 파티에 갔어요?","Did you go to the party yesterday?"],["아니요, 바빠서 못 갔어요.","No, I was busy so I couldn't."]]]}],"q":[["‘because I'm tired’ → 피곤___",["해서","하서","해세"],0,"하다 + 아서 becomes 해서."],["‘I wanted to go but couldn't’",["못 갔어요","안 갔어요","갔어요 못"],0,"못 shows you were unable."],["Which means “I can't swim”?",["수영을 못 해요","수영을 안 해요","수영을 해요"],0,"못 + verb = cannot."]]}];
+  const KEY = 'hangul-lessons-v1';
+  const $ = id => document.getElementById(id);
+  let st = {}; try{ st = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  if(!st.done) st.done = {}; if(!st.best) st.best = {};
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+  const home = $('ls-home'), view = $('ls-view'), map = $('ls-map');
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; };
+  const shuffle = a => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const spk = t => { try{ speak(t); }catch(e){} };
+  const sp = (t) => { const b = el('button', 'ls-sp', '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Listen'); b.addEventListener('click', ev => { ev.stopPropagation(); spk(t); }); return b; };
+
+  function drawMap(){
+    map.innerHTML = '';
+    let n = 0;
+    LS.forEach(l => {
+      const done = !!st.done[l.n]; if(done) n++;
+      const b = el('button', 'ls-item' + (done ? ' done' : '')); b.type = 'button';
+      b.append(el('span', 'n', l.n));
+      const t = el('span', 't'); t.append(el('span', 'ko', l.ko), el('span', 'en', l.en)); b.append(t);
+      b.append(el('span', 'st', done ? '✓ ' + (st.best[l.n] || 3) + '/3' : 'Start'));
+      b.addEventListener('click', () => open(l.n));
+      map.append(b);
+    });
+    $('ls-fill').style.width = (n / LS.length * 100) + '%';
+    $('ls-count').textContent = n + ' of ' + LS.length + ' lessons completed';
+  }
+
+  function step(num, title, sub){ const s = el('div', 'ls-step'); s.append(el('b', null, num), el('span', null, title)); if(sub) s.append(el('small', null, sub)); return s; }
+
+  function dialogue(pairs){
+    const box = el('div', 'ls-dlg');
+    pairs.forEach(pr => {
+      const pair = el('div', 'pair');
+      pr.forEach((ln, i) => {
+        const row = el('div', 'dialogue-line speaker' + (i ? 'B' : 'A'));
+        row.append(el('div', 'dialogue-avatar', i ? 'B' : 'A'));
+        const bub = el('div', 'dialogue-bubble');
+        bub.append(el('div', 'dialogue-kr', ln[0]), el('div', 'dialogue-mean', ln[1]));
+        const s = el('button', 'dialogue-speak', '🔊'); s.type = 'button'; s.setAttribute('aria-label', 'Listen'); s.addEventListener('click', () => spk(ln[0])); bub.append(s);
+        row.append(bub); pair.append(row);
+      });
+      box.append(pair);
+    });
+    return box;
+  }
+
+  function quiz(l){
+    const box = el('div', 'ls-quiz'); let answered = 0, score = 0;
+    const res = el('div', 'ls-res'); res.setAttribute('aria-live', 'polite');
+    l.q.forEach(q => {
+      const card = el('div', 'ls-q'); card.append(el('div', 'p', q[0]));
+      const opts = el('div', 'ls-opts'); const why = el('div', 'ls-why');
+      shuffle(q[1].map((t, i) => ({t, ok: i === q[2]}))).forEach(o => {
+        const b = el('button', 'ls-opt', o.t); b.type = 'button';
+        b.addEventListener('click', () => {
+          opts.querySelectorAll('button').forEach(x => x.disabled = true);
+          b.classList.add(o.ok ? 'right' : 'wrong');
+          if(!o.ok) opts.querySelectorAll('button').forEach(x => { if(x.dataset.ok) x.classList.add('right'); });
+          why.textContent = (o.ok ? '✓ ' : '✗ ') + q[3];
+          if(o.ok) score++;
+          answered++;
+          if(answered === l.q.length) finish();
+        });
+        if(o.ok) b.dataset.ok = '1';
+        opts.append(b);
+      });
+      card.append(opts, why); box.append(card);
+    });
+    function finish(){
+      const pass = score >= 2;
+      res.textContent = (pass ? '🎉 ' : '') + score + ' / ' + l.q.length + (pass ? ' · Lesson complete!' : ' · Try again to complete this lesson.');
+      if(pass){ st.done[l.n] = true; st.best[l.n] = Math.max(st.best[l.n] || 0, score); save(); }
+      const again = el('button', 'mini-btn', 'Try again'); again.type = 'button';
+      again.addEventListener('click', () => open(l.n, true));
+      res.append(' '); res.append(again);
+    }
+    box.append(res);
+    return box;
+  }
+
+  function open(n, keepScroll){
+    const l = LS.find(x => x.n === n); if(!l) return;
+    home.hidden = true; view.hidden = false; view.innerHTML = '';
+    const top = el('div', 'ls-top');
+    const back = el('button', 'mini-btn', '← All lessons'); back.type = 'button'; back.addEventListener('click', close);
+    top.append(back); view.append(top);
+    const head = el('div', 'ls-head');
+    head.append(el('div', 'lsn', 'LESSON ' + l.n + ' / ' + LS.length), el('h2', null, l.ko), el('p', null, l.en + ' · ' + l.goal));
+    view.append(head);
+
+    view.append(step(1, 'Say it', 'Listen, then say it out loud 3 times'));
+    const key = el('div', 'ls-key'); const kt = el('div');
+    kt.append(el('div', 'kr', l.key[0]), el('div', 'mn', l.key[1])); key.append(kt, sp(l.key[0])); view.append(key);
+
+    view.append(step(2, 'Words · 어휘', 'Tap 🔊 to hear the word and its sentence'));
+    const wg = el('div', 'ls-words');
+    l.words.forEach(w => {
+      const c = el('div', 'ls-word'); const r = el('div'); r.append(el('span', 'w', w[0]), el('span', 'm', w[1])); c.append(r);
+      const ex = el('div', 'e', w[2]); ex.append(el('div', 'em', w[3])); c.append(ex, sp(w[0] + '. ' + w[2])); wg.append(c);
+    });
+    view.append(wg);
+
+    view.append(step(3, 'Grammar · 문법', l.g.length + ' key points, each with a short dialogue'));
+    l.g.forEach((g, i) => {
+      const card = el('div', 'ls-g'); const h = el('h3', null, l.n + '-' + (i + 1) + '  ' + g.t); h.append(el('span', null, g.en));
+      card.append(h, el('p', 'rule', g.rule), dialogue(g.d)); view.append(card);
+    });
+
+    view.append(step(4, 'Check', 'Get 2 of 3 right to complete the lesson'));
+    view.append(quiz(l));
+
+    const nav = el('div', 'ls-nav');
+    const prev = el('button', 'mini-btn', '← Lesson ' + (n - 1)); prev.type = 'button';
+    const next = el('button', 'mini-btn primary', n < LS.length ? 'Lesson ' + (n + 1) + ' →' : 'Finish ✓'); next.type = 'button';
+    if(n > 1) prev.addEventListener('click', () => open(n - 1)); else prev.style.visibility = 'hidden';
+    next.addEventListener('click', () => n < LS.length ? open(n + 1) : close());
+    nav.append(prev, next); view.append(nav);
+    if(!keepScroll) window.scrollTo({top: Math.max(0, $('chapter-8').getBoundingClientRect().top + window.scrollY - 20)});
+  }
+  function close(){ view.hidden = true; view.innerHTML = ''; home.hidden = false; drawMap(); if(window.speechSynthesis) speechSynthesis.cancel(); }
+  drawMap();
+  window.__lessons = {open, close};
+})();
 </script>
 </body>
